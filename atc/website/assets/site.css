@@ -1633,3 +1633,8 @@ body:not(.lightpage) .nav:not(.stuck) .bar{background:transparent;border-color:t
 /* v28: side menu add-on tag (was clashing with the global .addon card) */
 .fnav.f2 a.pg .atag{flex:none;margin-left:auto;align-self:center;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:500;line-height:1.4;letter-spacing:.04em;white-space:nowrap;color:#f6b6dc;background:rgba(240,140,200,.14)}
 @media(max-width:980px){.fnav.f2 a.pg .atag{display:none}}
+
+/* ===== v29: calmer buttons. No spinning borders, one light flash only in the start band ===== */
+.btn.p.lg::after,.nav .btn.p::after,.goband .btn.d::after{content:none!important;animation:none!important}
+.goband .opt .cshn{display:none}
+.goband .btn.glow{box-shadow:none!important}
