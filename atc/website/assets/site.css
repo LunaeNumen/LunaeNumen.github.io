@@ -1666,3 +1666,13 @@ body:not(.lightpage) .nav:not(.stuck) .bar{background:transparent;border-color:t
 .fhrow{align-items:center!important;margin:0 0 var(--hgap)}
 .fhrow .fh{margin:0!important}
 .fwatch .kgrid{padding-top:0!important}
+
+/* ===== v33: no beams through buttons anywhere. The start band gets one outline shine, once ===== */
+.btn::before,.btn.p::before,.btn.d::before,.btn.w::before{content:none!important}
+.goband .shn{display:none!important}
+.goband .btn.d::after,.goband .btn.w::after{content:""!important;position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:1;pointer-events:none;opacity:0;
+  background:conic-gradient(from var(--ang),transparent 0 62%,#82e6ff 74%,#fff 80%,#d17bff 88%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:none!important}
+.goband .btn.w::after{background:conic-gradient(from var(--ang),transparent 0 62%,#5ab8ff 74%,#7c6cff 80%,#d17bff 88%,transparent 96%)}
+.goband .btn.lit::after{animation:oshine 1.8s cubic-bezier(.45,0,.25,1) forwards!important}
+@keyframes oshine{0%{--ang:0deg;opacity:0}15%{opacity:1}80%{opacity:1}100%{--ang:360deg;opacity:0}}
