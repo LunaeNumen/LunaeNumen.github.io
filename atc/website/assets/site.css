@@ -1659,3 +1659,10 @@ body:not(.lightpage) .nav:not(.stuck) .bar{background:transparent;border-color:t
 .feat .fwv.soon .p{background:rgba(255,255,255,.1);box-shadow:none}
 .feat .fwv.soon span:last-child{border-color:transparent}
 .vbox .bar small[hidden],.vbox .rm[hidden]{display:none}
+
+/* ===== v32: one consistent gap under every section heading on the features page ===== */
+:root{--hgap:clamp(28px,2.6vw,40px)}
+.fh{margin:0 0 var(--hgap)!important}
+.fhrow{align-items:center!important;margin:0 0 var(--hgap)}
+.fhrow .fh{margin:0!important}
+.fwatch .kgrid{padding-top:0!important}
