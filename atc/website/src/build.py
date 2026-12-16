@@ -13,6 +13,9 @@ CAL = "https://calendly.com/quotingedge/agency-tool-chest"
 LOGIN = "https://agencytoolchest.com/users/sign_in"
 SIGNUP = "https://agencytoolchest.com/onboarding/account/new"
 CHROME = "https://chrome.google.com/webstore/detail/coaching-tool/anoincpioepaahlggoeiffopdcjjhfjo"
+# Mobile app store links. Until the real links are known, the store buttons point to the mobile app section.
+APPSTORE = ""
+PLAYSTORE = ""
 
 I = {  # 24px line icons, stroke = currentColor
  "grid": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
@@ -23,6 +26,9 @@ I = {  # 24px line icons, stroke = currentColor
  "ai": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14z"/><path d="M12 7.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#82e6ff" stroke="none"/></svg>',
  "chrome": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8h8M9.2 13.6 5 6.6M14.8 13.6 10.6 20.4"/></svg>',
  "arrow": '<svg class="ar" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+ "apple": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.6-1-2.7-4zM14.1 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>',
+ "play": '<svg viewBox="0 0 24 24"><path d="M4.6 2.8 13.8 12l-9.2 9.2c-.4-.2-.6-.6-.6-1.1V3.9c0-.5.2-.9.6-1.1z" fill="#5ab8ff"/><path d="m16.9 8.9-3.1 3.1 3.1 3.1 3.6-2.1c.9-.5.9-1.6 0-2.1z" fill="#ffd37a"/><path d="M4.6 2.8c.3-.2.8-.2 1.2 0l11.1 6.1-3.1 3.1z" fill="#5cf2c0"/><path d="M13.8 12l3.1 3.1-11.1 6.1c-.4.2-.9.2-1.2 0z" fill="#ff8fd0"/></svg>',
+ "mobile": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M9.5 13l2-2.2 1.6 1.4 2.4-3" stroke="#82e6ff"/></svg>',
  "phone": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
 }
 CHEV = '<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>'
@@ -31,8 +37,16 @@ SUBS = {
  "lead-buying.html": [("lead-buying.html", "Lead Source dashboard"), ("lead-buying.html#hours", "Lead IQ buying hours"), ("lead-buying.html#campaigns", "Campaigns & sub-IDs"), ("lead-buying.html#zip", "ZIP code & audience")],
  "team-performance.html": [("team-performance.html#goals", "Goals & rankings"), ("team-performance.html#alerts", "Sale alerts"), ("team-performance.html#lead-routing", "Leads by producer")],
  "compensation.html": [("compensation.html#plans", "Commission plans"), ("compensation.html#rewrites", "Rewrite audit"), ("compensation.html#retention", "Retention lists")],
- "ai.html": [("ai.html#chat", "AI chat"), ("ai.html#reports", "Scheduled reports"), ("ai.html#ai-pricing", "AI pricing")],
+ "ai.html": [("ai.html#chat", "AI chat"), ("ai.html#reports", "Scheduled reports"), ("ai.html#calls", "Call analysis"), ("ai.html#ai-pricing", "AI pricing")],
 }
+
+def stores(cls="stores"):
+    def one(href, ic, small, big):
+        if href:
+            return f'<a class="store" href="{href}" target="_blank" rel="noopener">{I[ic]}<span><small>{small}</small><b>{big}</b></span></a>'
+        # TODO: real store URL not known yet; points to the app section meanwhile
+        return f'<a class="store" href="team-performance.html#mobile">{I[ic]}<span><small>{small}</small><b>{big}</b></span></a>'
+    return f'<div class="{cls}">' + one(APPSTORE, "apple", "Download on the", "App Store") + one(PLAYSTORE, "play", "Get it on", "Google Play") + '</div>'
 
 SOL = [
  ("lead-buying.html", "leads", "Leads & campaigns", "Which vendors, hours, campaigns and ZIPs pay back."),
@@ -54,9 +68,9 @@ FNAV = [
 FNAV2 = [
  ("features.html", "grid", "All features", []),
  ("lead-buying.html", "leads", "Leads & campaigns", [("#sources", "Lead Source dashboard"), ("#hours", "Lead IQ buying hours"), ("#campaigns", "Campaigns & sub-IDs"), ("#zip", "ZIP code & audience")]),
- ("team-performance.html", "team", "Team performance", [("#goals", "Goals & rankings"), ("#alerts", "Sale alerts"), ("#toolbar", "Chrome toolbar"), ("#lead-routing", "Leads by producer")]),
+ ("team-performance.html", "team", "Team performance", [("#goals", "Goals & rankings"), ("#alerts", "Sale alerts"), ("#toolbar", "Chrome toolbar"), ("#mobile", "Mobile app"), ("#lead-routing", "Leads by producer")]),
  ("compensation.html", "pay", "Compensation & revenue", [("#plans", "Commission plans"), ("#rewrites", "Rewrite audit"), ("#retention", "Retention lists")]),
- ("ai.html", "ai", "AI analyst", [("#chat", "AI chat"), ("#reports", "Scheduled reports"), ("#ai-pricing", "AI pricing")]),
+ ("ai.html", "ai", "AI analyst", [("#chat", "AI chat"), ("#reports", "Scheduled reports"), ("#calls", "Call analysis"), ("#ai-pricing", "AI pricing")]),
 ]
 
 def fnav(active):
@@ -72,6 +86,7 @@ def fnav(active):
   {out}
   <div class="fbot">
    <a class="chr" href="{CHROME}" target="_blank" rel="noopener"><span class="ic">{I["chrome"]}</span><span><b>Add to Chrome</b><small>Get the extension</small></span></a>
+   <a class="chr" href="team-performance.html#mobile"><span class="ic">{I["mobile"]}</span><span><b>Get the mobile app</b><small>iPhone and Android</small></span></a>
   </div>
  </div>
 </aside>
@@ -102,7 +117,7 @@ def head(title, desc, search):
 '''
 
 def header(active):
-    items = "".join(f'<div class="mg"><a class="mh" href="{h}"{" aria-current=page" if h==active else ""}><span class="ic">{I[ic]}</span><span class="mt"><b>{n}</b><span>{d}</span></span></a><ul>' + "".join(f'<li><a href="{sh}">{sn}</a></li>' for sh, sn in SUBS[h]) + '</ul></div>' for h, ic, n, d in SOL)
+    items = "".join(f'<div class="mg c{k}"><a class="mh" href="{h}"{" aria-current=page" if h==active else ""}><span class="mn">0{k}</span><span class="mt"><b>{n}</b><span>{d}</span></span></a><ul>' + "".join(f'<li><a href="{sh}">{sn}{I["arrow"]}</a></li>' for sh, sn in SUBS[h]) + '</ul></div>' for k, (h, ic, n, d) in enumerate(SOL, 1))
     sheet = "".join(f'<a class="m" href="{h}">{n} <small>{d.split(".")[0]}</small></a>' for h, ic, n, d in SOL)
     cur = lambda h: ' aria-current="page"' if h == active else ''
     return f'''<header class="nav" id="top">
@@ -113,7 +128,7 @@ def header(active):
    <li class="it"><a href="pricing.html"{cur("pricing.html")}>Pricing</a></li>
   </ul>
   <div class="acts">
-   <a class="tel" href="#contact">Contact</a>
+   <a class="tel" href="#contact">Contact &amp; Downloads</a>
    <a class="login" href="{LOGIN}">Log in</a>
    <a class="login" href="{SIGNUP}">Sign up</a>
    <a class="btn p" href="demo.html">Book a demo</a>
@@ -125,18 +140,23 @@ def header(active):
    <small>Start here</small>
    <b>All features</b>
    <span>Every dashboard and tool in one place, so you can see the whole Tool Chest at a glance.</span>
-   <span class="mk"><i>8</i> dashboards<br><i>7</i> everyday tools<br><i>1</i> AI add-on</span>
+   <span class="mk"><i>8</i> dashboards<br><i>8</i> everyday tools<br><i>1</i> AI add-on</span>
    <span class="go">Browse all features {I["arrow"]}</span>
   </a>
   <div class="mcols">{items}</div>
-  <div class="mext">
-   <span class="ic">{I["chrome"]}</span>
-   <b>Chrome extension &amp; toolbar</b>
-   <p>Your team enters quotes and sales from the browser, drops in quote PDFs and keeps their goals in view.</p>
-   <a class="btn p" href="{CHROME}" target="_blank" rel="noopener">Add to Chrome {I["arrow"]}</a>
-   <a class="link" href="team-performance.html#toolbar">How the toolbar works</a>
-   <a class="link" href="features.html#watch">Watch feature videos</a>
-   <small>Works in Google Chrome on a computer.</small>
+  <div class="mext x2">
+   <p class="xk">Apps</p>
+   <a class="xr" href="{CHROME}" target="_blank" rel="noopener">
+    <span class="ic">{I["chrome"]}</span>
+    <span class="xt"><b>Chrome extension</b><small>Quotes, sales and goals right in the browser</small></span>
+    <i class="xa" aria-hidden="true">{I["arrow"]}</i>
+   </a>
+   <div class="xr">
+    <span class="ic">{I["mobile"]}</span>
+    <span class="xt"><b>Mobile app</b><small>Today's numbers and AI chat on your phone</small></span>
+   </div>
+   {stores("stores xs")}
+   <a class="xv" href="features.html#watch"><span class="pl" aria-hidden="true"></span>Watch feature videos</a>
   </div>
  </div>
 </header>
@@ -145,6 +165,7 @@ def header(active):
  {sheet}
  <a class="m" href="pricing.html">Pricing <small>Plans and setup</small></a>
  <a class="m" href="{CHROME}" target="_blank" rel="noopener">Chrome extension <small>Add it to Chrome</small></a>
+ <a class="m" href="team-performance.html#mobile">Mobile app <small>iPhone and Android</small></a>
  <a class="m" href="{LOGIN}">Log in <small>For customers</small></a>
  <a class="m" href="{SIGNUP}">Sign up <small>Create an account</small></a>
  <a class="btn p lg" href="demo.html">Book a demo {I["arrow"]}</a>
@@ -168,10 +189,20 @@ def footer():
     sol = "".join(f'<li><a href="{h}">{n}</a></li>' for h, ic, n, d in SOL)
     return f'''<footer id="contact">
  <div class="wrap">
+  <div class="dl" id="downloads">
+   <div class="dlh">
+    <p class="dlk">Downloads</p>
+    <p class="dlt">At the desk. <em>On the road.</em></p>
+   </div>
+   <div class="dls">
+    <div class="dlg"><p class="dgl">Chrome extension</p><div class="dgb"><a class="store" href="{CHROME}" target="_blank" rel="noopener">{I["chrome"]}<span><small>Add to</small><b>Chrome</b></span></a></div></div>
+    <div class="dlg"><p class="dgl">Mobile app</p>{stores("stores dgb")}</div>
+   </div>
+  </div>
   <div class="top">
    <div><img src="assets/logo-white.svg" alt="Agency Tool Chest" width="200" height="24"><p class="tag">Your agency,<br><span class="grad">finally in focus.</span></p></div>
    <div><h5>Features</h5><ul><li><a href="features.html">All features</a></li>{sol}<li><a href="team-performance.html#toolbar">Chrome extension &amp; toolbar</a></li><li><a href="features.html#watch">Feature videos</a></li></ul></div>
-   <div><h5>Company</h5><ul><li><a href="pricing.html">Pricing</a></li><li><a href="demo.html">Book a demo</a></li><li><a href="{SIGNUP}">Sign up</a></li><li><a href="{LOGIN}">Log in</a></li><li><a href="{CHROME}" target="_blank" rel="noopener">Download the Chrome extension</a></li><li><a href="https://agencytoolchest.com/quick-guide">Quick guide</a></li></ul></div>
+   <div><h5>Company</h5><ul><li><a href="pricing.html">Pricing</a></li><li><a href="demo.html">Book a demo</a></li><li><a href="{SIGNUP}">Sign up</a></li><li><a href="{LOGIN}">Log in</a></li><li><a href="{CHROME}" target="_blank" rel="noopener">Download the Chrome extension</a></li><li><a href="team-performance.html#mobile">Get the mobile app</a></li><li><a href="https://agencytoolchest.com/quick-guide">Quick guide</a></li></ul></div>
    <div><h5>Talk to us</h5><ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li><li>Mon to Fri, 9 a.m. to 5 p.m. CST</li></ul></div>
   </div>
   <div class="bot"><span>© 2026 Agency Tool Chest, LLC</span><nav><a href="https://agencytoolchest.com/terms">Terms of use</a><a href="https://agencytoolchest.com/privacy">Privacy policy</a><a href="https://agencytoolchest.com/donotsellorshare">Do not sell or share my information</a></nav></div>
@@ -188,7 +219,7 @@ def build():
         raw = f.read_text()
         fm, body = raw.split("\n---\n", 1)
         meta = dict(l.split(": ", 1) for l in fm.strip().splitlines())
-        for k, v in {"PHONE": PHONE, "TEL": TEL, "MAIL": MAIL, "CAL": CAL, "SIGNUP": SIGNUP, "LOGIN": LOGIN, "CHROME": CHROME, "FINAL": final(meta.get("cta_h", ""), meta.get("cta_p", ""))}.items():
+        for k, v in {"PHONE": PHONE, "TEL": TEL, "MAIL": MAIL, "CAL": CAL, "SIGNUP": SIGNUP, "LOGIN": LOGIN, "CHROME": CHROME, "STORES": stores(), "FINAL": final(meta.get("cta_h", ""), meta.get("cta_p", ""))}.items():
             body = body.replace("{{%s}}" % k, v)
         body = re.sub(r"\{\{p:(\w+)\}\}", lambda m: (ROOT / "partials" / (m.group(1) + ".html")).read_text(), body)
         for k, v in {"PHONE": PHONE, "TEL": TEL, "MAIL": MAIL, "CAL": CAL}.items():
