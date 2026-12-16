@@ -322,10 +322,7 @@ if(fine&&!RMS){
     el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
   });
   /* magnetic primary buttons */
-  $$('.btn.lg,.nav .btn').forEach(b=>{
-    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.2}px)`});
-    b.addEventListener('pointerleave',()=>{b.style.transform=''});
-  });
+  /* (removed in v29: buttons stay still) */
   /* art tilts gently with the pointer */
   $$('.stack .door').forEach(d=>{const a=d.querySelector('.art');if(!a)return;
     d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();a.style.setProperty('--rx',(((e.clientY-r.top)/r.height-.5)*-4).toFixed(2)+'deg');a.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*5).toFixed(2)+'deg')});
@@ -541,11 +538,11 @@ if(G){
   opts.forEach(o=>{const c=document.createElement('span');c.className='cshn';o.insertBefore(c,o.firstChild);
     const b=o.querySelector('.btn');if(b){const s=document.createElement('span');s.className='shn';b.appendChild(s)}});
   let last=-1e9;
-  const play=()=>{const now=performance.now();if(now-last<4000)return;last=now;
+  let done=false;
+  const play=()=>{if(done)return;done=true;
     opts.forEach((o,i)=>{const b=o.querySelector('.btn');
       [o,b].forEach(el=>el&&el.classList.remove('lit','glow'));void o.offsetWidth;
-      setTimeout(()=>o.classList.add('lit'),250+i*380);
-      if(b)setTimeout(()=>{b.classList.add('lit','glow');setTimeout(()=>b.classList.remove('glow'),900)},650+i*380)})};
+      if(b)setTimeout(()=>b.classList.add('lit'),400+i*350)})};
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)play()}),{threshold:.55}).observe(G);
 }
 }
