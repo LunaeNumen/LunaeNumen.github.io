@@ -547,41 +547,47 @@ if(G){
 }
 }
 
-/* ===== v28: features page, read or watch each feature ===== */
+/* ===== v28/v31: a video for every feature, on the features page and on each feature page ===== */
 {
-const page=document.querySelector('.vmode');
-if(page){
-  const main=document.getElementById('main'),mode=page,btns=[...mode.querySelectorAll('button')];
+const mode=document.querySelector('.vmode');
+const kis=[...document.querySelectorAll('a.ki')],arts=[...document.querySelectorAll('article.feat[data-video]')];
+const items=mode?kis:arts;
+if(items.length){
   const AR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   const PL='<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg>';
-  const items=[...document.querySelectorAll('a.ki')];
-  const sec=a=>a.closest('section'),secName=a=>{const h=sec(a).querySelector('.fh');return h?h.textContent.replace(/^\d+/,'').trim():''};
-  items.forEach((a,k)=>{const w=document.createElement('div');w.className='kw';a.parentNode.insertBefore(w,a);
-    const has=!!a.dataset.video,len=a.dataset.len||'';
-    const t=document.createElement('button');t.type='button';t.className='kt';t.setAttribute('aria-label','Watch: '+a.querySelector('b').textContent);
-    t.innerHTML='<span class="g" aria-hidden="true"><i></i><i></i><i></i></span><span class="pl">'+PL+'</span><span class="ln'+(has?'':' soon')+'">'+(has?(len||'Watch'):'Video soon')+'</span>';
-    const v=document.createElement('button');v.type='button';v.className='kv'+(has?'':' soon');v.innerHTML='<span class="p">'+PL+'</span>'+(has?(len?'Watch · '+len:'Watch'):'Video soon');
-    v.setAttribute('aria-label','Watch: '+a.querySelector('b').textContent);
-    w.append(t,a,v);[t,v].forEach(b=>b.addEventListener('click',()=>open(k,b)))});
-  // switch
-  const set=(m,save)=>{const w=m==='watch';main.classList.toggle('fwatch',w);mode.classList.toggle('w',w);btns.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===m)));
-    if(save){try{localStorage.setItem('atcFeatMode',m)}catch(e){}history.replaceState(null,'',w?'#watch':location.pathname)}};
-  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.m,true)));
-  let m0='read';try{m0=localStorage.getItem('atcFeatMode')||'read'}catch(e){}if(location.hash==='#watch')m0='watch';set(m0,false);
-  // player
+  const info=el=>{if(el.matches('a.ki')){const h=el.closest('section').querySelector('.fh');
+      return {t:el.querySelector('b').textContent,d:el.querySelector('span').textContent,g:h?h.textContent.replace(/^\d+/,'').trim():'',href:el.getAttribute('href')}}
+    const k=el.querySelector('.kick'),h=el.querySelector('h2'),p=el.querySelector('.txt > p:not(.kick)');
+    return {t:k?k.textContent:(h?h.textContent:''),d:h?h.textContent:'',g:'',href:null}};
+  const label=el=>{const has=!!el.dataset.video,len=el.dataset.len||'';return has?(len?'Watch · '+len:'Watch the video'):'Video soon'};
+  items.forEach((el,k)=>{const has=!!el.dataset.video;
+    if(el.matches('a.ki')){const w=document.createElement('div');w.className='kw';el.parentNode.insertBefore(w,el);
+      const t=document.createElement('button');t.type='button';t.className='kt';t.setAttribute('aria-label','Watch: '+info(el).t);
+      t.innerHTML='<span class="g" aria-hidden="true"><i></i><i></i><i></i></span><span class="pl">'+PL+'</span><span class="ln'+(has?'':' soon')+'">'+(has?(el.dataset.len||'Watch'):'Video soon')+'</span>';
+      const v=document.createElement('button');v.type='button';v.className='kv'+(has?'':' soon');v.innerHTML='<span class="p">'+PL+'</span>'+(has?(el.dataset.len?'Watch · '+el.dataset.len:'Watch'):'Video soon');
+      v.setAttribute('aria-label','Watch: '+info(el).t);w.append(t,el,v);[t,v].forEach(b=>b.addEventListener('click',()=>open(k,b)))}
+    else{const tx=el.querySelector('.txt');if(!tx)return;const v=document.createElement('button');v.type='button';v.className='fwv'+(has?'':' soon');
+      v.innerHTML='<span class="p">'+PL+'</span><span>'+label(el)+'</span>';v.setAttribute('aria-label','Watch the video: '+info(el).t);
+      tx.appendChild(v);v.addEventListener('click',()=>open(k,v))}});
+  if(mode){const main=document.getElementById('main'),btns=[...mode.querySelectorAll('button')];
+    const set=(m,save)=>{const w=m==='watch';main.classList.toggle('fwatch',w);mode.classList.toggle('w',w);btns.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===m)));
+      if(save){try{localStorage.setItem('atcFeatMode',m)}catch(e){}history.replaceState(null,'',w?'#watch':location.pathname)}};
+    btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.m,true)));
+    let m0='read';try{m0=localStorage.getItem('atcFeatMode')||'read'}catch(e){}if(location.hash==='#watch')m0='watch';set(m0,false)}
   const box=document.createElement('div');box.className='vbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Feature video');
   box.innerHTML='<button class="x" type="button" aria-label="Close">×</button><div class="in"><div class="scr"></div><div class="bar"><div><small></small><h3></h3><p></p><a class="link rm" href="#">Read more</a></div><div class="ctl"><button type="button" class="pv" aria-label="Previous feature">'+AR+'</button><button type="button" class="nx" aria-label="Next feature">'+AR+'</button></div></div></div>';
   document.body.appendChild(box);
   const scr=box.querySelector('.scr'),Q=s=>box.querySelector(s);let cur=0,back=null;
+  if(items.length<2)Q('.ctl').style.display='none';
   const embed=u=>{let m;
     if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&autoplay=1';
     if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1';
     if(m=u.match(/loom\.com\/(?:share|embed)\/(\w+)/))return 'https://www.loom.com/embed/'+m[1]+'?autoplay=1';
     return null};
-  const load=k=>{cur=(k+items.length)%items.length;const a=items[cur],src=a.dataset.video,ti=a.querySelector('b').textContent;
-    Q('small').textContent=secName(a);Q('h3').textContent=ti;Q('p').textContent=a.querySelector('span').textContent;Q('.rm').href=a.getAttribute('href');
-    if(!src)scr.innerHTML='<div class="emp"><b>Video coming soon</b><span>Want to see '+ti+' now? Our team can show you live.</span><a class="btn p" href="demo.html">Book a demo '+AR+'</a></div>';
-    else{const e=embed(src);scr.innerHTML=e?'<iframe src="'+e+'" title="'+ti+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>':'<video src="'+src+'" controls autoplay playsinline></video>'}};
+  const load=k=>{cur=(k+items.length)%items.length;const el=items[cur],src=el.dataset.video,I=info(el);
+    Q('small').textContent=I.g;Q('small').hidden=!I.g;Q('h3').textContent=I.t;Q('p').textContent=I.d;const rm=Q('.rm');rm.hidden=!I.href;if(I.href)rm.href=I.href;
+    if(!src)scr.innerHTML='<div class="emp"><b>Video coming soon</b><span>Want to see '+I.t+' now? Our team can show you live.</span><a class="btn p" href="demo.html">Book a demo '+AR+'</a></div>';
+    else{const e=embed(src);scr.innerHTML=e?'<iframe src="'+e+'" title="'+I.t+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>':'<video src="'+src+'" controls autoplay playsinline></video>'}};
   const open=(k,from)=>{back=from;load(k);box.classList.add('open');document.documentElement.style.overflow='hidden';setTimeout(()=>Q('.x').focus(),50)};
   const close=()=>{box.classList.remove('open');document.documentElement.style.overflow='';setTimeout(()=>{scr.innerHTML=''},350);if(back)back.focus()};
   Q('.x').addEventListener('click',close);box.addEventListener('click',e=>{if(e.target===box)close()});

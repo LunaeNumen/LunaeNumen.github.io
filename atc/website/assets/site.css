@@ -1647,3 +1647,15 @@ body:not(.lightpage) .nav:not(.stuck) .bar{background:transparent;border-color:t
   .burger{margin-left:8px}
 }
 @media(max-width:420px){.nav .acts .btn{display:inline-flex!important}.nav .bar{padding-left:16px;gap:6px}.logo img{height:17px}.nav .acts .btn.p{padding:0 13px;font-size:13px}}
+
+/* ===== v31: watch button on every feature section ===== */
+.feat .fwv{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:0;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;color:#fff}
+.feat .fwv .p{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5ab8ff,#8f7dff);box-shadow:0 8px 24px -8px rgba(110,120,255,.8);transition:scale .35s var(--ease)}
+.feat .fwv .p svg{width:11px;height:13px;margin-left:2px}
+.feat .fwv:hover .p{scale:1.08}
+.feat .fwv span:last-child{border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px;transition:border-color .3s}
+.feat .fwv:hover span:last-child{border-color:#82e6ff}
+.feat .fwv.soon{color:rgba(236,238,255,.6)}
+.feat .fwv.soon .p{background:rgba(255,255,255,.1);box-shadow:none}
+.feat .fwv.soon span:last-child{border-color:transparent}
+.vbox .bar small[hidden],.vbox .rm[hidden]{display:none}
