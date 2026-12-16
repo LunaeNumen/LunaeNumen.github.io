@@ -72,7 +72,6 @@ def fnav(active):
   {out}
   <div class="fbot">
    <a class="chr" href="{CHROME}" target="_blank" rel="noopener"><span class="ic">{I["chrome"]}</span><span><b>Add to Chrome</b><small>Get the extension</small></span></a>
-   <a class="btn p" href="demo.html">Book a demo</a>
   </div>
  </div>
 </aside>
