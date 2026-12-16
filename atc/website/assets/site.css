@@ -1638,3 +1638,12 @@ body:not(.lightpage) .nav:not(.stuck) .bar{background:transparent;border-color:t
 .btn.p.lg::after,.nav .btn.p::after,.goband .btn.d::after{content:none!important;animation:none!important}
 .goband .opt .cshn{display:none}
 .goband .btn.glow{box-shadow:none!important}
+
+/* ===== v30: mobile nav. Demo button sits right, beside the menu; no second sticky demo bar ===== */
+.mcta{display:none!important}
+@media(max-width:980px){
+  .nav .acts{margin-left:auto!important;display:flex;align-items:center}
+  .nav .acts .btn.p{height:40px;padding:0 16px;font-size:14px}
+  .burger{margin-left:8px}
+}
+@media(max-width:420px){.nav .acts .btn{display:inline-flex!important}.nav .bar{padding-left:16px;gap:6px}.logo img{height:17px}.nav .acts .btn.p{padding:0 13px;font-size:13px}}
