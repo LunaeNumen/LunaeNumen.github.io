@@ -63,7 +63,7 @@ def fnav(active):
     out = ""
     for h, ic, n, subs in FNAV2:
         on = h == active
-        tag = '<span class="addon">Add-on</span>' if h == "ai.html" else ""
+        tag = '<span class="atag">Add-on</span>' if h == "ai.html" else ""
         sub = ("<ul>" + "".join(f'<li><a href="{h}{sh}">{sn}</a></li>' for sh, sn in subs) + "</ul>") if (on and subs) else ""
         out += f'<div class="fp{" on" if on else ""}"><a class="pg" href="{h}"{" aria-current=page" if on else ""}><span class="ic">{I[ic]}</span><span>{n}</span>{tag}</a>{sub}</div>'
     return f'''<aside class="fnav f2" aria-label="Features">
@@ -136,6 +136,7 @@ def header(active):
    <p>Your team enters quotes and sales from the browser, drops in quote PDFs and keeps their goals in view.</p>
    <a class="btn p" href="{CHROME}" target="_blank" rel="noopener">Add to Chrome {I["arrow"]}</a>
    <a class="link" href="team-performance.html#toolbar">How the toolbar works</a>
+   <a class="link" href="features.html#watch">Watch feature videos</a>
    <small>Works in Google Chrome on a computer.</small>
   </div>
  </div>
@@ -170,7 +171,7 @@ def footer():
  <div class="wrap">
   <div class="top">
    <div><img src="assets/logo-white.svg" alt="Agency Tool Chest" width="200" height="24"><p class="tag">Your agency,<br><span class="grad">finally in focus.</span></p></div>
-   <div><h5>Features</h5><ul><li><a href="features.html">All features</a></li>{sol}<li><a href="team-performance.html#toolbar">Chrome extension &amp; toolbar</a></li></ul></div>
+   <div><h5>Features</h5><ul><li><a href="features.html">All features</a></li>{sol}<li><a href="team-performance.html#toolbar">Chrome extension &amp; toolbar</a></li><li><a href="features.html#watch">Feature videos</a></li></ul></div>
    <div><h5>Company</h5><ul><li><a href="pricing.html">Pricing</a></li><li><a href="demo.html">Book a demo</a></li><li><a href="{SIGNUP}">Sign up</a></li><li><a href="{LOGIN}">Log in</a></li><li><a href="{CHROME}" target="_blank" rel="noopener">Download the Chrome extension</a></li><li><a href="https://agencytoolchest.com/quick-guide">Quick guide</a></li></ul></div>
    <div><h5>Talk to us</h5><ul><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li><li>Mon to Fri, 9 a.m. to 5 p.m. CST</li></ul></div>
   </div>
