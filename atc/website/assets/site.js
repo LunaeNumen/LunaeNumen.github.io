@@ -68,6 +68,8 @@ if(cv){
   }
   function placeChips(){
     const endX=geo.endX;
+    /* keep the plan cards apart: spacing is at least one card height plus a gap */
+    {const c0=$('.pchip',art),chh=c0?c0.offsetHeight:90,g=Math.max(.2,(chh+22)/H);LY[0]=.5-g;LY[1]=.5;LY[2]=.5+g}
     const OX=geo.mob?[0,0,0]:[0,30,10];
     $$('.pchip',art).forEach(c=>{const l=+c.dataset.n;c.style.left=(endX+14+OX[l])+'px';c.style.top=(H*LY[l])+'px'});
     /* inputs span the same height as the plan, and both headings share one line */
