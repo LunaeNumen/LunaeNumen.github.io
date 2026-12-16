@@ -75,11 +75,13 @@ FNAV2 = [
 
 def fnav(active):
     out = ""
-    for h, ic, n, subs in FNAV2:
+    for k, (h, ic, n, subs) in enumerate(FNAV2):
         on = h == active
+        num = f'<span class="fn">0{k}</span>' if k else ''
+        cls = f' c{k}' if k else ' fall'
         tag = '<span class="atag">Add-on</span>' if h == "ai.html" else ""
         sub = ("<ul>" + "".join(f'<li><a href="{h}{sh}">{sn}</a></li>' for sh, sn in subs) + "</ul>") if (on and subs) else ""
-        out += f'<div class="fp{" on" if on else ""}"><a class="pg" href="{h}"{" aria-current=page" if on else ""}><span class="ic">{I[ic]}</span><span>{n}</span>{tag}</a>{sub}</div>'
+        out += f'<div class="fp{cls}{" on" if on else ""}"><a class="pg" href="{h}"{" aria-current=page" if on else ""}>{num}<span class="ic">{I[ic]}</span><span class="pn">{n}</span>{tag}</a>{sub}</div>'
     return f'''<aside class="fnav f2" aria-label="Features">
  <div class="fin">
   <p class="fl">Features</p>
