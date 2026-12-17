@@ -22,6 +22,7 @@ I = {  # 24px line icons, stroke = currentColor
  "target": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.6" fill="#82e6ff" stroke="none"/></svg>',
  "leads": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><path d="M3 20h18"/><path d="M6 16V9M11 16V5M16 16v-4M20 16V8"/><circle cx="11" cy="5" r="1.6" fill="#82e6ff" stroke="none"/></svg>',
  "team": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1"/></svg>',
+ "keep": '<svg viewBox="0 0 24 24" fill="none" stroke="#9ff5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M19 4v4h-4"/><path d="M9 12.5l2 2 3.5-4"/></svg>',
  "pay": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg>',
  "ai": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5" stroke-linecap="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14z"/><path d="M12 7.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#82e6ff" stroke="none"/></svg>',
  "chrome": '<svg viewBox="0 0 24 24" fill="none" stroke="#c7b8ff" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8h8M9.2 13.6 5 6.6M14.8 13.6 10.6 20.4"/></svg>',
@@ -36,7 +37,8 @@ CHEV = '<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" s
 SUBS = {
  "lead-buying.html": [("lead-buying.html", "Lead Source dashboard"), ("lead-buying.html#hours", "Lead IQ buying hours"), ("lead-buying.html#campaigns", "Campaigns & sub-IDs"), ("lead-buying.html#zip", "ZIP code & audience")],
  "team-performance.html": [("team-performance.html#goals", "Goals & rankings"), ("team-performance.html#alerts", "Sale alerts"), ("team-performance.html#lead-routing", "Leads by producer")],
- "compensation.html": [("compensation.html#plans", "Commission plans"), ("compensation.html#rewrites", "Rewrite audit"), ("compensation.html#retention", "Retention lists")],
+ "compensation.html": [("compensation.html#plans", "Commission plans"), ("compensation.html#rewrites", "Rewrite audit")],
+ "retention.html": [("retention.html#lists", "Renewal and cancellation lists"), ("retention.html#distribution", "Shared across the team"), ("retention.html#care", "Birthdays and reviews")],
  "ai.html": [("ai.html#chat", "AI chat"), ("ai.html#reports", "Scheduled reports"), ("ai.html#calls", "Call analysis"), ("ai.html#ai-pricing", "AI pricing")],
 }
 
@@ -49,13 +51,14 @@ def stores(cls="stores"):
     return f'<div class="{cls}">' + one(APPSTORE, "apple", "Download on the", "App Store") + one(PLAYSTORE, "play", "Get it on", "Google Play") + '</div>'
 
 SOL = [
- ("lead-buying.html", "leads", "Leads & campaigns", "Which vendors, hours, campaigns and ZIPs pay back."),
+ ("lead-buying.html", "leads", "Analytics", "Lead sources, buying hours, campaigns and ZIPs, connected."),
  ("team-performance.html", "team", "Team performance", "Goals, rankings and alerts that coach for you."),
- ("compensation.html", "pay", "Compensation & revenue", "Commissions, bonuses and audits, calculated."),
+ ("retention.html", "keep", "Retention", "Renewals and cancellations as shared call lists."),
+ ("compensation.html", "pay", "Compensation", "Commissions, bonuses and audits, calculated."),
  ("ai.html", "ai", "AI analyst add-on", "Ask your numbers in plain words, get a report by email."),
 ]
 
-FEATPAGES = ["features.html", "lead-buying.html", "team-performance.html", "compensation.html", "ai.html"]
+FEATPAGES = ["features.html", "lead-buying.html", "team-performance.html", "retention.html", "compensation.html", "ai.html"]
 FNAV = [
  ("Overview", [("features.html", "All features")]),
  ("Leads & campaigns", [("lead-buying.html", "Lead optimization"), ("lead-buying.html#hours", "Best buying hours"), ("lead-buying.html#campaigns", "Campaign optimization"), ("lead-buying.html#zip", "ZIP Code & Audience")]),
@@ -67,9 +70,10 @@ FNAV = [
 
 FNAV2 = [
  ("features.html", "grid", "All features", []),
- ("lead-buying.html", "leads", "Leads & campaigns", [("#sources", "Lead Source dashboard"), ("#hours", "Lead IQ buying hours"), ("#campaigns", "Campaigns & sub-IDs"), ("#zip", "ZIP code & audience")]),
+ ("lead-buying.html", "leads", "Analytics", [("#sources", "Lead Source dashboard"), ("#hours", "Lead IQ buying hours"), ("#campaigns", "Campaigns & sub-IDs"), ("#zip", "ZIP code & audience")]),
  ("team-performance.html", "team", "Team performance", [("#goals", "Goals & rankings"), ("#alerts", "Sale alerts"), ("#toolbar", "Chrome toolbar"), ("#mobile", "Mobile app"), ("#lead-routing", "Leads by producer")]),
- ("compensation.html", "pay", "Compensation & revenue", [("#plans", "Commission plans"), ("#rewrites", "Rewrite audit"), ("#retention", "Retention lists")]),
+ ("retention.html", "keep", "Retention", [("#lists", "Call lists"), ("#distribution", "Shared work"), ("#care", "Birthdays & reviews")]),
+ ("compensation.html", "pay", "Compensation", [("#plans", "Commission plans"), ("#rewrites", "Rewrite audit")]),
  ("ai.html", "ai", "AI analyst", [("#chat", "AI chat"), ("#reports", "Scheduled reports"), ("#calls", "Call analysis"), ("#ai-pricing", "AI pricing")]),
 ]
 

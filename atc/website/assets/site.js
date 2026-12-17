@@ -176,22 +176,22 @@ $$('.heat').forEach(h=>{
 
 /* ---------- chat loop ---------- */
 $$('[data-chat]').forEach(box=>{
-  const convo=JSON.parse(box.dataset.chat);let i=0,on=false;
+  const convo=JSON.parse(box.dataset.chat);let i=0,on=false,round=0;
   async function play(){
     if(on)return;on=true;
     while(true){
       box.innerHTML='';
       for(const [who,txt] of convo){
         const b=document.createElement('div');b.className='bub '+who;box.appendChild(b);
-        if(who==='ai'&&!RM){b.classList.add('typing');const plain=txt.replace(/<[^>]+>/g,'');
+        if(who==='ai'&&!RM&&round>0){b.classList.add('typing');const plain=txt.replace(/<[^>]+>/g,'');
           for(let k=0;k<=plain.length;k+=2){b.textContent=plain.slice(0,k);await new Promise(r=>setTimeout(r,18))}
           b.classList.remove('typing')}
-        b.innerHTML=txt;await new Promise(r=>setTimeout(r,RM?0:900));
+        b.innerHTML=txt;await new Promise(r=>setTimeout(r,RM?0:(round?900:320)));
       }
-      if(RM)return;await new Promise(r=>setTimeout(r,4200));
+      round++;if(RM)return;await new Promise(r=>setTimeout(r,5200));
     }
   }
-  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)play()}),{threshold:.3});o.observe(box);
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)play()}),{threshold:0,rootMargin:'0px 0px 15% 0px'});o.observe(box);
 });
 
 /* ---------- count-up ---------- */
@@ -427,20 +427,20 @@ if(chips.length){let n=0;
 const L=document.querySelector('.lens');
 if(L){
   const C=[
-   {k:'By buying hour',c:'130,230,255',v:6.4,lab:['8a','10a','12p','2p','4p','6p','8p'],val:[14.8,15.8,13.2,12.1,11.0,7.2,6.4],hl:6,
-    ben:'Buy mornings, <em>skip 8 p.m.</em>',why:'Same vendor, same price, half the sales after dark. Move the evening budget to the hours that close.'},
-   {k:'By lead vendor',c:'182,156,255',v:5.2,lab:['Vendor A','Vendor B','Vendor C','Vendor D'],val:[16.1,13.4,11.9,5.2],hl:3,
-    ben:'Cut the vendor <em>dragging you down.</em>',why:'One source closes at a third of the others. Pause it and put that money where it pays back.'},
-   {k:'By publisher URL',c:'110,170,255',v:17.3,lab:['site 1','site 2','site 3','site 4','site 5'],val:[17.3,14.0,12.2,9.1,3.8],hl:0,
-    ben:'Ask your vendor for <em>more of what works.</em>',why:'Inside one vendor, one website closes far above the rest. Now you can ask for it by name.'},
-   {k:'By sub-ID',c:'214,140,255',v:18.2,lab:['4471','2208','0915','3302'],val:[18.2,12.9,10.4,4.6],hl:0,
-    ben:'Buy the traffic, <em>not the average.</em>',why:'Sub-IDs show which slice of a campaign turns into customers, and which one never will.'},
+   {k:'By lead buying hour',c:'130,230,255',v:6.4,lab:['8a','10a','12p','2p','4p','6p','8p'],val:[14.8,15.8,13.2,12.1,11.0,7.2,6.4],hl:6,
+    ben:'Buy your leads in the morning, <em>skip 8 p.m.</em>',why:'Leads you buy in the evening cost the same and close at half the rate. Move that budget to the hours that sell.'},
+   {k:'By lead source',c:'182,156,255',v:5.2,lab:['Source A','Source B','Source C','Source D'],val:[16.1,13.4,11.9,5.2],hl:3,
+    ben:'Cut the source <em>dragging you down.</em>',why:'One source closes at a third of the others. Pause it and put that money where it pays back.'},
    {k:'By producer',c:'255,143,208',v:7.4,lab:['Priya','Dan','Leah','Tomás'],val:[19.0,15.2,12.1,7.4],hl:3,
-    ben:'Coach one person, <em>not the whole team.</em>',why:'The team is fine. One producer is struggling with one kind of lead, and now you know which.'},
+    ben:'Coach one person, <em>not the whole team.</em>',why:'The team is fine. One producer is struggling, and now you know where to spend your coaching time.'},
+   {k:'By producer and source',c:'214,140,255',v:7.9,lab:['Dan · web','Dan · referral','Priya · web','Priya · referral'],val:[7.9,17.8,16.4,12.0],hl:0,
+    ben:'Give each lead to <em>the person who closes it.</em>',why:'Dan wins referrals and struggles with web leads. Route those to Priya and both numbers rise.'},
    {k:'By ZIP code',c:'94,234,212',v:5.9,lab:['76107','75034','76244','76008'],val:[17.6,14.1,11.3,5.9],hl:3,
     ben:'Spend where <em>your rate wins.</em>',why:'In some ZIP codes the competitor beats your price every time. Stop buying leads there.'},
    {k:'By audience',c:'255,190,120',v:6.1,lab:['35–44','45–54','55–64','65+'],val:[15.4,14.2,11.8,6.1],hl:3,
     ben:'Stop paying for people <em>you rarely win.</em>',why:'Age, home value and year built show who actually buys from you, so you can target them.'},
+   {k:'By bundle',c:'110,170,255',v:8.1,lab:['Auto only','Home only','Home + auto','Auto + renters'],val:[8.1,9.0,18.4,15.2],hl:0,
+    ben:'Quote the bundle, <em>not the single policy.</em>',why:'Single-policy quotes close at half the bundle rate. Coaching on bundles lifts the whole team.'},
    {k:'By requote',c:'160,200,255',v:16.8,lab:['1st quote','2nd','3rd','4th+'],val:[10.9,16.8,9.4,4.2],hl:1,
     ben:'Know when a second quote <em>is worth it.</em>',why:'Second quotes close better than first ones. After the third, let it go.'},
   ];
@@ -449,7 +449,7 @@ if(L){
   const bars=$('.lbars'),pills=$('.pills'),vEl=$('.num .v'),dl=$('.num .dl'),ben=$('.ben'),why=$('.why'),ctx=$('.ctx'),ix=$('.ix'),vt=$('.vt');
   const B=[];for(let i=0;i<N;i++){const b=document.createElement('div');b.className='b';b.style.setProperty('--k',i);b.innerHTML='<em></em><i></i><span></span>';bars.appendChild(b);B.push(b)}
   bars.style.setProperty('--avg',AVG/MAX);
-  C.forEach((c,i)=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=c.k.replace('By ','');bt.addEventListener('click',()=>go(i+1));li.appendChild(bt);pills.appendChild(li)});
+  C.forEach((c,i)=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+c.k.replace('By lead ','').replace('By ','').replace('producer and source','producer × source');bt.addEventListener('click',()=>go(i+1));li.appendChild(bt);pills.appendChild(li)});
   const PB=[...pills.querySelectorAll('button')];
   let cur=-1,shown=AVG,anim;
   const roll=to=>{cancelAnimationFrame(anim);const from=shown,t0=performance.now(),d=700;
@@ -461,13 +461,13 @@ if(L){
     const col=c?c.c:'157,152,255';L.style.setProperty('--lc',col);
     ix.textContent=c?String(s).padStart(2,'0')+' / 08':(fin?'08 / 08':'00 / 08');
     L.style.setProperty('--lp',c?s/C.length:(fin?1:0));
-    swap(ctx,c?c.k:(fin?'Biggest drag · lead vendor':'Whole agency'));
+    swap(ctx,c?c.k:(fin?'The full picture':'Whole agency'));
     if(c){roll(c.v);const d=c.v-AVG;dl.hidden=false;dl.className='dl '+(d<0?'dn':'up');dl.textContent=(d<0?'−':'+')+Math.abs(d).toFixed(1)+' pts';
       dl.style.animation='none';void dl.offsetWidth;dl.style.animation='';
       swap(ben.firstElementChild||ben,c.ben);swap(why,c.why);vt.textContent='Closing ratio '+c.k.toLowerCase()}
-    else{roll(AVG);dl.hidden=true;swap(ben.firstElementChild||ben,fin?'Fix the vendor first. <em>It costs you the most.</em>':'One number. Eight places it could be coming from.');
-      swap(why,fin?'Your weakest vendor closes 5.2%. Move that budget and you win back more than any other fix would.':'Scroll to see it through each one.');vt.textContent='Closing ratio'}
-    const data=c||{lab:['Hours','Vendors','URLs','Sub-IDs','Producers','ZIPs','Audience'],val:[12.6,12.6,12.6,12.6,12.6,12.6,12.6],hl:-1};
+    else{roll(AVG);dl.hidden=true;swap(ben.firstElementChild||ben,fin?'Every angle, <em>in one place.</em>':'One closing ratio. Eight places the real cause could hide.');
+      swap(why,fin?'ATC breaks your closing ratio down by buying hour, lead source, producer, ZIP code, audience, bundle and requote, so you can see exactly where it drops. Here, it was one lead source.':'Scroll, and ATC checks each one for you.');vt.textContent='Closing ratio'}
+    const data=c||{lab:['Hours','Sources','Staff','ZIPs','Audience','Bundles','Requotes'],val:[12.6,12.6,12.6,12.6,12.6,12.6,12.6],hl:-1};
     B.forEach((b,i)=>{const on=i<data.val.length;b.classList.toggle('off',!on);b.classList.toggle('hl',i===data.hl);
       if(on){b.style.setProperty('--h',(data.val[i]/MAX).toFixed(3));b.querySelector('em').textContent=data.val[i].toFixed(1)+'%';b.querySelector('span').textContent=data.lab[i]}
       else b.style.setProperty('--h',0)});
@@ -510,17 +510,16 @@ if(X){
 const L=document.querySelector('.lens');
 if(L){
   const viz=L.querySelector('.lviz'),NS='http://www.w3.org/2000/svg';
-  const N=[['Buying hour','6.4%','130,230,255'],['Lead vendor','5.2%','182,156,255'],['Publisher URL','17.3%','110,170,255'],['Sub-ID','18.2%','214,140,255'],
-           ['Producer','7.4%','255,143,208'],['ZIP code','5.9%','94,234,212'],['Audience','6.1%','255,190,120'],['Requote','16.8%','160,200,255']];
-  const W=640,H=470,cx=W/2,cy=H/2;
+  const N=[['Buying hour','6.4%','130,230,255'],['Lead source','5.2%','182,156,255'],['Producer','7.4%','255,143,208'],['Producer × source','7.9%','214,140,255'],['ZIP code','5.9%','94,234,212'],['Audience','6.1%','255,190,120'],['Bundles','8.1%','110,170,255'],['Requote','16.8%','160,200,255']];
+  const W=640,H=510,cx=W/2,cy=H/2;
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('class','spd');svg.setAttribute('aria-hidden','true');
   let defs='<defs><radialGradient id="spc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8f7dff" stop-opacity=".55"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/></radialGradient></defs>';
   let lines='',nodes='';
   N.forEach(([n,v,c],i)=>{const a=-Math.PI/2+i*Math.PI*2/N.length,x=cx+Math.cos(a)*250,y=cy+Math.sin(a)*178;
     const mx=cx+Math.cos(a+.35)*120,my=cy+Math.sin(a+.35)*90,d=`M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${cx} ${cy}`;
     lines+=`<path class="ln" d="${d}" pathLength="100" style="--c:${c};--i:${i}"/><path class="pl" d="${d}" pathLength="100" style="--c:${c};--i:${i}"/>`;
-    const right=Math.cos(a)>.2,left=Math.cos(a)<-.2,anchor=right?'start':left?'end':'middle',tx=x+(right?16:left?-16:0),ty=y+(Math.abs(Math.cos(a))<=.2?(Math.sin(a)<0?-18:30):5);
-    nodes+=`<g class="nd" style="--c:${c};--i:${i}"><circle class="halo" cx="${x}" cy="${y}" r="16"/><circle class="dot" cx="${x}" cy="${y}" r="5.5"/><text x="${tx}" y="${ty}" text-anchor="${anchor}"><tspan class="nm">${n}</tspan><tspan class="vv" x="${tx}" dy="17">${v}</tspan></text></g>`});
+    const right=Math.cos(a)>.2,left=Math.cos(a)<-.2,anchor=right?'start':left?'end':'middle',tx=x+(right?16:left?-16:0),ty=y+(Math.abs(Math.cos(a))<=.2?(Math.sin(a)<0?-46:38):-4);
+    nodes+=`<g class="nd" style="--c:${c};--i:${i}"><circle class="halo" cx="${x}" cy="${y}" r="16"/><circle class="dot" cx="${x}" cy="${y}" r="5.5"/><text x="${tx}" y="${ty}" text-anchor="${anchor}"><tspan class="nm">${n}</tspan><tspan class="vv" x="${tx}" dy="22">${v}</tspan></text></g>`});
   svg.innerHTML=defs+lines+`<circle cx="${cx}" cy="${cy}" r="92" fill="url(#spc)"/><circle class="core" cx="${cx}" cy="${cy}" r="46"/><text class="cv" x="${cx}" y="${cy+8}" text-anchor="middle">12.6%</text><text class="ck" x="${cx}" y="${cy+28}" text-anchor="middle">closing ratio</text>`+nodes;
   viz.insertBefore(svg,viz.firstChild);
   const sync=()=>{const fin=L.classList.contains('fin'),ix=(L.querySelector('.ix')||{}).textContent||'';const intro=!fin&&!L.querySelector('.pills .on');
@@ -596,5 +595,29 @@ if(items.length){
   Q('.pv').addEventListener('click',()=>load(cur-1));Q('.nx').addEventListener('click',()=>load(cur+1));
   addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1);
     if(e.key==='Tab'){const f=[...box.querySelectorAll('button,a,iframe,video')].filter(x=>x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+}
+}
+
+/* ===== v53: redrawn toolbar logs a sale every few seconds ===== */
+{
+const X=document.querySelector('.tb3');
+if(X){
+  const q=k=>X.querySelector(k),pv=q('.pv'),pn=q('.pn'),ai=q('.ai'),f1=q('.f1'),f2=q('.f2'),f3=q('.f3'),tn=q('.tn'),ta=q('.ta'),add=q('.add'),cv=q('.conf'),ctx=cv.getContext('2d');
+  const sales=[1320,980,1650,1140,890];let prem=17000,pol=7,items=41,k=0,timer,run=false,parts=[],raf;
+  const fmt=n=>'$'+n.toLocaleString('en-US');
+  const paint=()=>{pv.textContent=fmt(prem);pn.textContent=pol;ai.textContent=items;f1.style.setProperty('--p',Math.min(100,prem/250)+'%');f2.style.setProperty('--p',Math.min(100,pol/12*100)+'%');f3.style.setProperty('--p',Math.min(100,items/60*100)+'%')};
+  const bump=el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+  const confetti=()=>{const r=cv.getBoundingClientRect(),D=Math.min(devicePixelRatio||1,2);cv.width=r.width*D;cv.height=r.height*D;ctx.setTransform(D,0,0,D,0,0);
+    const a=add.getBoundingClientRect(),ox=a.left-r.left+a.width/2,oy=a.top-r.top;const cols=['#82e6ff','#b69cff','#ff8fd0','#9ff5d2','#ffd37a'];
+    for(let i=0;i<60;i++)parts.push({x:ox,y:oy,vx:(Math.random()-.65)*6,vy:-Math.random()*8-3,r:Math.random()*3,s:3+Math.random()*4,c:cols[i%5],life:1});
+    cancelAnimationFrame(raf);const f=()=>{ctx.clearRect(0,0,r.width,r.height);parts=parts.filter(p=>p.life>0);
+      parts.forEach(p=>{p.vy+=.26;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.life-=.013;ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+      if(parts.length)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  const sale=()=>{const amt=sales[k++%sales.length];add.classList.add('press');setTimeout(()=>add.classList.remove('press'),220);
+    setTimeout(()=>{if(pol>=12){prem=17000;pol=7;items=41}prem+=amt;pol+=1;items+=1;paint();[pv,pn.parentNode,ai].forEach(bump);
+      ta.textContent='Auto · '+fmt(amt)+' premium';tn.classList.add('show');confetti();setTimeout(()=>tn.classList.remove('show'),2400)},300)};
+  paint();
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!run){run=true;setTimeout(sale,1200);timer=setInterval(sale,4400)}
+    else if(!e.isIntersecting&&run){run=false;clearInterval(timer)}}),{threshold:.4}).observe(X);
 }
 }
