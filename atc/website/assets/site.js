@@ -427,29 +427,33 @@ if(chips.length){let n=0;
 const L=document.querySelector('.lens');
 if(L){
   const C=[
-   {k:'By lead buying hour',c:'130,230,255',v:6.4,lab:['8a','10a','12p','2p','4p','6p','8p'],val:[14.8,15.8,13.2,12.1,11.0,7.2,6.4],hl:6,
-    ben:'Buy your leads in the morning, <em>skip 8 p.m.</em>',why:'Leads you buy in the evening cost the same and close at half the rate. Move that budget to the hours that sell.'},
-   {k:'By lead source',c:'182,156,255',v:5.2,lab:['Source A','Source B','Source C','Source D'],val:[16.1,13.4,11.9,5.2],hl:3,
-    ben:'Cut the source <em>dragging you down.</em>',why:'One source closes at a third of the others. Pause it and put that money where it pays back.'},
-   {k:'By producer',c:'255,143,208',v:7.4,lab:['Priya','Dan','Leah','Tomás'],val:[19.0,15.2,12.1,7.4],hl:3,
-    ben:'Coach one person, <em>not the whole team.</em>',why:'The team is fine. One producer is struggling, and now you know where to spend your coaching time.'},
-   {k:'By producer and source',c:'214,140,255',v:7.9,lab:['Dan · web','Dan · referral','Priya · web','Priya · referral'],val:[7.9,17.8,16.4,12.0],hl:0,
-    ben:'Give each lead to <em>the person who closes it.</em>',why:'Dan wins referrals and struggles with web leads. Route those to Priya and both numbers rise.'},
-   {k:'By ZIP code',c:'94,234,212',v:5.9,lab:['76107','75034','76244','76008'],val:[17.6,14.1,11.3,5.9],hl:3,
-    ben:'Spend where <em>your rate wins.</em>',why:'In some ZIP codes the competitor beats your price every time. Stop buying leads there.'},
-   {k:'By audience',c:'255,190,120',v:6.1,lab:['35–44','45–54','55–64','65+'],val:[15.4,14.2,11.8,6.1],hl:3,
-    ben:'Stop paying for people <em>you rarely win.</em>',why:'Age, home value and year built show who actually buys from you, so you can target them.'},
-   {k:'By bundle',c:'110,170,255',v:8.1,lab:['Auto only','Home only','Home + auto','Auto + renters'],val:[8.1,9.0,18.4,15.2],hl:0,
-    ben:'Quote the bundle, <em>not the single policy.</em>',why:'Single-policy quotes close at half the bundle rate. Coaching on bundles lifts the whole team.'},
-   {k:'By requote',c:'160,200,255',v:16.8,lab:['1st quote','2nd','3rd','4th+'],val:[10.9,16.8,9.4,4.2],hl:1,
-    ben:'Know when a second quote <em>is worth it.</em>',why:'Second quotes close better than first ones. After the third, let it go.'},
+   {k:'Team execution',t:'Execution',c:'255,143,208',v:7.9,cn:['Producer','Lead source','Audience'],vt:'Closing ratio by producer and lead source',
+    lab:['Priya · web','Leah · web','Dan · web','Dan · referral'],val:[16.4,14.0,7.9,17.8],hl:2,
+    ben:'Is your team closing <em>what it’s given?</em>',why:'Dan wins referrals and struggles with web leads. Coach him there, and route web leads to Priya meanwhile.',
+    chk:'<b>Cross-checked</b>Same leads, same audience as the rest of the team. The gap is execution.'},
+   {k:'Lead buying',t:'Lead buying',c:'182,156,255',v:4.8,cn:['Vendor','Campaign & filter set','Sub-ID'],vt:'Closing ratio by campaign and filter set',
+    lab:['Set A','Set B','Set C','Set D'],val:[16.1,13.4,11.9,4.8],hl:3,
+    ben:'Are you buying <em>the right leads?</em>',why:'One filter set closes at a third of the others. Tighten it, and spend that budget on the sets that close.',
+    chk:'<b>Cross-checked</b>Low for every producer who worked it. It’s the leads, not the people.'},
+   {k:'Buying hours',t:'Buying hours',c:'130,230,255',v:6.4,cn:['Lead hour','Cost per lead','Who’s working'],vt:'Closing ratio by lead buying hour',
+    lab:['8a','10a','12p','2p','4p','6p','8p'],val:[14.8,15.8,13.2,12.1,11.0,7.2,6.4],hl:6,
+    ben:'Are you buying at <em>the right times?</em>',why:'Other agencies bid on the same leads, so cost and close rate shift hour by hour. Buy in the mornings, when your team can call.',
+    chk:'<b>Cross-checked</b>Evening leads cost the same, and fewer producers are on to call them.'},
+   {k:'Carrier fit',t:'Carrier fit',c:'94,234,212',v:5.9,cn:['Audience','ZIP code','Your quote vs. competitor'],vt:'Closing ratio by ZIP code',
+    lab:['76107','75034','76244','76008'],val:[17.6,14.1,11.3,5.9],hl:3,
+    ben:'Is your rate <em>winning these customers?</em>',why:'In some ZIP codes a competitor beats your quote again and again. Buy leads where your rate wins.',
+    chk:'<b>Cross-checked</b>Three producers miss in the same ZIPs. It’s the rate, not the people.'},
+   {k:'Lasting growth',t:'Lasting growth',c:'110,170,255',v:8.1,cn:['New households','Bundles & requotes','Renewals'],vt:'Closing ratio by what was quoted',
+    lab:['Auto only','Home only','Home + auto','Auto + renters'],val:[8.1,9.0,18.4,15.2],hl:0,
+    ben:'Is new business <em>staying on the books?</em>',why:'Single-policy quotes close at half the bundle rate. Bundle at the first sale, then work renewals early.',
+    chk:'<b>Cross-checked</b>Second quotes close better than first ones. After the third, let it go.'},
   ];
   const AVG=12.6,MAX=20,N=7;
   const $=s=>L.querySelector(s);
-  const bars=$('.lbars'),pills=$('.pills'),vEl=$('.num .v'),dl=$('.num .dl'),ben=$('.ben'),why=$('.why'),ctx=$('.ctx'),ix=$('.ix'),vt=$('.vt');
+  const bars=$('.lbars'),pills=$('.pills'),vEl=$('.num .v'),dl=$('.num .dl'),ben=$('.ben'),why=$('.why'),ctx=$('.ctx'),ix=$('.ix'),vt=$('.vt'),cnx=$('.cnx'),chk=$('.lchk');
   const B=[];for(let i=0;i<N;i++){const b=document.createElement('div');b.className='b';b.style.setProperty('--k',i);b.innerHTML='<em></em><i></i><span></span>';bars.appendChild(b);B.push(b)}
   bars.style.setProperty('--avg',AVG/MAX);
-  C.forEach((c,i)=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+c.k.replace('By lead ','').replace('By ','').replace('producer and source','producer × source');bt.addEventListener('click',()=>go(i+1));li.appendChild(bt);pills.appendChild(li)});
+  C.forEach((c,i)=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+c.t;bt.addEventListener('click',()=>go(i+1));li.appendChild(bt);pills.appendChild(li)});
   const PB=[...pills.querySelectorAll('button')];
   let cur=-1,shown=AVG,anim;
   const roll=to=>{cancelAnimationFrame(anim);const from=shown,t0=performance.now(),d=700;
@@ -459,14 +463,16 @@ if(L){
     const c=C[s-1],fin=s>C.length;
     L.classList.toggle('fin',fin);
     const col=c?c.c:'157,152,255';L.style.setProperty('--lc',col);
-    ix.textContent=c?String(s).padStart(2,'0')+' / 08':(fin?'08 / 08':'00 / 08');
+    ix.textContent=c?String(s).padStart(2,'0')+' / 05':(fin?'05 / 05':'00 / 05');
     L.style.setProperty('--lp',c?s/C.length:(fin?1:0));
-    swap(ctx,c?c.k:(fin?'The full picture':'Whole agency'));
+    swap(ctx,c?c.k:'Whole agency');
+    if(cnx){if(c)swap(cnx,'<small>Connects</small>'+c.cn.map(x=>'<span>'+x+'</span>').join('<i></i>'));cnx.classList.toggle('gone',!c);if(!c)cnx.classList.remove('swap')}
+    if(chk){if(c)swap(chk,c.chk);chk.classList.toggle('gone',!c);if(!c)chk.classList.remove('swap')}
     if(c){roll(c.v);const d=c.v-AVG;dl.hidden=false;dl.className='dl '+(d<0?'dn':'up');dl.textContent=(d<0?'−':'+')+Math.abs(d).toFixed(1)+' pts';
       dl.style.animation='none';void dl.offsetWidth;dl.style.animation='';
-      swap(ben.firstElementChild||ben,c.ben);swap(why,c.why);vt.textContent='Closing ratio '+c.k.toLowerCase()}
-    else{roll(AVG);dl.hidden=true;swap(ben.firstElementChild||ben,fin?'Every angle, <em>in one place.</em>':'One closing ratio. Eight places the real cause could hide.');
-      swap(why,fin?'ATC breaks your closing ratio down by buying hour, lead source, producer, ZIP code, audience, bundle and requote, so you can see exactly where it drops. Here, it was one lead source.':'Scroll, and ATC checks each one for you.');vt.textContent='Closing ratio'}
+      swap(ben.firstElementChild||ben,c.ben);swap(why,c.why);vt.textContent=c.vt}
+    else{roll(AVG);dl.hidden=true;swap(ben.firstElementChild||ben,'Find what causes the growth stalls <em>in your own agency.</em>');
+      swap(why,'');vt.textContent='Closing ratio'}
     const data=c||{lab:['Hours','Sources','Staff','ZIPs','Audience','Bundles','Requotes'],val:[12.6,12.6,12.6,12.6,12.6,12.6,12.6],hl:-1};
     B.forEach((b,i)=>{const on=i<data.val.length;b.classList.toggle('off',!on);b.classList.toggle('hl',i===data.hl);
       if(on){b.style.setProperty('--h',(data.val[i]/MAX).toFixed(3));b.querySelector('em').textContent=data.val[i].toFixed(1)+'%';b.querySelector('span').textContent=data.lab[i]}
@@ -510,7 +516,7 @@ if(X){
 const L=document.querySelector('.lens');
 if(L){
   const viz=L.querySelector('.lviz'),NS='http://www.w3.org/2000/svg';
-  const N=[['Buying hour','6.4%','130,230,255'],['Lead source','5.2%','182,156,255'],['Producer','7.4%','255,143,208'],['Producer × source','7.9%','214,140,255'],['ZIP code','5.9%','94,234,212'],['Audience','6.1%','255,190,120'],['Bundles','8.1%','110,170,255'],['Requote','16.8%','160,200,255']];
+  const N=[['Execution','7.9%','255,143,208'],['Lead buying','4.8%','182,156,255'],['Buying hours','6.4%','130,230,255'],['Carrier fit','5.9%','94,234,212'],['Lasting growth','8.1%','110,170,255']];
   const W=640,H=510,cx=W/2,cy=H/2;
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('class','spd');svg.setAttribute('aria-hidden','true');
   let defs='<defs><radialGradient id="spc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8f7dff" stop-opacity=".55"/><stop offset="1" stop-color="#8f7dff" stop-opacity="0"/></radialGradient></defs>';

@@ -2389,3 +2389,85 @@ footer .dgb{display:flex;gap:8px;margin:0}
 .tb3 .lg{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:0}
 .tb3 .lg img{width:58%;height:auto;display:block}
 .hero2 .lead.hl2{max-width:720px}
+.door .dsum{margin:10px 0 0;max-width:520px;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(19px,1.6vw,23px);line-height:1.3;color:rgba(236,238,255,.82)}
+.stack .door{grid-template-areas:"ask art" "dsum art" "tag art" "fl art" "go art";grid-template-rows:auto auto auto 1fr auto}
+.stack .door .dsum{grid-area:dsum;margin:14px 0 26px;font-family:inherit;font-style:normal;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:rgba(236,238,255,.68)}
+@media(max-width:900px){.stack .door{grid-template-areas:"ask" "dsum" "art" "tag" "fl" "go";grid-template-rows:none}.stack .door .dsum{margin:10px 0 18px}}
+
+.extrow .enote{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:15px;line-height:1.55;color:rgba(236,238,255,.6)}.extrow .enote b{font-weight:400;color:#fff}
+.extrow .enote+.link{display:inline-block;margin-top:22px}
+
+/* v57 lens: five checks. "Connects" row of labels joined by a hairline, cross-check as a floating dark notification */
+.lens{height:calc(100svh + 6 * 60svh)}
+@media(max-width:900px){.lens{height:calc(100svh + 6 * 52svh)}}
+.lens .cnx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:18px 0 0;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(236,238,255,.82);min-height:18px;transition:opacity .4s}
+.lens .cnx small{font-size:inherit;color:rgba(236,238,255,.42);margin-right:14px}
+.lens .cnx span{white-space:nowrap;color:rgb(var(--lc,157,152,255));transition:color .8s}
+.lens .cnx i{display:inline-block;width:26px;height:1px;margin:0 10px;background:linear-gradient(90deg,rgba(var(--lc,157,152,255),.15),rgba(var(--lc,157,152,255),.7),rgba(var(--lc,157,152,255),.15))}
+.lens .cnx.gone,.lens .lchk.gone{opacity:0;pointer-events:none}
+.lens .vcard{overflow:visible}
+.lens .lchk{position:absolute;z-index:4;right:-26px;top:-34px;max-width:300px;margin:0;padding:13px 18px 14px 48px;border-radius:18px;border:1px solid transparent;
+ font-size:13.5px;line-height:1.45;color:rgba(222,226,255,.7);
+ background:linear-gradient(155deg,rgba(44,40,120,.9),rgba(17,15,58,.94)) padding-box,
+  linear-gradient(120deg,rgba(var(--lc,130,230,255),.8),rgba(169,155,255,.2) 45%,rgba(169,155,255,.08) 70%,rgba(var(--lc,130,230,255),.35)) border-box;
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+ box-shadow:0 30px 60px -22px rgba(2,1,18,.95),0 0 46px -14px rgba(var(--lc,130,230,255),.4),inset 0 1px 0 rgba(255,255,255,.08);transition:opacity .4s}
+.lens .lchk b{display:block;margin-bottom:2px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.lens .lchk::before{content:"";position:absolute;left:15px;top:15px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,rgba(var(--lc),.3),rgba(var(--lc),.06) 70%);box-shadow:inset 0 0 0 1px rgba(var(--lc),.5)}
+.lens .lchk::after{content:"";position:absolute;left:22px;top:22px;width:6px;height:6px;border-radius:50%;background:rgb(var(--lc));box-shadow:0 0 10px rgb(var(--lc));animation:sayping 2.4s ease-in-out infinite}
+.lens.sp .lchk{display:none}
+@media(min-width:701px){.lens .pills{grid-template-columns:repeat(5,minmax(max-content,1fr))}}
+@media(max-width:700px){
+ .lens .cnx{margin-top:10px;font-size:9.5px;letter-spacing:.12em}.lens .cnx small{margin-right:8px}.lens .cnx i{width:14px;margin:0 6px}
+ .lens .lchk{position:relative;right:auto;top:auto;max-width:none;margin:10px 0 0;font-size:12.5px;padding:10px 14px 11px 42px}
+ .lens .lchk::before{left:12px;top:12px}.lens .lchk::after{left:19px;top:19px}
+ .lens .pills{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .lens .h2{font-size:23px;margin-bottom:8px}
+ .lens .num{font-size:62px}.lens .ben{font-size:19px;margin:6px 0 4px;min-height:0}.lens .why{font-size:13.5px}
+ .lens .lbars{height:124px}.lens .lbars .b span{font-size:10px}.lens .vcard{padding:12px 12px 8px}.lens .vhead{margin-bottom:8px}.lens .vhead b{font-size:13px}
+ .lens .lchk{font-size:12px;margin-top:8px;padding:8px 12px 9px 40px}
+ .lens .pills{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:10px}
+ .lens .pills button{font-size:0;justify-content:center;padding:10px 0}.lens .pills button small{font-size:15px}
+}
+
+/* v57 feature pages: pattern -> cross-check -> decision, three steps on a hairline */
+.dec3{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.1);counter-reset:none}
+.dec3 li{position:relative;padding:14px 18px 0 0;font-size:14px;line-height:1.45;color:rgba(236,238,255,.78)}
+.dec3 li+li{padding-left:18px;border-left:1px solid rgba(255,255,255,.07)}
+.dec3 li::before{content:"";position:absolute;top:-1px;left:0;width:38px;height:2px;background:var(--dc,#82e6ff);box-shadow:0 0 10px var(--dc,#82e6ff)}
+.dec3 li+li::before{left:18px}
+.dec3 li:nth-child(2){--dc:#b69cff}.dec3 li:nth-child(3){--dc:#9ff5d2;color:#fff}
+.dec3 small{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dc,#82e6ff)}
+.dec3 small i{font-family:"Instrument Serif",serif;font-size:14px;letter-spacing:0;text-transform:none;color:rgba(236,238,255,.4)}
+@media(max-width:700px){.dec3{grid-template-columns:1fr}.dec3 li,.dec3 li+li{padding:12px 0 12px;border-left:0;border-bottom:1px solid rgba(255,255,255,.07)}.dec3 li+li::before{left:0}}
+.feat .txt .dec3 li{display:block;gap:0;font-size:14px;color:rgba(236,238,255,.78)}
+.feat .txt .dec3 li:nth-child(3){color:#fff}
+.feat .txt .dec3 li::before{content:"";flex:none;margin:0;border-radius:0;width:38px;height:2px;top:-1px;background:var(--dc,#82e6ff);box-shadow:0 0 10px var(--dc,#82e6ff);border:0}
+.feat .txt .dec3 li::after{content:none}
+.feat .txt .dec3 small{white-space:nowrap}
+
+/* v58 lens: cross-check sits in the card under the bars; tabs stack number over label in five equal columns */
+.lens .lchk{position:relative;right:auto;top:auto;max-width:none;margin:16px 0 4px;padding:12px 16px 13px 46px;font-size:13.5px}
+.lens .lchk::before{left:14px;top:14px}.lens .lchk::after{left:21px;top:21px}
+.lens .lbars{height:clamp(190px,27vh,300px)}
+.lens .pills,.lens .pills[class]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(8px,1.2vw,18px);justify-content:stretch}
+.lens .pills button,.lens .pills button[type]{flex-direction:column;align-items:flex-start;gap:3px;padding:12px 0 12px;white-space:normal;text-align:left;font-size:10.5px;letter-spacing:.12em;line-height:1.3}
+.lens .pills button small{font-size:15px;line-height:1}
+@media(min-width:701px){.lens .pills{grid-template-columns:repeat(5,minmax(0,1fr))}.lens .pills button{padding-right:0}}
+@media(max-width:700px){
+ .lens .lbars{height:118px}.lens .lchk{margin-top:8px;padding:8px 12px 9px 40px;font-size:12px}.lens .lchk::before{left:12px;top:11px}.lens .lchk::after{left:19px;top:18px}
+ .lens .pills button{font-size:0;align-items:center;padding:10px 0}.lens .pills button small{font-size:15px}
+}
+.lens .pills button,.lens .pills button[type]{letter-spacing:.09em}
+@media(max-width:700px){.lens .pills button[type]{font-size:0;align-items:center;padding:10px 0}.lens .pills button[type] small{font-size:15px}}
+
+/* v59 lens tabs: two rows (3 + 2), number and label on one line */
+@media(min-width:701px){
+ .lens .pills,.lens .pills[class]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;border-top:0}
+ .lens .pills li{border-top:1px solid rgba(255,255,255,.08)}
+ .lens .pills button,.lens .pills button[type]{flex-direction:row;align-items:baseline;gap:8px;white-space:nowrap;padding:13px 0;font-size:11px;letter-spacing:.12em}
+ .lens .pills button small{font-size:15px}
+}
+.lens .lbars .b span{font-size:11px;left:-8px;right:-8px}
