@@ -70,18 +70,15 @@ const steps4=x=>x.c.c.map((_,i)=>`<b class="${i==x.i?'cu':got(x.c)[i]>=0?'on':''
 const LINKS=`<nav class="lnk" aria-label="Rate it on">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
 const MATES='https://oscars-mates.kalinka.cat/';
-const INFO=()=>[
-['The score','Yes counts in full, Meh counts half, No counts nothing. Each category gets the average of its answers. More weighs three times as much as Less, and Skip is left out. The result runs from 1 to 10.'],
-['The verdict','Saved from 7 up, In limbo from 4 to 6, Damned at 3 and below.'],
-['Your answers',PWA?'Answers and weights stay on this device. No account, no tracking. Clearing the browser’s data erases them.':'Answers stay on this device. Weights are saved with your Claude account.'],
-...(PWA?[['Offline','After the first visit it works without internet.']]:[]),
-['Pictures','Old prints from The Metropolitan Museum of Art, New York. Public domain. Scales and crown by Lorc, game-icons.net, CC BY 3.0.'],
-['Typefaces','Grenze by Omnibus-Type. Pirata One by Rodrigo Fuenzalida and Nicolas Massi. Both under the SIL Open Font License.'],
-['Independence','Not affiliated with Filmweb, IMDb, Rotten Tomatoes or the Academy.']];
+// Trzy osobne grupy: zasady, prywatność, źródła.
+const INFO=()=>`<section class="gi how"><h2>How the score works</h2><p>Yes counts in full, Meh counts half and No counts nothing. Each category gets the average of its answers.</p><p>A category set to More weighs three times as much as one set to Less. Skip leaves it out.</p>
+<ul class="sc">${[['Damned','1 to 3'],['In limbo','4 to 6'],['Saved','7 to 10']].map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
+<section class="gi"><h2>Your ratings</h2><p>They stay on this device and nobody else sees them. Clearing the browser’s data erases them.</p>${PWA?'<p>After the first visit the app works without internet.</p>':''}</section>
+<section class="gi cr"><h2>Credits</h2><dl><div><dt>Pictures</dt><dd>Old prints from The Metropolitan Museum of Art, New York. Public domain.</dd></div><div><dt>Typefaces</dt><dd>Grenze by Omnibus-Type. Pirata One by Rodrigo Fuenzalida and Nicolas Massi. SIL Open Font License.</dd></div></dl><p>Film Purgatory: The Last Judgement is not affiliated with Filmweb, IMDb, Rotten Tomatoes or the Academy.</p></section>`;
 // Odważnik z uchem: trzy rozmiary to trzy wagi, pełny = wybrany.
 const WT='<svg viewBox="0 0 28 30" aria-hidden="true"><circle cx="14" cy="5.500" r="4"/><path d="M10 9.500h8l1 4c3 .8 4.600 2.600 5.100 5.200l1.700 8.600a1.200 1.200 0 0 1-1.200 1.400H3.400a1.200 1.200 0 0 1-1.200-1.400l1.700-8.600c.5-2.600 2.100-4.400 5.100-5.200z"/></svg>';
 const V={
-info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('fame','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="Close">${SHUT}</button><main class="pan"><h1 class="sr" tabindex="-1">Info &amp; friends</h1><section class="ad"><h2>Outwatch thy neighbour</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p>A contest for you and your friends: who watches the most <span>Oscar-nominated</span> films.</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">Open Oscars Mates</a>`:''}</section><h2 class="full">Film Purgatory: <span>The Last Judgement</span></h2><dl>${INFO().map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></main>`;
+info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('fame','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="Close">${SHUT}</button><main class="pan"><h1 class="sr" tabindex="-1">Info &amp; friends</h1><section class="ad"><h2>Outwatch thy neighbour</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p>A contest for you and your friends: who watches the most <span>Oscar-nominated</span> films.</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">Open Oscars Mates</a>`:''}</section><div class="lo">${INFO()}</div></main>`;
   fit($('.film'),[.52,.2,1])},
 welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="view">${film('judge')}<div class="gr"></div></div><main class="pan"><h1 tabindex="-1"><span>Film</span> Purgatory</h1><p>Saved or damned? You be the judge.</p>${bt(done()?'See the verdict':p?'Continue the trial':'Open the trial',S.set.ready?'data-act="resume"':'data-go="weights"')}<div class="un"><button data-go="weights">Weights</button>${canAdd()?'<button data-act="install">Install app</button>':''}${p?'<button data-act="reset">New film</button>':''}</div></main>`;
   const f=$('.film');fit(f,[.5,.3,1])},
@@ -144,7 +141,7 @@ const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(c.id,'now')}<div c
 // Cofnięcie skasowanych odpowiedzi: pasek na górze przez 7 sekund, nie zasłania pól.
 let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML='<div class="cut"><span>Answers cleared</span><button>Undo</button></div>';U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
 const ACT={
-menu(){sheet(`<h2 id="help-title" class="sr">Menu</h2>${bt('Weights','data-menu="weights"')}${bt('About '+nm(Q[qi].c),`data-guide="${CATS.indexOf(Q[qi].c)}"`)}${canAdd()?bt('Install app','data-menu="install"'):''}${bt('Info &amp; friends','data-menu="info"')}${bt('Start over','data-menu="new"')}`,'mn')},
+menu(){sheet(`<h2 id="help-title" class="sr">Menu</h2>${bt('Weights','data-menu="weights"')}${bt('Start over','data-menu="new"')}<div class="ap">${canAdd()?bt('Install app','data-menu="install"'):''}${bt('Info &amp; friends','data-menu="info"')}</div>`,'mn')},
 async install(){if(ip){const e=ip;ip=null;e.prompt();return}sheet(`<div class="gt add"><h2 id="help-title">Install app</h2><ol>${steps().map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>`)},
 leave(){back?history.back():go('welcome')},
 even(){S.set.w=Array(9).fill(2);saveSet();paint();buzz()},
