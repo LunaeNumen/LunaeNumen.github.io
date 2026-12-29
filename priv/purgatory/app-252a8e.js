@@ -69,7 +69,7 @@ const strip=(id,z,x,y,w)=>{const[W,H]=SZ[id];return`<div class="str" style="--z:
 const INFO=()=>{const t=T.info(PWA),h=x=>`<h2>${x[0]}</h2>${x.slice(1).map(p=>`<p>${p}</p>`).join('')}`,dl=a=>`<dl>${a.map(([k,d])=>`<div><dt>${k}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 return`<section class="gi top1"><h1 tabindex="-1">${t.is[0]}</h1><p class="led">${t.is[1]}</p></section>
 <section class="gi"><h2>${t.how}</h2><ol class="stp">${t.steps.map(([k,d],i)=>`<li><b>${k}</b><p>${d}</p>${i==1?'<div class="ans" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i></div>':''}</li>`).join('')}</ol></section>
-${strip('mood',0,.33,.25,.67)}<section class="gi he">${h(t.seven)}</section>
+${strip('mood',0,.33,.25,.67)}<section class="gi he"><h2>${t.seven[0]}</h2>${t.seven[1].map(([k,d],i)=>`<h3>${k}</h3><p>${d}</p>${i==1?`<ul class="osm">${t.seven[2].map((x,j)=>`<li><i aria-hidden="true">8</i><b>${j?2020:2010}</b>${x}</li>`).join('')}</ul>`:''}`).join('')}</section>
 ${strip('judge',1,0,0,1)}<section class="gi he">${h(t.title)}</section>
 ${strip('personal',2,.06,.03,.84)}<section class="gi he">${h(t.obj)}</section>
 <section class="gi">${h(t.count)}<ul class="sc">${t.bands.map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
