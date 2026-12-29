@@ -140,14 +140,15 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .pla::before,.pla::after{content:"";position:absolute;inset:7px;border:3px solid;pointer-events:none}.pla::after{inset:13px;border-width:1px}
 .ad{container-type:inline-size;--m:520px}.pla{--u:calc((min(100cqi,var(--m)) - 52px)/100)}
 .oto{font-size:calc(7.2*var(--u));line-height:1.1;font-weight:700;padding-bottom:12px;border-bottom:4px double}
-.oto small{display:block;font-size:17px;font-weight:500;margin-top:4px}
-.ad h2{font-family:var(--pir);font-weight:400;margin:16px 0 20px}
+.pla small{display:block;font-size:15px;line-height:1;font-weight:700;color:var(--z1);margin:12px 0 -8px}.kto em{font-style:normal;color:var(--z1)}
+.ad h2{font-family:var(--pir);font-weight:400;margin:16px 0 26px}
 .ad h2 span{display:block;font-size:calc(98*var(--u)/var(--w));line-height:.86;white-space:nowrap}
 .ad h2 i{display:flex;align-items:center;gap:14px;font-style:normal;font-size:calc(13*var(--u));line-height:.95}
-.ad h2 i:last-child{margin-top:8px}
+.ad h2 i:last-child{font-size:calc(30.7*var(--u));line-height:.86;margin-bottom:.1em}
 .ad h2 i::before,.ad h2 i::after{content:"";flex:1;height:4px;border-block:1px solid;border-top-width:2px;margin-top:.2em}
-.zn{background:var(--ink);padding:22px 0 20px}.zn img{display:block;height:auto;width:calc(48*var(--u));margin:auto}
-.kto{font-size:max(17px,calc(6*var(--u)));line-height:1.15;font-weight:600;margin:20px 0 26px}
+/* logo na tarczy herbowej */
+.zn{width:calc(80*var(--u));margin:0 auto;aspect-ratio:280/350;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 350'%3E%3Cpath d='M0 0H280V200C280 276 214 322 140 350C66 322 0 276 0 200Z' fill='%23100e0d'/%3E%3Cpath d='M8 8H272V200C272 270 210 314 140 341.500C70 314 8 270 8 200Z' fill='none' stroke='%23f4e6cb' stroke-width='1.8'/%3E%3C/svg%3E") 0 0/100% 100%;padding-top:calc(7.6*var(--u))}.zn img{display:block;height:auto;width:calc(48*var(--u));margin:auto}
+.kto{font-size:max(18px,calc(7*var(--u)));line-height:1.15;font-weight:600;margin:20px 0 26px}
 .kto b{display:block;font:400 calc(10.4*var(--u))/.98 var(--pir);margin-top:6px;text-wrap:balance}.kto span{white-space:nowrap}
 .pla .bt{display:grid;place-items:center;text-decoration:none;background:var(--z1);color:var(--ink)}
 .gi{position:relative;background:var(--z2);padding:0 16px 40px}.top1{padding-top:20px}.top1::before{display:block}
