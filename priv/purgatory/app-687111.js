@@ -65,8 +65,8 @@ const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const MENU=ic('<path d="M3 7h18M3 12h18M3 17h18"/>'),SHUT=ic('<path d="M6 6l12 12M18 6L6 18"/>');
 const bt=(t,d,k='')=>`<button class="bt cut ${k}" ${d}>${t}</button>`;
 const menu=`<button class="ico" data-act="menu" aria-label="Menu">${MENU}</button>`;
-const ROM=['I','II','III','IV','V','VI','VII','VIII','IX'];
-const ticks=ci=>`<div class="tick" role="img" aria-label="Category ${ci+1} of ${active().length}">${active().map((c,i)=>{const full=got(c).filter(v=>v>=0).length==c.c.length;return`<i class="${i==ci?'now':full?'ok':''}">${ROM[i]}</i>`}).join('')}</div>`;
+// Nagłówek pytania: romby = pytania w kategorii, linia = cały film.
+const steps4=x=>x.c.c.map((_,i)=>`<b class="${i==x.i?'cu':got(x.c)[i]>=0?'on':''}"></b>`).join('');
 const LINKS=`<nav class="lnk" aria-label="Rate it on">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
 const MATES='https://oscars-mates.kalinka.cat/';
@@ -75,7 +75,7 @@ const INFO=()=>[
 ['The verdict','Saved from 7 up, In limbo from 4 to 6, Damned at 3 and below.'],
 ['Your answers',PWA?'Answers and weights stay on this device. No account, no tracking. Clearing the browser’s data erases them.':'Answers stay on this device. Weights are saved with your Claude account.'],
 ...(PWA?[['Offline','After the first visit it works without internet.']]:[]),
-['Pictures','Old prints from The Metropolitan Museum of Art, New York. Public domain.'],
+['Pictures','Old prints from The Metropolitan Museum of Art, New York. Public domain. Scales and crown by Lorc, game-icons.net, CC BY 3.0.'],
 ['Typefaces','Grenze by Omnibus-Type. Pirata One by Rodrigo Fuenzalida and Nicolas Massi. Both under the SIL Open Font License.'],
 ['Independence','Not affiliated with Filmweb, IMDb, Rotten Tomatoes or the Academy.']];
 // Odważnik z uchem: trzy rozmiary to trzy wagi, pełny = wybrany.
@@ -87,7 +87,7 @@ welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="vi
   const f=$('.film');fit(f,[.5,.3,1])},
 weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('judge')}<div class="gr"></div></div><main class="pan"><div class="hd"><h1 tabindex="-1">What counts most?</h1><button data-act="even">Reset</button></div><p class="say" aria-live="polite"></p><div class="sets" role="group" aria-label="Ready-made sets">${VIBES.map((v,i)=>`<button data-set="${i}"><i style="--p:url(img/${v[0].toLowerCase()}.png)"></i>${v[0]}</button>`).join('')}</div><div class="mx"><div class="hdr" aria-hidden="true"><span></span>${IMP.map(t=>`<span>${t}</span>`).join('')}</div>${CATS.map((c,i)=>`<div class="r" data-w="${i}" role="radiogroup" aria-label="${c.n}"><button class="nm" data-guide="${i}">${nm(c)}</button>${IMP.map((t,k)=>`<button role="radio" class="d d${k}" data-k="${k}" aria-label="${t}">${k?WT:'<i></i>'}</button>`).join('')}</div>`).join('')}</div></main><footer class="ft">${bt(done()?'See the verdict':started()?'Back to the trial':'Open the trial','data-act="resume"')}</footer>`;
   const f=$('.film');fit(f,[.86,.56,.5]);paint()},
-rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><div class="top"><div class="tk"></div>${menu}</div><div class="nh"><h1 tabindex="-1"></h1><span class="of"></span></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="Your answer">${[[0,'No'],[1,'Meh'],[2,'Yes']].map(([v,t])=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><span>${t}</span><i></i></button>`).join('')}</div><div class="un"><button data-act="prev">Back</button><button class="nx cut" data-act="next">Next</button></div></main>`;
+rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><header class="top"><h1 tabindex="-1"></h1><span class="lz" role="img"></span>${menu}</header><div class="rule" role="img"><i></i></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="Your answer">${[[0,'No'],[1,'Meh'],[2,'Yes']].map(([v,t])=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><i></i><span>${t}</span></button>`).join('')}</div><div class="un"><button data-act="prev">Back</button><button class="nx cut" data-act="next">Next</button></div></main>`;
   qi=i;lastC=null;pads($('.pads'));show()},
 score(){const s=total(),n=Math.round(s),b=band(n),P=active(),g=[2,1,0].map(k=>[k,P.filter(c=>catBand(c)==k)]).filter(x=>x[1].length);
   const st=n==10?0:n>=7?1:n>=4?2:n>=2?3:4,ART=[['fame','top'],['angel',''],['limbo',''],['fall',''],['demons','']];
@@ -114,7 +114,7 @@ function show(){const x=Q[qi],c=x.c,v=$('.view'),was=ansOf(x);
     if(old&&!still)d.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>old.remove();else old?.remove();
     d.firstChild.getBoundingClientRect();d.firstChild.classList.remove('now');lastC=c;const n=active()[x.ci+1];if(n)new Image().src=`img/${n.id}.webp`}
   else fit($('.wit:last-child .film',v),CAM[c.id][x.i]);
-  tint(was);$('.tk').innerHTML=ticks(x.ci);$('.nh h1').textContent=nm(c);$('.of').textContent=`${x.i+1}/${c.c.length}`;
+  tint(was);$('.top h1').textContent=nm(c);const L=$('.lz'),R=$('.rule');L.innerHTML=steps4(x);L.setAttribute('aria-label',`Question ${x.i+1} of ${c.c.length}`);R.firstChild.style.width=(qi+1)/Q.length*100+'%';R.setAttribute('aria-label',`${qi+1} of ${Q.length} in all`);
   $('.ask').innerHTML=`<div class="in"><h2>${x.t}</h2><p>${x.h}</p></div>`;sel($('.pads'),was);
   $('[data-act=prev]').style.visibility=qi?'':'hidden';$('[data-act=next]').style.visibility=was==null?'hidden':''}
 const sel=(p,w)=>$$('.pad',p).forEach((b,k)=>{const v=+b.dataset.v;b.classList.remove('dn','hit','not');b.setAttribute('aria-checked',v===w);b.tabIndex=v===w||w==null&&!k?0:-1});
