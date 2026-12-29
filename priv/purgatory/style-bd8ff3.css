@@ -140,7 +140,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .pla::before,.pla::after{content:"";position:absolute;inset:7px;border:3px solid;pointer-events:none}.pla::after{inset:13px;border-width:1px}
 .ad{container-type:inline-size;--m:520px}.pla{--u:calc((min(100cqi,var(--m)) - 52px)/100)}
 .oto{font-size:calc(7.2*var(--u));line-height:1.1;font-weight:700;padding-bottom:12px;border-bottom:4px double}
-.pla small{display:block;font-size:15px;line-height:1;font-weight:700;color:var(--z1);margin:12px 0 -8px}.kto em{font-style:normal;color:var(--z1)}
+.ad small{display:block;text-align:center;font-size:16px;line-height:1;font-weight:600;color:var(--z1);margin-top:16px}.kto em{font-style:normal;color:var(--z1)}
 .ad h2{font-family:var(--pir);font-weight:400;margin:16px 0 26px}
 .ad h2 span{display:block;font-size:calc(98*var(--u)/var(--w));line-height:.86;white-space:nowrap}
 .ad h2 i{display:flex;align-items:center;gap:14px;font-style:normal;font-size:calc(13*var(--u));line-height:.95}
