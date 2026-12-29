@@ -37,13 +37,10 @@ const ansOf=x=>{const v=got(x.c)[x.i];return v>=0?v:null};
 const todo=()=>list().findIndex(x=>ansOf(x)==null),started=()=>active().some(c=>part(c)!=null),done=()=>started()&&todo()<0;
 const nm=c=>c.s||c.n;
 
-/* ---------- zapis: telefon od razu, wagi także na koncie ---------- */
-let ref=null;
+/* ---------- zapis: telefon od razu ---------- */
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const push=()=>{ref?.set(JSON.parse(JSON.stringify(S.set))).catch(()=>{})};
+const push=()=>{};
 const saveSet=()=>{S.set.up=Date.now();local();push()};
-async function sync(){try{if(!window.claude?.use)return;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await u?.id();if(!d||!id)return;
-const b='data/users/'+id,n=await d.collection(b).get();if(n.metadata?.fromCache)return;let v=null;n.docs.forEach(x=>{if(x.id=='settings')v=JSON.parse(JSON.stringify(x.data()))});ref=d.doc(b+'/settings');if(v?.up>S.set.up&&Array.isArray(v.w)&&v.w.length==9){S.set=v;local();if(['','welcome','weights'].includes(route()))render()}else if(S.set.up>(v?.up||0))push()}catch{}}
 
 /* ---------- instalacja: tylko w wersji PWA (html data-pwa), znika po zainstalowaniu ---------- */
 const PWA='pwa' in document.documentElement.dataset;let ip=null;
@@ -74,7 +71,7 @@ const MATES='https://oscars-mates.kalinka.cat/';
 // Trzy osobne grupy: zasady, prywatność, źródła.
 const INFO=()=>`<section class="gi how"><h2>How the score works</h2><p>Yes counts in full, Meh counts half and No counts nothing. Each category gets the average of its answers.</p><p>A category set to More weighs three times as much as one set to Less. Skip leaves it out.</p>
 <ul class="sc">${[['Damned','1 to 3'],['In limbo','4 to 6'],['Saved','7 to 10']].map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
-<section class="gi"><h2>Your ratings</h2><p>They stay on this device and nobody else sees them. Clearing the browser’s data erases them.</p>${PWA?'<p>After the first visit the app works without internet.</p>':''}</section>
+<section class="gi sv"><h2>What gets saved</h2><p>Your weights and the film you’re rating save by themselves. ${PWA?'There’s no account to set up, and nobody else sees them.':'Nobody else sees them.'}</p>${PWA?`<dl>${[['Kept','When you close the app, restart the phone or have no internet.'],['Lost','When you clear the browser’s data or close a private window. Another phone or browser starts from scratch.'],['On iPhone','Safari may erase them after about a week without a visit. To keep them, add the app to your Home Screen. It saves separately from Safari, so set your weights there again.']].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`:''}</section>
 <section class="gi cr"><h2>Credits</h2><dl><div><dt>Pictures</dt><dd>Old prints from The Metropolitan Museum of Art, New York. Public domain.</dd></div><div><dt>Typefaces</dt><dd>Grenze by Omnibus-Type. Pirata One by Rodrigo Fuenzalida and Nicolas Massi. SIL Open Font License.</dd></div></dl><p>Film Purgatory: The Last Judgement is not affiliated with Filmweb, IMDb, Rotten Tomatoes or the Academy.</p></section>`;
 // Odważnik z uchem: trzy rozmiary to trzy wagi, pełny = wybrany.
 const WT='<svg viewBox="0 0 28 30" aria-hidden="true"><circle cx="14" cy="5.500" r="4"/><path d="M10 9.500h8l1 4c3 .8 4.600 2.600 5.100 5.200l1.700 8.600a1.200 1.200 0 0 1-1.200 1.400H3.400a1.200 1.200 0 0 1-1.200-1.400l1.700-8.600c.5-2.600 2.100-4.400 5.100-5.200z"/></svg>';
@@ -165,5 +162,5 @@ function render(){cancelAnimationFrame(rt);lock=0;let[h,a]=route().split('-');if
   app.removeAttribute('style');V[h](a-1);edges(app);scrollTo(0,0);app.scrollTop=0;$('h1[tabindex]')?.focus({preventScroll:true})}
 addEventListener('hashchange',()=>{back=1;if(route()===quiet){quiet='';return}quiet='';if(dlg.open)dlg.close();render()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=route().split('-')[0];if(h=='rate'&&$('.wit')){$$('.film').forEach(f=>fit(f,CAM[Q[qi].c.id][Q[qi].i]))}else if($('.film',app))fit($('.film',app),h=='weights'?[.86,.56,.5]:h=='info'?[.52,.2,1]:[.5,.3,1])},80)});
-render();sync();
+render();
 }
