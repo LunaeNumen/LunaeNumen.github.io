@@ -19,7 +19,7 @@ how:'How do I use it?',steps:[
 ['Choose what counts most','Take one of the eight ready-made sets, or decide about each category yourself. You only do this once, and you can change it later.'],
 ['Watch a film and answer',`One question at a time: Yes, Meh or No. It’s easiest right after the film, while you still remember it.${p?' It works without internet, so the cinema is fine too.':''}`],
 ['Read the verdict','You get a score from 1 to 10, and below it a score for each category.'],
-['Use the score where you keep your films','On Filmweb, IMDb, Rotten Tomatoes or on your own parchment.']],
+['Use the score where you keep your films','On Filmweb, IMDb, Rotten Tomatoes or on your own parchment, if you are lettered.']],
 why:[
 ['Why not just give it a 7?','Not all sevens are equal.','You give one film a 7 because you loved the music. Another gets a 7 for its great ending. The scores are the same, but each is for something else, so you can’t tell which film was better. Here both go through the same questions, and only then is it fair to compare them.'],
 ['An eight at the feast is a six by the hearth','','You mostly pick films that interest you, so nearly all of them get a 6, a 7 or an 8. In practice 6 means no, 7 means meh and 8 means yes. The rest of the scale lies fallow.','You change, too. Ten years ago a film got an 8 because you saw it at a feast and the whole company roared with laughter. Today you watch it alone, minding your aching back more than the plot. It’s the same film, but it wouldn’t get an 8 any more, so the old score doesn’t tell you much. Here the questions never change, which makes new scores easier to compare with old ones.'],
@@ -57,7 +57,7 @@ how:'Jak tego używać?',steps:[
 ['Wybierz, co liczy się najbardziej','Weź jeden z ośmiu gotowych zestawów albo ustal wagę każdej kategorii osobno. Wystarczy zrobić to raz, a później można wszystko zmienić.'],
 ['Obejrzyj film i odpowiedz na pytania',`Pojawiają się po jednym, a do wyboru masz Tak, Średnio albo Nie. Najłatwiej zrobić to zaraz po seansie, póki wszystko pamiętasz.${p?' Działa bez internetu, więc w kinie też.':''}`],
 ['Poznaj wyrok','Dostajesz ocenę od 1 do 10, a pod nią oceny poszczególnych kategorii.'],
-['Wpisz ocenę tam, gdzie zapisujesz obejrzane filmy','Na Filmwebie, IMDb, Rotten Tomatoes albo na własnym pergaminie.']],
+['Wpisz ocenę tam, gdzie zapisujesz obejrzane filmy','Na Filmwebie, IMDb, Rotten Tomatoes albo na własnym pergaminie, jeśli jesteś osobą piśmienną.']],
 why:[
 ['Dlaczego nie dać po prostu siódemki?','Siódemka siódemce nierówna.','Jednemu filmowi dajesz 7, bo zachwyciła cię muzyka. Drugiemu też 7, bo miał świetne zakończenie. Oceny są równe, choć każda jest za coś innego, więc nie wiadomo, który film był lepszy. Tutaj oba przechodzą przez te same pytania i dopiero wtedy można je uczciwie porównać.'],
 ['Co na biesiadzie ósemka, to w samotności szóstka','','Zwykle wybierasz filmy, które cię interesują, więc prawie każdy dostaje 6, 7 albo 8. W praktyce 6 znaczy „nie”, 7 „średnio”, a 8 „tak”. Reszta skali leży odłogiem.','Do tego zmieniasz się ty. Dziesięć lat temu film dostał 8, bo leciał na biesiadzie i cała kompania ryczała ze śmiechu. Dziś oglądasz go w samotności i bardziej niż fabuła zajmuje cię to, że strzyka ci w krzyżu. Film jest ten sam, ale ósemki już by nie dostał, więc tamta ocena niewiele mówi. Tutaj pytania są zawsze te same, dlatego nowe oceny łatwiej porównać ze starymi.'],
