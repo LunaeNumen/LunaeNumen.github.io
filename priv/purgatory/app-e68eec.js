@@ -144,7 +144,7 @@ const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(pic(c.id),'now')}<
 // Cofnięcie skasowanych odpowiedzi: pasek na górze przez 7 sekund, nie zasłania pól.
 let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML=`<div class="cut"><span>${T.cleared}</span><button>${T.undo}</button></div>`;U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
 const ACT={
-menu(){sheet(`<h2 id="help-title" class="sr">${T.menu}</h2>${bt(T.weights,'data-menu="weights"')}${started()?bt(T.over,'data-menu="new"'):''}<div class="ap">${canAdd()?bt(T.install,'data-menu="install"'):''}${bt(T.about,'data-menu="info"')}${ale('bt cut ink')}</div><button class="lg" lang="en" data-menu="swap">${T.swap}</button>`,'mn')},
+menu(){sheet(`<h2 id="help-title" class="sr">${T.menu}</h2>${started()||/^(rate|score)/.test(route())?`<button class="cut nw" data-menu="new">${T.over}</button>`:''}<div class="ap">${bt(T.weights,'data-menu="weights"')}${canAdd()?bt(T.install,'data-menu="install"'):''}${bt(T.about,'data-menu="info"')}${ale('bt cut ink')}</div><button class="lg" lang="en" data-menu="swap">${T.swap}</button>`,'mn')},
 // Zmiana języka: ten sam ekran, wagi i odpowiedzi zostają.
 swap(){S.lang=S.lang=='pl'?'en':'pl';local();speak(S.lang);app.innerHTML='';render()},
 async install(){if(ip){const e=ip;ip=null;e.prompt();return}sheet(`<div class="gt add"><h2 id="help-title">${T.install}</h2><ol>${steps().map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>`)},
