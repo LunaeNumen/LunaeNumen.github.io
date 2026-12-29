@@ -1,8 +1,8 @@
 @font-face{font-family:Grenze;src:url(fonts/grenze.woff2) format("woff2");font-weight:500 700;font-display:block}
 @font-face{font-family:"Pirata One";src:url(fonts/pirata-one.woff2) format("woff2");font-weight:400;font-display:block}
-/* SĄD. Niebo #f4e6cb, otchłań #92754a, piekło #cf5438, tusz #140b08. Kolor zawsze znaczy wyrok. */
+/* SĄD. Niebo #f4e6cb, otchłań #92754a, piekło #cf5438, tusz #100e0d. Kolor zawsze znaczy wyrok. */
 *{box-sizing:border-box;margin:0}
-:root{--ink:#140b08;--z2:#f4e6cb;--z1:#92754a;--z0:#cf5438;--pir:"Pirata One",Georgia,serif}
+:root{--ink:#100e0d;--z2:#f4e6cb;--z1:#92754a;--z0:#cf5438;--pir:"Pirata One",Georgia,serif}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--ink);color:var(--z2);font:500 18px/1.25 Grenze,Georgia,serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
@@ -65,11 +65,11 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .wit{position:absolute;inset:0;background:inherit;overflow:hidden;isolation:isolate}
 .rate .pan{background:var(--ink)}
 .top{display:flex;align-items:center;gap:14px}
-.tk,.word .tick{flex:1}
-.tick{display:flex;gap:4px}
-.tick i{flex:1;height:7px;border-radius:3px;background:#4b3a31}
-.tick .now{background:none;box-shadow:inset 0 0 0 2px var(--z2)}
-.tick .z0{background:var(--z0)}.tick .z1{background:var(--z1)}.tick .z2{background:var(--z2)}
+.tk{flex:1}
+.tick{display:flex;align-items:baseline;justify-content:space-between;font-size:18px;font-weight:700;line-height:1;height:34px;color:#7d6a5b}
+.tick i{font-style:normal;transition:color .28s}
+.tick .ok{color:var(--z2)}
+.tick .now{font-size:30px;color:var(--z);line-height:34px}
 .top .ico{margin-right:-10px}
 .nh{display:flex;align-items:baseline;justify-content:space-between;color:var(--z);transition:color .28s}
 .nh h1{font:400 44px/.9 var(--pir)}
@@ -81,32 +81,21 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .pads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
 .pad{height:clamp(152px,25svh,232px);display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:space-between;padding:14px 12px 13px 14px;line-height:1;color:var(--ink);font-size:32px;font-weight:700;touch-action:none;transition:transform .16s cubic-bezier(.3,1.6,.5,1),filter .16s}
-.p2{background:var(--z2)}.p1{background:var(--z1)}.p0{background:var(--z0)}
-.pad svg{width:34px;height:34px;margin-left:-4px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.p2{background:var(--z2);--s:url(img/znak-yes.webp);--r:191/216}.p1{background:var(--z1);--s:url(img/znak-meh.webp);--r:119/216}.p0{background:var(--z0);--s:url(img/znak-no.webp);--r:112/216}
+.pad i{display:block;height:clamp(60px,45%,96px);aspect-ratio:var(--r);background:currentColor;-webkit-mask:var(--s) 0 0/100% 100%;mask:var(--s) 0 0/100% 100%;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .pad.dn{transform:scale(.97);filter:brightness(1.1)}
 .pads:has([aria-checked=true]) .pad[aria-checked=false]{filter:brightness(.68) saturate(.85)}
 .pads .pad.not{filter:brightness(.38)}
 .pads .pad.hit{filter:none}
-.p2.hit{transform:translateY(-5px)}.p2.hit svg{transform:translateY(-5px)}
-.p0.hit{transform:translateY(5px)}.p0.hit svg{transform:translateY(5px)}
-.p1.hit svg{transform:scaleX(1.35)}
+.p2.hit{transform:translateY(-5px)}.p2.hit i{transform:translateY(-5px)}
+.p0.hit{transform:translateY(5px)}.p0.hit i{transform:translateY(5px)}
+.p1.hit i{transform:rotate(180deg);transition-duration:.28s}
 .rate .un{color:var(--z2);display:grid;grid-template-columns:1fr 2fr;gap:6px;margin-top:6px;align-items:center}
 .rate .un [data-act=prev]{justify-self:start}
 .rate .un .nx{height:52px;margin:0;border:3px solid;border-radius:12px;font-size:23px;font-weight:700;padding:0 8px 3px}
-.vd .film{transition-duration:.6s}
 #undo{position:fixed;z-index:5;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:grid;justify-items:center;pointer-events:none}
 #undo .cut{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--z2);padding:2px 6px 3px 18px;font-size:19px;font-weight:600;pointer-events:auto}
 #undo button{min-width:64px;min-height:46px;padding:0 12px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-
-/* wyrok kategorii */
-.vd .pan{display:none}
-.word{flex:none;width:100%;background:var(--z);color:var(--ink);text-align:left;padding:14px 16px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;cursor:pointer}
-.word span{font:400 44px/.9 var(--pir)}
-.word b{font:400 min(34vw,21vh,300px)/.84 var(--pir);transform-origin:0 60%;white-space:nowrap;margin:10px 0 24px;letter-spacing:-.01em}
-.word b.lg{font-size:min(26vw,15vh,230px)}
-.word .tick{flex:none}.word .tick i{background:#140b0840}
-.word .tick .z0,.word .tick .z1,.word .tick .z2{box-shadow:inset 0 0 0 2px var(--ink)}
-.word .tick .z0{background:var(--z0)}.word .tick .z1{background:var(--z1)}.word .tick .z2{background:var(--z2)}
 
 /* sąd ostateczny */
 .end{color:var(--ink);background:var(--z)!important;overflow-y:auto!important}
@@ -158,7 +147,7 @@ dd span{white-space:nowrap}dd b{font-weight:700}
 
 /* okna */
 dialog{border:0;padding:0;background:var(--z2);color:var(--ink);width:min(100%,520px);max-width:none;max-height:88dvh;margin:auto auto 0;overscroll-behavior:contain}
-dialog::backdrop{background:#140b08c7}
+dialog::backdrop{background:#100e0dc7}
 dialog[open]{animation:up .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(60%)}}
 dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);border-radius:50%}
@@ -186,8 +175,6 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
  .wts{flex-wrap:nowrap}
  .wts .pan{flex:0 0 clamp(340px,42vw,620px);width:auto;margin:0;max-width:none;justify-content:flex-start;padding-top:18px;padding-bottom:96px}
  .ft{position:fixed;right:0;bottom:0;width:clamp(340px,42vw,620px);max-width:none;padding-inline:clamp(16px,3.4vw,56px)}
- .word{flex:0 0 clamp(340px,42vw,620px);width:auto;justify-content:center;padding:4vh clamp(16px,3.4vw,56px)}
- .word b{font-size:min(12.8vw,46vh)}.word b.lg{font-size:min(10vw,32vh)}
  .end .view{position:sticky;top:0;flex:1 1 0;height:100vh}
  .num,.num.two{font-size:min(36vw,74vh);top:6vh;left:2vw}
  .end .pan h1{font-size:min(6.6vw,17vh)}
@@ -200,13 +187,17 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 @media(min-aspect-ratio:11/10) and (min-height:620px){
  body{font-size:21px}
  .nh h1{font-size:72px}.ask{min-height:170px;padding-top:16px}.ask h2{font-size:38px}.ask p{font-size:22px;margin-top:10px}
- .pad{height:clamp(200px,28vh,300px);font-size:42px;padding:20px}.pad svg{width:44px;height:44px}.pads{gap:8px}.un{margin-top:8px;font-size:21px}
+ .pad{height:clamp(200px,28vh,300px);font-size:42px;padding:20px}.pads{gap:8px}.un{margin-top:8px;font-size:21px}
  .hd h1{font-size:60px}.say{font-size:21px}.r button{height:50px}.r .nm{font-size:24px}.hdr,.r{grid-template-columns:1fr repeat(4,64px)}.sets button{font-size:19px}.sets i{width:68px;height:68px}
- .wel p{font-size:28px}dt{font-size:30px}dl div{grid-template-columns:110px 1fr;padding:9px 0 11px}.word span{font-size:72px}
+ .wel p{font-size:28px}dt{font-size:30px}dl div{grid-template-columns:110px 1fr;padding:9px 0 11px}
 }
-@media(min-aspect-ratio:11/10) and (max-height:480px){.top .ico{height:36px}.nh h1{font-size:30px}.ask{min-height:0;padding:4px 0 6px}.ask h2{font-size:21px}.ask p{font-size:15.5px;margin-top:2px}.pad{height:132px;font-size:26px;padding:11px 12px}.pad svg{width:28px;height:28px}.un{min-height:40px}.rate .un .nx{height:40px;font-size:19px;border-width:2px}.end .pan{justify-content:flex-start}.wel p{margin:16px 0 12px;font-size:20px}.word span{font-size:36px}}
-@media(hover:hover){.bt:hover,.pad:hover{filter:brightness(1.07)}.lnk a:hover,.sets button:hover:not([aria-pressed=true]){background:#140b0822}.un button:not(.nx):hover{text-decoration:underline;text-underline-offset:4px}.d:hover :is(i,svg){transform:scale(1.12)}}
+@media(min-aspect-ratio:11/10) and (max-height:480px){.top .ico{height:36px}.nh h1{font-size:30px}.ask{min-height:0;padding:4px 0 6px}.ask h2{font-size:21px}.ask p{font-size:15.5px;margin-top:2px}.pad{height:132px;font-size:26px;padding:11px 12px}.pad i{height:62px}.un{min-height:40px}.rate .un .nx{height:40px;font-size:19px;border-width:2px}.end .pan{justify-content:flex-start}.wel p{margin:16px 0 12px;font-size:20px}}
+@media(hover:hover){.bt:hover,.pad:hover{filter:brightness(1.07)}.lnk a:hover,.sets button:hover:not([aria-pressed=true]){background:#100e0d22}.un button:not(.nx):hover{text-decoration:underline;text-underline-offset:4px}.d:hover :is(i,svg){transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition-duration:.01s!important;animation:none!important}}
 @media(min-aspect-ratio:11/10) and (max-height:480px){.wts .side{display:none}.wts .pan{flex:1 1 100%;padding:12px clamp(16px,3.4vw,56px) 76px}.wts .hd h1{font-size:32px}.sets{grid-template-columns:repeat(8,1fr)}.sets button{font-size:15px}.wts .ft{left:0;width:auto;padding-block:8px}.wts .ft .bt{max-width:320px;margin-left:auto}}
 @media(max-height:700px) and (max-aspect-ratio:11/10){.sets i{width:44px;height:44px}}
 @media(min-aspect-ratio:11/10){#undo{justify-items:start}}
+/* krawędź jak kreska rytownika tam, gdzie panel styka się z ryciną */
+:is(.rate,.wel,.end) .pan::before,.ad::before,.gp+.gt::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - 1px);height:34px;background:inherit;pointer-events:none;-webkit-mask:url(img/krawedz.webp) 0 100%/700px 100% repeat-x;mask:url(img/krawedz.webp) 0 100%/700px 100% repeat-x}
+.ad,.gt{position:relative}.gt{background:var(--z2)}.end.end .pan::before{opacity:1}
+@media(min-aspect-ratio:11/10){:is(.rate,.wel,.end) .pan::before,.ad::before{inset:0 calc(100% - 1px) 0 auto;width:34px;height:auto;-webkit-mask:url(img/krawedz-bok.webp) 100% 0/100% 700px repeat-y;mask:url(img/krawedz-bok.webp) 100% 0/100% 700px repeat-y}}

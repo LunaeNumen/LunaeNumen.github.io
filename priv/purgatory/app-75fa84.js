@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const app=$('#app'),dlg=$('#help'),KEY='filmappka1',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const IMP=['Skip','Less','Normal','More'],WORD=['Damned','In limbo','Saved'];
 // Wyrok na ocenę 1-10
-const LINE=[,'Burn the reels','Straight to hell','Damned','On probation','In limbo','Let off','Forgiven','Saved','Damned good','Canonised'];
+const LINE=[,'Burn the reels','Cast into hell','Damned','On probation','In limbo','Let off','Forgiven','Saved','Damned good','Canonised'];
 
 /* ---------- ryciny ---------- */
 // Kadry: środek x, y i szerokość wycinka jako część ryciny; jeden na każde pytanie.
@@ -17,7 +17,6 @@ composition:[[.55,.32,.95],[.34,.64,.7],[.7,.3,.52],[.84,.78,.46]],
 pictures:[[.5,.45,1],[.56,.42,.46],[.2,.6,.5],[.34,.2,.62],[.56,.42,.72],[.76,.36,.54]],
 essence:[[.52,.34,.86],[.52,.76,.6]],
 personal:[[.5,.42,.92],[.44,.35,.5],[.5,.72,.56]]};
-const full=c=>c.id=='acting'?[.8,.4,.5]:[.5,.42,1];
 const film=(id,cls='')=>`<img class="film ${cls}" src="img/${id}.webp" width="${SZ[id][0]}" height="${SZ[id][1]}" alt="" data-id="${id}">`;
 const fit=(el,[x,y,w])=>{const v=el.parentElement,vw=v.clientWidth,vh=v.clientHeight,[iw,ih]=SZ[el.dataset.id],s=Math.max(vw/(w*iw),(vw+16)/iw,(vh+16)/ih),c=(p,n,m)=>Math.min(-8,Math.max(m-n+8,p));
   el.style.transform=`translate(${c(vw/2-x*iw*s,iw*s,vw)}px,${c(vh*.48-y*ih*s,ih*s,vh)}px) scale(${s})`};
@@ -34,7 +33,7 @@ const mark10=p=>Math.round(1+9*p);
 const band=n=>n>=7?2:n>=4?1:0; // z oceny 1-10, więc podział zawsze zgadza się z liczbą
 const catBand=c=>{const p=part(c);return p==null?1:band(mark10(p))};
 const active=()=>CATS.filter((c,i)=>W()[i]>0);
-const list=()=>active().flatMap((c,ci)=>c.c.map(([n,t,,h],i)=>({c,ci,i,t,h,last:i==c.c.length-1})));
+const list=()=>active().flatMap((c,ci)=>c.c.map(([n,t,,h],i)=>({c,ci,i,t,h})));
 const ansOf=x=>{const v=got(x.c)[x.i];return v>=0?v:null};
 const todo=()=>list().findIndex(x=>ansOf(x)==null),started=()=>active().some(c=>part(c)!=null),done=()=>started()&&todo()<0;
 const nm=c=>c.s||c.n;
@@ -63,10 +62,11 @@ const steps=()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Ma
 const route=()=>location.hash.slice(1);let quiet='',back=0;
 const go=h=>{if(route()==h)render();else location.hash=h};
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const UP=ic('<path d="M12 20V5M5 11.500l7-7 7 7"/>'),EQ=ic('<path d="M5 9h14M5 15h14"/>'),DN=ic('<path d="M12 4v15M5 12.500l7 7 7-7"/>'),MENU=ic('<path d="M3 7h18M3 12h18M3 17h18"/>'),SHUT=ic('<path d="M6 6l12 12M18 6L6 18"/>');
+const MENU=ic('<path d="M3 7h18M3 12h18M3 17h18"/>'),SHUT=ic('<path d="M6 6l12 12M18 6L6 18"/>');
 const bt=(t,d,k='')=>`<button class="bt cut ${k}" ${d}>${t}</button>`;
 const menu=`<button class="ico" data-act="menu" aria-label="Menu">${MENU}</button>`;
-const ticks=ci=>`<div class="tick" role="img" aria-label="Category ${ci+1} of ${active().length}">${active().map((c,i)=>{const full=got(c).filter(v=>v>=0).length==c.c.length;return`<i class="${full&&i!=ci?'z'+catBand(c):''}${i==ci?' now':''}"></i>`}).join('')}</div>`;
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX'];
+const ticks=ci=>`<div class="tick" role="img" aria-label="Category ${ci+1} of ${active().length}">${active().map((c,i)=>{const full=got(c).filter(v=>v>=0).length==c.c.length;return`<i class="${i==ci?'now':full?'ok':''}">${ROM[i]}</i>`}).join('')}</div>`;
 const LINKS=`<nav class="lnk" aria-label="Rate it on">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
 const MATES='https://oscars-mates.kalinka.cat/';
@@ -87,7 +87,7 @@ welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="vi
   const f=$('.film');fit(f,[.5,.3,1])},
 weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('judge')}<div class="gr"></div></div><main class="pan"><div class="hd"><h1 tabindex="-1">What counts most?</h1><button data-act="even">Reset</button></div><p class="say" aria-live="polite"></p><div class="sets" role="group" aria-label="Ready-made sets">${VIBES.map((v,i)=>`<button data-set="${i}"><i style="--p:url(img/${v[0].toLowerCase()}.png)"></i>${v[0]}</button>`).join('')}</div><div class="mx"><div class="hdr" aria-hidden="true"><span></span>${IMP.map(t=>`<span>${t}</span>`).join('')}</div>${CATS.map((c,i)=>`<div class="r" data-w="${i}" role="radiogroup" aria-label="${c.n}"><button class="nm" data-guide="${i}">${nm(c)}</button>${IMP.map((t,k)=>`<button role="radio" class="d d${k}" data-k="${k}" aria-label="${t}">${k?WT:'<i></i>'}</button>`).join('')}</div>`).join('')}</div></main><footer class="ft">${bt(done()?'See the verdict':started()?'Back to the trial':'Open the trial','data-act="resume"')}</footer>`;
   const f=$('.film');fit(f,[.86,.56,.5]);paint()},
-rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><div class="top"><div class="tk"></div>${menu}</div><div class="nh"><h1 tabindex="-1"></h1><span class="of"></span></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="Your answer">${[[0,'No',DN],[1,'Meh',EQ],[2,'Yes',UP]].map(([v,t,s])=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><span>${t}</span>${s}</button>`).join('')}</div><div class="un"><button data-act="prev">Back</button><button class="nx cut" data-act="next">Next</button></div></main><button class="word" data-act="on" hidden></button>`;
+rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><div class="top"><div class="tk"></div>${menu}</div><div class="nh"><h1 tabindex="-1"></h1><span class="of"></span></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="Your answer">${[[0,'No'],[1,'Meh'],[2,'Yes']].map(([v,t])=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><span>${t}</span><i></i></button>`).join('')}</div><div class="un"><button data-act="prev">Back</button><button class="nx cut" data-act="next">Next</button></div></main>`;
   qi=i;lastC=null;pads($('.pads'));show()},
 score(){const s=total(),n=Math.round(s),b=band(n),P=active(),g=[2,1,0].map(k=>[k,P.filter(c=>catBand(c)==k)]).filter(x=>x[1].length);
   const st=n==10?0:n>=7?1:n>=4?2:n>=2?3:4,ART=[['fame','top'],['angel',''],['limbo',''],['fall',''],['demons','']];
@@ -106,11 +106,10 @@ function paint(){const w=W();vi=VIBES.findIndex(v=>v[2].join()==w.join());
 const setW=(i,k)=>{if(W()[i]==k)return;if(!k&&active().length==1){$('.say').textContent='At least one has to count.';return}W()[i]=k;saveSet();paint();buzz()};
 
 /* ---------- ocenianie ---------- */
-let Q=[],qi=0,lastC=null,lock=0,vt=0;
+let Q=[],qi=0,lastC=null,lock=0;
 const at=i=>{qi=i;quiet='rate-'+(i+1);location.hash=quiet;if(route()!=quiet)quiet=''};
 const tint=b=>app.style.setProperty('--z',`var(--z${b??1})`); // 0-2, bez odpowiedzi złoto
 function show(){const x=Q[qi],c=x.c,v=$('.view'),was=ansOf(x);
-  $('.word').hidden=true;app.classList.remove('vd');
   if(lastC!==c){const old=$('.film',v)?.parentElement;const d=document.createElement('div');d.className='wit';d.innerHTML=film(c.id,'now')+'<div class="gr"></div>';v.append(d);fit(d.firstChild,CAM[c.id][x.i]);
     if(old&&!still)d.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>old.remove();else old?.remove();
     d.firstChild.getBoundingClientRect();d.firstChild.classList.remove('now');lastC=c;const n=active()[x.ci+1];if(n)new Image().src=`img/${n.id}.webp`}
@@ -121,11 +120,8 @@ function show(){const x=Q[qi],c=x.c,v=$('.view'),was=ansOf(x);
 const sel=(p,w)=>$$('.pad',p).forEach((b,k)=>{const v=+b.dataset.v;b.classList.remove('dn','hit','not');b.setAttribute('aria-checked',v===w);b.tabIndex=v===w||w==null&&!k?0:-1});
 function commit(v){if(lock)return;lock=1;const x=Q[qi],a=A();if(!Array.isArray(a[x.c.id]))a[x.c.id]=x.c.c.map(()=>-1);a[x.c.id][x.i]=v;local();buzz(14);
   $$('.pad').forEach(b=>{const h=+b.dataset.v==v;b.classList.remove('dn');b.classList.toggle('hit',h);b.classList.toggle('not',!h)});tint(v);
-  setTimeout(()=>{lock=0;const full=got(x.c).filter(n=>n>=0).length==x.c.c.length;x.last&&full?verdict(x):step()},still?90:290)}
+  setTimeout(()=>{lock=0;step()},still?90:290)}
 function step(){const x=Q[qi];if(qi==Q.length-1){const t=todo();if(t>=0){at(t);return show()}S.ride=1;return go('score')}at(qi+1);show()}
-// Wyrok dla kategorii: obraz się oddala, dolna połowa ekranu staje się plakatem. Dotknięcie idzie dalej od razu.
-function verdict(x){const b=catBand(x.c),w=$('.word');tint(b);w.innerHTML=`<span>${nm(x.c)}</span>${!b&&x.c.id=='acting'?'<b class="lg">Cast<br>into hell</b>':`<b>${WORD[b]}</b>`}${ticks(-1)}`;w.hidden=false;app.classList.add('vd');fit($('.wit:last-child .film'),full(x.c));buzz([10,60,24]);
-  if(!still)$('b',w).animate([{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:230,easing:'cubic-bezier(.3,0,.2,1)'});clearTimeout(vt);vt=setTimeout(()=>{if(app.classList.contains('vd'))step()},1000)}
 // Przycisk reaguje od razu pod palcem; można przesunąć na sąsiedni, a zjechanie poza pola anuluje.
 function pads(p){const B=$$('.pad',p);let z=null,on=false;
   const aim=e=>{const r=p.getBoundingClientRect(),out=e.clientY<r.top-24||e.clientY>r.bottom+24||e.clientX<r.left-24||e.clientX>r.right+24,k=out?null:B[Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3)))];if(k===z)return;z=k;B.forEach(b=>b.classList.toggle('dn',b===z));if(z&&e.type!='pointerdown')buzz(5)};
@@ -154,7 +150,6 @@ leave(){back?history.back():go('welcome')},
 even(){S.set.w=Array(9).fill(2);saveSet();paint();buzz()},
 resume(){S.set.ready=true;saveSet();const t=todo();if(t<0)return go('score');go('rate-'+(t+1))},
 reset(){const d=S.draft,h=route(),was=started();S.draft={a:{}};local();Q=list();go('rate-1');if(was)undo(()=>{S.draft=d;local();Q=list();go(h)})},last(){go('rate-'+list().length)},
-on(){clearTimeout(vt);if(app.classList.contains('vd'))step()},
 prev(){if(lock)return;if(qi){at(qi-1);show()}},next(){if(lock||ansOf(Q[qi])==null)return;step()}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target==dlg)dlg.close();return}const d=b.dataset;
   if(d.close)return dlg.close();if(d.guide){if(dlg.open)dlg.close();return guide(+d.guide)}
@@ -164,13 +159,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
   if(d.k)setW(+b.closest('.r').dataset.w,+d.k)});
 document.addEventListener('keydown',e=>{if(dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;const r=e.target.closest?.('[role=radiogroup]'),s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
   if(r&&s){e.preventDefault();const B=$$('[role=radio]',r),b=B[Math.max(0,Math.min(B.length-1,B.indexOf(document.activeElement)+s))];b.focus();if(b.dataset.k)setW(+r.dataset.w,+b.dataset.k);return}
-  if(!$('.pads'))return;if(app.classList.contains('vd')){if(e.key=='Enter'||e.key==' '){e.preventDefault();ACT.on()}return}
+  if(!$('.pads'))return;
   const k={1:0,2:1,3:2,n:0,m:1,y:2}[e.key.toLowerCase()];if(k!=null)commit(k);if(e.key=='Backspace')ACT.prev()});
-function render(){clearTimeout(vt);cancelAnimationFrame(rt);lock=0;let[h,a]=route().split('-');if(h=='settings')h='weights';if(!Object.hasOwn(V,h))h='welcome';Q=list();
+function render(){cancelAnimationFrame(rt);lock=0;let[h,a]=route().split('-');if(h=='settings')h='weights';if(!Object.hasOwn(V,h))h='welcome';Q=list();
   if(h=='rate'&&(!S.set.ready||!Q[a-1])||h=='score'&&!done())h='welcome';
   if(h=='rate'&&$('.pads')){qi=a-1;return show()}
   app.removeAttribute('style');V[h](a-1);edges(app);scrollTo(0,0);app.scrollTop=0;$('h1[tabindex]')?.focus({preventScroll:true})}
 addEventListener('hashchange',()=>{back=1;if(route()===quiet){quiet='';return}quiet='';if(dlg.open)dlg.close();render()});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=route().split('-')[0];if(h=='rate'&&$('.wit')){$$('.film').forEach(f=>fit(f,app.classList.contains('vd')?full(Q[qi].c):CAM[Q[qi].c.id][Q[qi].i]))}else if($('.film',app))fit($('.film',app),h=='weights'?[.86,.56,.5]:h=='info'?[.52,.2,1]:[.5,.3,1])},80)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=route().split('-')[0];if(h=='rate'&&$('.wit')){$$('.film').forEach(f=>fit(f,CAM[Q[qi].c.id][Q[qi].i]))}else if($('.film',app))fit($('.film',app),h=='weights'?[.86,.56,.5]:h=='info'?[.52,.2,1]:[.5,.3,1])},80)});
 render();sync();
 }
