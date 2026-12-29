@@ -69,7 +69,7 @@ const steps4=x=>x.c.c.map((_,i)=>`<b class="${i==x.i?'cu':got(x.c)[i]>=0?'on':''
 const LINKS=`<nav class="lnk" aria-label="Rate it on">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
 // Napiwek: pusty adres = nigdzie się nie pokazuje.
-const ALE='',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">Buy me an ale</a>`:'';
+const ALE='https://buy.stripe.com/7sY6ozaCf53sfK4b9N5AQ00',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">Buy me an ale</a>`:'';
 const MATES='https://oscars-mates.kalinka.cat/';
 // Trzy osobne grupy: zasady, prywatność, źródła.
 const INFO=()=>`<section class="gi how"><h2>How the score works</h2><p>Yes counts in full, Meh counts half and No counts nothing. Each category gets the average of its answers.</p><p>A category set to More weighs three times as much as one set to Less. Skip leaves it out.</p>
