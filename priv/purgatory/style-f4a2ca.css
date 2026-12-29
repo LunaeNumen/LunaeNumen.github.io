@@ -141,7 +141,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .ad .bt{margin-top:32px;display:grid;place-items:center;text-decoration:none;background:var(--z1);color:var(--ink)}
 .gi{position:relative;background:var(--z2);padding:0 16px 40px}.top1{padding-top:20px}.top1::before{display:block}
 .gi+.gi::after{content:"";position:absolute;top:0;left:16px;right:16px;border-top:2px solid}.gi+.gi{padding-top:32px}
-.gi h2{font:400 36px/1 var(--pir);margin-bottom:12px}
+.gi h2{font:400 36px/1 var(--pir);margin-bottom:12px;text-wrap:balance}
 .gi p{font-size:19px;line-height:1.28;font-weight:500;text-wrap:pretty}.gi p+p{margin-top:10px}
 .sc{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid;border-radius:9px;overflow:hidden}
 .sc li{padding:11px 4px 13px;text-align:center;font-size:18px;line-height:1.1;font-weight:600}.sc li+li{border-left:2px solid}
