@@ -31,7 +31,7 @@ count:['How is the score counted?','Yes counts in full, Meh counts half and No c
 bands:[['Damned','1 to 3'],['In limbo','4 to 6'],['Saved','7 to 10']],
 saved:['What gets saved?','Your weights and the film you’re rating save by themselves. '+(p?'There’s no account to set up, and nobody else sees them.':'Nobody else sees them.')],
 keep:[['Kept','When you close the app, restart the phone or have no internet.'],['Lost','When you clear the browser’s data or close a private window. Another phone or browser starts from scratch.'],['On iPhone','Safari may erase them after about a week without a visit. To keep them, add the app to your Home Screen. It saves separately from Safari, so set your weights there again.']],
-ad:['Outwatch thy neighbour','Behold my <span>good-sister’s</span> app.','A contest for you and your friends: who watches the most <span>Oscar-nominated</span> films.','Open Oscars Mates'],
+ad:[['Outwatch','thy','neighbour'],'Behold my <span>good-sister’s</span> app.','A contest for you and your friends: who watches the most <span>Oscar-nominated</span> films.','Open Oscars Mates'],
 cred:['Credits',[['Pictures','Old prints from The Metropolitan Museum of Art, New York, and the Library of Congress, Washington. Public domain.'],['Typefaces','Grenze by Omnibus-Type. Pirata One by Rodrigo Fuenzalida and Nicolas Massi. SIL Open Font License.']],'Film Purgatory: The Last Judgement is not affiliated with Filmweb, IMDb, Rotten Tomatoes or the Academy.'],
 contact:'Contact'})
 },
@@ -69,7 +69,7 @@ count:['Jak liczona jest ocena?','„Tak” to cały punkt, „Średnio” to p�
 bands:[['Potępion','od 1 do 3'],['W czyśćcu','od 4 do 6'],['Zbawion','od 7 do 10']],
 saved:['Co się zapisuje?','Wagi i odpowiedzi dotyczące filmu, który właśnie oceniasz, zapisują się same. '+(p?'Nie trzeba zakładać konta. Nikt poza tobą ich nie widzi.':'Nikt poza tobą ich nie widzi.')],
 keep:[['Zostają','Gdy zamkniesz aplikację, wyłączysz telefon albo nie masz internetu.'],['Znikają','Gdy wyczyścisz dane przeglądarki albo zamkniesz okno prywatne. Na innym telefonie lub w innej przeglądarce zaczynasz od zera.'],['Na iPhonie','Safari może je skasować, jeśli nie zaglądasz tu mniej więcej przez tydzień. Żeby temu zapobiec, dodaj aplikację do ekranu głównego. Wszystko zapisuje się tam osobno, więc ustaw wagi jeszcze raz.']],
-ad:['Prześcignij bliźniego swego','Obacz aplikację mojej zełwy.','Zawody dla ciebie i znajomych: kto obejrzy najwięcej filmów nominowanych do Oscara.','Otwórz Oscars Mates','zełwa: siostra męża'],
+ad:[['Prześcignij','bliźniego','swego'],'Obacz aplikację mojej zełwy.','Zawody dla ciebie i znajomych: kto obejrzy najwięcej filmów nominowanych do Oscara.','Otwórz Oscars Mates','zełwa: siostra męża'],
 cred:['Źródła',[['Ryciny','Dawne ryciny z Metropolitan Museum of Art w Nowym Jorku i z Biblioteki Kongresu w Waszyngtonie. Domena publiczna.'],['Kroje pisma','Grenze: Omnibus-Type. Pirata One: Rodrigo Fuenzalida i Nicolas Massi. SIL Open Font License.']],'Aplikacja Film Purgatory: The Last Judgement nie jest powiązana z Filmwebem, IMDb, Rotten Tomatoes ani amerykańską Akademią Filmową.'],
 contact:'Kontakt'}),
 vibes:[['Instynkt','Najpierw uczucia, potem szczegóły'],['Warsztat','Liczy się fachowa robota'],['Klimat','Nastrój i emocje przede wszystkim'],['Idea','Najważniejsze, co film ma do powiedzenia'],['Obraz','Najważniejsze są zdjęcia'],['Historia','Opowieść i aktorzy to podstawa'],['Immersja','Najważniejszy jest wiarygodny świat'],['Rozum','Samo rzemiosło, bez osobistych sympatii']],

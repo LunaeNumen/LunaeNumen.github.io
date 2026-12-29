@@ -134,13 +134,22 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .inf .view{flex:0 0 min(104vw,64vh)}
 .inf .pan{padding:0;flex:1 0 auto}
 .x{position:fixed;right:10px;top:max(10px,env(safe-area-inset-top));z-index:3;background:var(--z2);border-radius:50%}
-.ad{background:var(--ink);color:var(--z2);padding:26px 16px 84px;margin-top:52px}
-.ad h2{font:400 min(17.4vw,84px)/.82 var(--pir);margin-left:-1px;padding-top:16px;color:var(--z1)}
-.ad div{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;margin-top:34px}
-.ad img{display:block;width:100%;height:auto}
-.ad span{white-space:nowrap}.ad p b{display:block;font-weight:700;margin-bottom:8px}.ad small{display:block;font-size:17px;font-weight:500;margin-top:3px;opacity:.72}
-.ad p{font-size:21px;line-height:1.2;font-weight:600;text-wrap:pretty}
-.ad .bt{margin-top:32px;display:grid;place-items:center;text-decoration:none;background:var(--z1);color:var(--ink)}
+.ad{background:var(--ink);padding:34px 16px 84px;margin-top:52px}
+/* afisz: jeden arkusz, wiersze różnej wielkości na całą szerokość */
+.pla{position:relative;max-width:var(--m);margin:0 auto;background:var(--z2);color:var(--ink);padding:28px 26px;text-align:center}
+.pla::before,.pla::after{content:"";position:absolute;inset:7px;border:3px solid;pointer-events:none}.pla::after{inset:13px;border-width:1px}
+.ad{container-type:inline-size;--m:520px}.pla{--u:calc((min(100cqi,var(--m)) - 52px)/100)}
+.oto{font-size:calc(7.2*var(--u));line-height:1.1;font-weight:700;padding-bottom:12px;border-bottom:4px double}
+.oto small{display:block;font-size:17px;font-weight:500;margin-top:4px}
+.ad h2{font-family:var(--pir);font-weight:400;margin:16px 0 20px}
+.ad h2 span{display:block;font-size:calc(98*var(--u)/var(--w));line-height:.86;white-space:nowrap}
+.ad h2 i{display:flex;align-items:center;gap:14px;font-style:normal;font-size:calc(13*var(--u));line-height:.95}
+.ad h2 i:last-child{margin-top:8px}
+.ad h2 i::before,.ad h2 i::after{content:"";flex:1;height:4px;border-block:1px solid;border-top-width:2px;margin-top:.2em}
+.zn{background:var(--ink);padding:22px 0 20px}.zn img{display:block;height:auto;width:calc(48*var(--u));margin:auto}
+.kto{font-size:max(17px,calc(6*var(--u)));line-height:1.15;font-weight:600;margin:20px 0 26px}
+.kto b{display:block;font:400 calc(10.4*var(--u))/.98 var(--pir);margin-top:6px;text-wrap:balance}.kto span{white-space:nowrap}
+.pla .bt{display:grid;place-items:center;text-decoration:none;background:var(--z1);color:var(--ink)}
 .gi{position:relative;background:var(--z2);padding:0 16px 40px}.top1{padding-top:20px}.top1::before{display:block}
 .gi+.gi::after{content:"";position:absolute;top:0;left:16px;right:16px;border-top:2px solid}.gi+.gi{padding-top:32px}
 .gi h2{font:400 36px/1 var(--pir);margin-bottom:12px;text-wrap:balance}
@@ -191,7 +200,7 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
  .s0 img{height:auto;width:112%;right:-12%}
  .inf .view{position:sticky;top:0;flex:1 1 0;height:100vh}
  .inf .pan{flex:0 0 clamp(340px,42vw,620px);justify-content:flex-start;padding:0;min-height:100%;height:max-content}
- .ad,.gi{padding-inline:clamp(16px,3.4vw,56px)}.gi+.gi::after{inset-inline:clamp(16px,3.4vw,56px)}.ad h2{font-size:min(7vw,100px);padding-top:28px;margin-right:44px}
+ .ad,.gi{padding-inline:clamp(16px,3.4vw,56px)}.ad{--m:420px}.gi+.gi::after{inset-inline:clamp(16px,3.4vw,56px)}
  dialog{margin:auto}
 }
 @media(min-aspect-ratio:11/10) and (min-height:620px){
@@ -225,7 +234,7 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 @media(min-aspect-ratio:11/10){.top1{padding-top:36px}.top1 h1{font-size:min(6.4vw,92px);margin-right:40px}.top1::before{display:none!important}.lo::before{background:var(--z2)}}
 .inf .x{background:var(--ink);color:var(--z2)}
 /* polski: ogonki i kreski potrzebują więcej miejsca między wierszami, wyrazy są dłuższe */
-:lang(pl) .top1 h1,:lang(pl) .ad h2,:lang(pl) .gt h2{line-height:1.02}:lang(pl) .sc b{font-size:clamp(22px,6.6vw,25px)}
+:lang(pl) .top1 h1,:lang(pl) .gt h2{line-height:1.02}:lang(pl) .sc b{font-size:clamp(22px,6.6vw,25px)}
 @media(min-aspect-ratio:11/10) and (max-width:900px){:lang(pl) .sc b{font-size:21px}}
 .gi h3{font-size:22px;line-height:1.15;font-weight:700;margin:26px 0 5px;text-wrap:balance}.gi h2+h3{margin-top:4px}
 .osm{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border:2px solid;border-radius:9px}
