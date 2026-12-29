@@ -65,6 +65,7 @@ const steps4=x=>x.c.c.map((_,i)=>`<b class="${i==x.i?'cu':got(x.c)[i]>=0?'on':''
 const LINKS=()=>`<nav class="lnk" aria-label="${T.rateOn}">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
 // Napiwek: pusty adres = nigdzie się nie pokazuje.
+const MAIL='lunaenumen@gmail.com';
 const ALE='https://buy.stripe.com/7sY6ozaCf53sfK4b9N5AQ00',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">${T.ale}</a>`:'';
 const MATES='https://oscars-mates.kalinka.cat/';
 // About. Treść z notatek projektu (Overview): po co oceniać części, jak używać, czemu bez tytułu. Rycina zawsze o tym, co mówi tekst obok.
@@ -79,7 +80,7 @@ ${strip('lustro',0,.15,.32,.85,1.25)}<section class="gi he">${h(t.obj)}</section
 <section class="gi">${h(t.count)}<ul class="sc">${t.bands.map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
 <section class="gi sv">${h(t.saved)}${PWA?dl(t.keep):''}</section>
 <section class="ad"><h2>${t.ad[0]}</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p><b>${t.ad[1]}</b>${t.ad[2]}</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">${t.ad[3]}</a>`:''}</section>
-<section class="gi cr"><h2>${t.cred[0]}</h2>${dl(t.cred[1])}<p>${t.cred[2]}</p></section>`};
+<section class="gi cr"><h2>${t.cred[0]}</h2>${dl(t.cred[1])}<p>${t.cred[2]}</p><h2 class="ct">${t.contact}</h2><p><a class="ml" href="mailto:${MAIL}">${MAIL}</a></p></section>`};
 // Odważnik z uchem: trzy rozmiary to trzy wagi, pełny = wybrany.
 const WT='<svg viewBox="0 0 28 30" aria-hidden="true"><circle cx="14" cy="5.500" r="4"/><path d="M10 9.500h8l1 4c3 .8 4.600 2.600 5.100 5.200l1.700 8.600a1.200 1.200 0 0 1-1.200 1.400H3.400a1.200 1.200 0 0 1-1.200-1.400l1.700-8.600c.5-2.600 2.100-4.400 5.100-5.200z"/></svg>';
 const V={
