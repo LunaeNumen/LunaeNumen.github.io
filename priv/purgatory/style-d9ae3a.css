@@ -128,14 +128,14 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .inf .view{flex:0 0 min(33vh,320px)}
 .inf .pan{padding:0;flex:1 0 auto}
 .x{position:fixed;right:10px;top:max(10px,env(safe-area-inset-top));z-index:3;background:var(--z2);border-radius:50%}
-.ad{background:var(--ink);color:var(--z2);padding:0 16px 72px}
+.ad{background:var(--ink);color:var(--z2);padding:26px 16px 84px;margin-top:52px}
 .ad h2{font:400 min(17.4vw,84px)/.82 var(--pir);margin-left:-1px;padding-top:16px;color:var(--z1)}
 .ad div{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;margin-top:34px}
 .ad img{display:block;width:100%;height:auto}
 .ad span{white-space:nowrap}.ad p b{display:block;font-weight:700;margin-bottom:8px}
 .ad p{font-size:21px;line-height:1.2;font-weight:600;text-wrap:pretty}
 .ad .bt{margin-top:32px;display:grid;place-items:center;text-decoration:none;background:var(--z1);color:var(--ink)}
-.gi{position:relative;background:var(--z2);padding:0 16px 40px}.how{padding-top:26px}
+.gi{position:relative;background:var(--z2);padding:0 16px 40px}.top1{padding-top:20px}.top1::before{display:block}
 .gi+.gi::after{content:"";position:absolute;top:0;left:16px;right:16px;border-top:2px solid}.gi+.gi{padding-top:32px}
 .gi h2{font:400 36px/1 var(--pir);margin-bottom:12px}
 .gi p{font-size:19px;line-height:1.28;font-weight:500;text-wrap:pretty}.gi p+p{margin-top:10px}
@@ -143,7 +143,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .sc li{padding:11px 4px 13px;text-align:center;font-size:18px;line-height:1.1;font-weight:600}.sc li+li{border-left:2px solid}
 .sc b{display:block;font:400 27px/1 var(--pir);margin-bottom:4px}.sc .s0{background:var(--z0)}.sc .s1{background:var(--z1)}
 .sv dl{margin:16px 0 0!important}.sv dt,.sv dd{font-size:19px!important;line-height:1.28!important}.sv dl div:last-child{padding-bottom:0!important}
-.cr{background:#e8d8b9;color:#6b5a45;margin-top:72px;padding-bottom:max(44px,env(safe-area-inset-bottom))}.gi.cr::after{display:none}.cr h2{font-size:28px;margin-bottom:10px}.inf dl{margin:0 0 16px}.inf dl div{display:grid;grid-template-columns:92px 1fr;border:0;padding:0 0 10px}
+.gi.cr{padding-top:40px}.cr{background:#e8d8b9;color:#6b5a45;padding-bottom:max(44px,env(safe-area-inset-bottom))}.gi.cr::after,.gi.he::after{display:none}.cr h2{font-size:28px;margin-bottom:10px}.inf dl{margin:0 0 16px}.inf dl div{display:grid;grid-template-columns:92px 1fr;border:0;padding:0 0 10px}
 .inf dt{font:700 17px/1.3 Grenze,serif}.inf dd{display:block;font-size:17px;line-height:1.3;font-weight:500}.cr p{font-size:17px;line-height:1.3}
 
 /* okna */
@@ -199,6 +199,14 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 @media(max-height:700px) and (max-aspect-ratio:11/10){.sets i{width:44px;height:44px}}
 @media(min-aspect-ratio:11/10){#undo{justify-items:start}}
 /* krawędź jak kreska rytownika tam, gdzie panel styka się z ryciną */
-:is(.rate,.wel,.end) .pan::before,.ad::before,.how::before,.cr::before,.gp+.gt::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - 1px);height:34px;background:inherit;pointer-events:none;-webkit-mask:url(img/krawedz.webp) 0 100%/700px 100% repeat-x;mask:url(img/krawedz.webp) 0 100%/700px 100% repeat-x}
+:is(.rate,.wel,.end) .pan::before,.how::before,.cr::before,.he::before,.top1::before,.ad::after,.str::before,.gp+.gt::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - 1px);height:34px;background:inherit;pointer-events:none;-webkit-mask:url(img/krawedz.webp) 0 100%/700px 100% repeat-x;mask:url(img/krawedz.webp) 0 100%/700px 100% repeat-x}
 .ad,.gt,.lo{position:relative}.lo{background:var(--z2)}.gt{background:var(--z2)}.end.end .pan::before{opacity:1}
-@media(min-aspect-ratio:11/10){:is(.rate,.wel,.end) .pan::before,.ad::before,.lo::before{content:"";position:absolute;z-index:2;background:inherit;inset:0 calc(100% - 1px) 0 auto;width:34px;height:auto;-webkit-mask:url(img/krawedz-bok.webp) 100% 0/100% 700px repeat-y;mask:url(img/krawedz-bok.webp) 100% 0/100% 700px repeat-y}}
+@media(min-aspect-ratio:11/10){:is(.rate,.wel,.end) .pan::before,.lo::before{content:"";position:absolute;z-index:2;background:inherit;inset:0 calc(100% - 1px) 0 auto;width:34px;height:auto;-webkit-mask:url(img/krawedz-bok.webp) 100% 0/100% 700px repeat-y;mask:url(img/krawedz-bok.webp) 100% 0/100% 700px repeat-y}}
+.top1 h1{font:400 min(15vw,64px)/.88 var(--pir);margin:0 0 16px -1px;text-wrap:balance}.gi .led{font-size:22px;line-height:1.24;font-weight:600}
+.str{position:relative;aspect-ratio:1.6;overflow:hidden;background:var(--z);isolation:isolate;margin-top:12px}.str img{position:absolute;height:auto;max-width:none;mix-blend-mode:multiply}
+.str::before{background:var(--z2);inset:-1px 0 auto;bottom:auto;transform:scaleY(-1)}.gi.he{padding-top:24px}
+.stp{list-style:none;margin:4px 0 0;padding:0;counter-reset:n}.stp li{counter-increment:n;position:relative;padding:0 0 22px 46px}.stp li:last-child{padding-bottom:0}
+.stp li::before{content:counter(n);position:absolute;left:0;top:-4px;font:400 42px/1 var(--pir)}.stp b{display:block;font-size:21px;line-height:1.2;font-weight:700;margin-bottom:3px}
+.ans{display:flex;gap:8px;margin-top:12px}.ans i{width:52px;height:52px;border-radius:9px;display:grid;place-items:center}.ans i::before{content:"";width:32px;height:32px;background:var(--ink);-webkit-mask:var(--s) 50%/contain no-repeat;mask:var(--s) 50%/contain no-repeat}.ans .p2{box-shadow:inset 0 0 0 2px var(--ink)}
+@media(min-aspect-ratio:11/10){.top1{padding-top:36px}.top1 h1{font-size:min(6.4vw,92px);margin-right:40px}.top1::before{display:none!important}.lo::before{background:var(--z2)}}
+.inf .x{background:var(--ink);color:var(--z2)}
