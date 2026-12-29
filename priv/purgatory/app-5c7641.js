@@ -1,7 +1,7 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$('#app'),dlg=$('#help'),KEY='filmappka1',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const IMP=['Skip','Less','Normal','More'],WORD=['Damned','In limbo','Saved'];
+const IMP=['Skip','Less','Normal','More'];
 // Wyrok na ocenę 1-10
 const LINE=[,'Burn the reels','Cast into hell','Damned','On probation','In limbo','Let off','Forgiven','Saved','Damned good','Canonised'];
 
@@ -31,7 +31,6 @@ const part=c=>{const x=got(c).filter(n=>n>=0);return x.length?x.reduce((a,b)=>a+
 const total=()=>{let s=0,t=0;CATS.forEach((c,i)=>{const p=part(c);if(p!=null&&W()[i]>0){s+=W()[i]*p;t+=W()[i]}});return t?1+9*s/t:null};
 const mark10=p=>Math.round(1+9*p);
 const band=n=>n>=7?2:n>=4?1:0; // z oceny 1-10, więc podział zawsze zgadza się z liczbą
-const catBand=c=>{const p=part(c);return p==null?1:band(mark10(p))};
 const active=()=>CATS.filter((c,i)=>W()[i]>0);
 const list=()=>active().flatMap((c,ci)=>c.c.map(([n,t,,h],i)=>({c,ci,i,t,h})));
 const ansOf=x=>{const v=got(x.c)[x.i];return v>=0?v:null};
@@ -69,6 +68,8 @@ const menu=`<button class="ico" data-act="menu" aria-label="Menu">${MENU}</butto
 const steps4=x=>x.c.c.map((_,i)=>`<b class="${i==x.i?'cu':got(x.c)[i]>=0?'on':''}"></b>`).join('');
 const LINKS=`<nav class="lnk" aria-label="Rate it on">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
+// Napiwek: pusty adres = nigdzie się nie pokazuje.
+const ALE='',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">Buy me an ale</a>`:'';
 const MATES='https://oscars-mates.kalinka.cat/';
 // Trzy osobne grupy: zasady, prywatność, źródła.
 const INFO=()=>`<section class="gi how"><h2>How the score works</h2><p>Yes counts in full, Meh counts half and No counts nothing. Each category gets the average of its answers.</p><p>A category set to More weighs three times as much as one set to Less. Skip leaves it out.</p>
@@ -86,9 +87,9 @@ weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('j
   const f=$('.film');fit(f,[.86,.56,.5]);paint()},
 rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><header class="top"><h1 tabindex="-1"></h1><span class="lz" role="img"></span>${menu}</header><div class="rule" role="img"><i></i></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="Your answer">${[[0,'No'],[1,'Meh'],[2,'Yes']].map(([v,t])=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><i></i><span>${t}</span></button>`).join('')}</div><div class="un"><button data-act="prev">Back</button><button class="nx cut" data-act="next">Next</button></div></main>`;
   qi=i;lastC=null;pads($('.pads'));show()},
-score(){const s=total(),n=Math.round(s),b=band(n),P=active(),g=[2,1,0].map(k=>[k,P.filter(c=>catBand(c)==k)]).filter(x=>x[1].length);
+score(){const s=total(),n=Math.round(s),b=band(n),P=active();
   const st=n==10?0:n>=7?1:n>=4?2:n>=2?3:4,ART=[['fame','top'],['angel',''],['limbo',''],['fall',''],['demons','']];
-  app.className='end z'+b;app.innerHTML=`<div class="view"><div class="world">${ART.map(([id],k)=>`<div class="st s${k}"><img src="img/${id}.webp" alt=""></div>`).join('')}<div class="gr"></div></div><b class="num${n>9?' two':''}">${n}</b></div><main class="pan"><h1 tabindex="-1">${LINE[n]}</h1><p class="dec">${s.toFixed(2)} out of 10</p><dl>${g.map(([k,L])=>`<div><dt>${WORD[k]}</dt><dd>${L.map(c=>`<span>${nm(c)} <b>${mark10(part(c))}</b></span>`).join('')}</dd></div>`).join('')}</dl>${LINKS}${bt('Judge another film','data-act="reset"')}<div class="un"><button data-act="last">Back</button><button data-go="weights">Weights</button></div></main>`;
+  app.className='end z'+b;app.innerHTML=`<div class="view"><div class="world">${ART.map(([id],k)=>`<div class="st s${k}"><img src="img/${id}.webp" alt=""></div>`).join('')}<div class="gr"></div></div><b class="num${n>9?' two':''}">${n}</b></div><main class="pan"><h1 tabindex="-1">${LINE[n]}</h1><p class="dec">${s.toFixed(2)} out of 10</p><ul class="cs" style="--n:${Math.ceil(P.length/2)}">${[...P].sort((x,y)=>mark10(part(y))-mark10(part(x))).map(c=>`<li>${nm(c)}<b>${mark10(part(c))}</b></li>`).join('')}</ul>${LINKS}${bt('Judge another film','data-act="reset"')}<div class="un"><button data-act="last">Back</button>${ale('ale')}<button data-go="weights">Weights</button></div></main>`;
   ride(st,n)}};
 
 /* ---------- wagi ---------- */
@@ -141,7 +142,7 @@ const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(c.id,'now')}<div c
 // Cofnięcie skasowanych odpowiedzi: pasek na górze przez 7 sekund, nie zasłania pól.
 let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML='<div class="cut"><span>Answers cleared</span><button>Undo</button></div>';U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
 const ACT={
-menu(){sheet(`<h2 id="help-title" class="sr">Menu</h2>${bt('Weights','data-menu="weights"')}${bt('Start over','data-menu="new"')}<div class="ap">${canAdd()?bt('Install app','data-menu="install"'):''}${bt('Info &amp; friends','data-menu="info"')}</div>`,'mn')},
+menu(){sheet(`<h2 id="help-title" class="sr">Menu</h2>${bt('Weights','data-menu="weights"')}${bt('Start over','data-menu="new"')}<div class="ap">${canAdd()?bt('Install app','data-menu="install"'):''}${bt('Info &amp; friends','data-menu="info"')}${ale('bt cut ink')}</div>`,'mn')},
 async install(){if(ip){const e=ip;ip=null;e.prompt();return}sheet(`<div class="gt add"><h2 id="help-title">Install app</h2><ol>${steps().map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>`)},
 leave(){back?history.back():go('welcome')},
 even(){S.set.w=Array(9).fill(2);saveSet();paint();buzz()},
