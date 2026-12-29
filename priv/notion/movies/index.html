@@ -158,7 +158,7 @@ body::before{display:none}
 <canvas id="sky"></canvas>
 
 <header class="lbar"><span class="brand"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M3 -10A10 10 0 1 0 3 10A7.5 10 0 0 1 3 -10Z"/><path d="M8 -4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Motif Constellation</span><div class="acts"><a class="text-btn" id="do-home" href="../../../../homepage/index.html" hidden>Lunae</a></div></header>
-<script>if(location.protocol==="file:")document.getElementById("do-home").hidden=false</script>
+<script>if(location.protocol==="file:")document.getElementById("do-home").hidden=false;else document.querySelector(".lbar .brand").style.fontSize="24px"</script>
 <div id="constLabel"></div>
 
 <div id="controls">
