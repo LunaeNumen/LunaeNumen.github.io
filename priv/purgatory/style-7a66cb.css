@@ -146,8 +146,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .ad h2 i{display:flex;align-items:center;gap:14px;font-style:normal;font-size:calc(13*var(--u));line-height:.95}
 .ad h2 i:last-child{font-size:calc(30.7*var(--u));line-height:.86;margin-bottom:.1em}
 .ad h2 i::before,.ad h2 i::after{content:"";flex:1;height:4px;border-block:1px solid;border-top-width:2px;margin-top:.2em}
-/* logo na tarczy herbowej */
-.zn{width:calc(80*var(--u));margin:0 auto;aspect-ratio:280/350;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 350'%3E%3Cpath d='M0 0H280V200C280 276 214 322 140 350C66 322 0 276 0 200Z' fill='%23100e0d'/%3E%3Cpath d='M8 8H272V200C272 270 210 314 140 341.500C70 314 8 270 8 200Z' fill='none' stroke='%23f4e6cb' stroke-width='1.8'/%3E%3C/svg%3E") 0 0/100% 100%;padding-top:calc(7.6*var(--u))}.zn img{display:block;height:auto;width:calc(48*var(--u));margin:auto}
+/* logo na chorągwi turniejowej */
+.zn{width:calc(88*var(--u));margin:0 auto;aspect-ratio:300/380;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380'%3E%3Cpath d='M14 13H286V20H14Z' fill='%2392754a'/%3E%3Cpath d='M0 16.500L9 8L18 16.500L9 25ZM300 16.500L291 8L282 16.500L291 25Z' fill='%2392754a'/%3E%3Cpath d='M25 5h22v32h-22zM82 5h22v32h-22zM139 5h22v32h-22zM196 5h22v32h-22zM253 5h22v32h-22zM25 34H275C266 120 286 220 275 376C240 350 196 352 150 330C108 352 62 350 25 376C36 250 16 140 25 34Z' fill='%23100e0d'/%3E%3Cpath d='M33 42H266.500C259 125 277 222 268 361C236 342 194 342 150 321C108 342 66 342 33.500 361C43 250 25 140 33 42Z' fill='none' stroke='%23f4e6cb' stroke-width='1.800'/%3E%3C/svg%3E") 0 0/100% 100%;padding-top:calc(16*var(--u))}.zn img{display:block;height:auto;width:calc(47*var(--u));margin:auto}
 .kto{font-size:max(18px,calc(7*var(--u)));line-height:1.15;font-weight:600;margin:20px 0 26px}
 .kto b{display:block;font:400 calc(10.4*var(--u))/.98 var(--pir);margin-top:6px;text-wrap:balance}.kto span{white-space:nowrap}
 .pla .bt{display:grid;place-items:center;text-decoration:none;background:var(--z1);color:var(--ink)}
