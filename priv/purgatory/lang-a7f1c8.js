@@ -40,7 +40,7 @@ pl:{
 line:[,'Na stos','Do piekła','Potępiony','W zawieszeniu','W czyśćcu','Ułaskawiony','Rozgrzeszony','Zbawiony','Diabelnie dobry','Kanonizowany'],
 imp:['Pomiń','Mniej','Norma','Więcej'],ans:['Nie','Średnio','Tak'],
 start:'Potępiony czy zbawiony? Wyrok należy do ciebie.',open:'Otwórz rozprawę',cont:'Wróć do rozprawy',back2:'Wróć do rozprawy',see:'Zobacz wyrok',another:'Osądź kolejny film',
-weights:'Wagi',install:'Zainstaluj aplikację',fresh:'Nowy film',over:'Zacznij od nowa',about:'O aplikacji',ale:'Postaw mi piwo',swap:'Switch to English',
+weights:'Wagi',install:'Zainstaluj aplikację',fresh:'Nowy film',over:'Zacznij od nowa',about:'O aplikacji',ale:'Grosza daj błaznowi',swap:'Switch to English',
 what:'Co waży najwięcej?',reset:'Reset',sets:'Gotowe zestawy',one:'Przynajmniej jedna kategoria musi się liczyć.',
 back:'Wstecz',next:'Dalej',menu:'Menu',share:'Udostępnij',close:'Zamknij',answer:'Twoja odpowiedź',rateOn:'Wpisz ocenę w serwisie',
 qOf:(a,b)=>`Pytanie ${a} z ${b}`,allOf:(a,b)=>`${a} z ${b} łącznie`,dec:s=>`${s.toFixed(2).replace('.',',')} na 10`,
