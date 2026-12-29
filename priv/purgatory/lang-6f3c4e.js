@@ -37,7 +37,7 @@ contact:'Contact'})
 },
 /* Nazwy kategorii i kryteriów z „Opisu kryteriów”. Bez form zdradzających płeć osoby oceniającej. */
 pl:{
-line:[,'Na stos','Do piekła','Potępiony','W zawieszeniu','W czyśćcu','Ułaskawiony','Rozgrzeszony','Zbawiony','Diabelnie dobry','Kanonizowany'],
+line:[,'Na stos','Do piekła','Potępion','W zawieszeniu','W czyśćcu','Ułaskawion','Rozgrzeszon','Zbawion','Diabelnie dobry','Kanonizowan'],
 imp:['Pomiń','Mniej','Norma','Więcej'],ans:['Nie','Średnio','Tak'],
 start:'Potępiony czy zbawiony? Wyrok należy do ciebie.',open:'Otwórz rozprawę',cont:'Wróć do rozprawy',back2:'Wróć do rozprawy',see:'Zobacz wyrok',another:'Osądź kolejny film',
 weights:'Wagi',install:'Zainstaluj aplikację',fresh:'Nowy film',over:'Zacznij od nowa',about:'O aplikacji',ale:'Grosza daj błaznowi',swap:'Switch to English',
@@ -66,7 +66,7 @@ why:[
 ['Czy ta ocena jest obiektywna?','Każdy błazen swoje odbicie chwali.','Więc nie do końca. To ty odpowiadasz na pytania i decydujesz, co liczy się bardziej. Za to każdy film dostaje te same pytania, a ocena zawsze jest liczona w ten sam sposób.','Osobisty stosunek do filmu to jedna z dziewięciu kategorii, więc ma znaczenie, ale nie przesądza o wszystkim.','Jeśli zmienisz wagi, nowe oceny trudniej będzie porównać ze starymi.']],
 eights:['za udaną biesiadę','za świetny film'],
 count:['Jak liczona jest ocena?','„Tak” to cały punkt, „Średnio” to pół, a „Nie” to zero. Ocena kategorii jest średnią z odpowiedzi.','Kategoria ustawiona na „Więcej” waży trzy razy tyle co kategoria ustawiona na „Mniej”. Ustawiona na „Pomiń” nie liczy się wcale.'],
-bands:[['Potępiony','od 1 do 3'],['W czyśćcu','od 4 do 6'],['Zbawiony','od 7 do 10']],
+bands:[['Potępion','od 1 do 3'],['W czyśćcu','od 4 do 6'],['Zbawion','od 7 do 10']],
 saved:['Co się zapisuje?','Wagi i odpowiedzi dotyczące filmu, który właśnie oceniasz, zapisują się same. '+(p?'Nie trzeba zakładać konta. Nikt poza tobą ich nie widzi.':'Nikt poza tobą ich nie widzi.')],
 keep:[['Zostają','Gdy zamkniesz aplikację, wyłączysz telefon albo nie masz internetu.'],['Znikają','Gdy wyczyścisz dane przeglądarki albo zamkniesz okno prywatne. Na innym telefonie lub w innej przeglądarce zaczynasz od zera.'],['Na iPhonie','Safari może je skasować, jeśli nie zaglądasz tu mniej więcej przez tydzień. Żeby temu zapobiec, dodaj aplikację do ekranu głównego. Wszystko zapisuje się tam osobno, więc ustaw wagi jeszcze raz.']],
 ad:['Prześcignij bliźniego swego','Obacz aplikację mojej zełwy.','Zawody dla ciebie i znajomych: kto obejrzy najwięcej filmów nominowanych do Oscara.','Otwórz Oscars Mates','zełwa: siostra męża'],
