@@ -33,11 +33,13 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 /* start */
 .wel{color:var(--ink)}
 .wel .pan,.end .pan{background:var(--z)}
-.wel h1{font:400 min(26vw,17vh,215px)/.8 var(--pir);margin:10px 0 0 -2px;position:relative;white-space:nowrap}
-.wel h1 span{display:block;font-size:.56em;line-height:.8;margin-bottom:.06em}
-.wel p{font-size:23px;line-height:1.15;font-weight:600;margin:24px 0 16px;text-wrap:balance}
+.wel .pan{padding:0 24px max(16px,env(safe-area-inset-bottom))}
+.wel h1{font:400 min(23.6vw,15vh,190px)/.8 var(--pir);margin:26px 0 0 -2px;padding-bottom:.17em;position:relative;white-space:nowrap}
+.wel h1 span{display:block;font-size:.56em;line-height:.8;margin-bottom:.2em}
+.wel p{font-size:23px;line-height:1.15;font-weight:600;margin:14px 0 26px;text-wrap:balance}
+.wel .un{margin-top:14px}
 
-.wel .pan>.ico{position:absolute;right:6px;top:4px;z-index:3}
+.wel .pan>.ico{position:fixed;right:16px;top:max(16px,env(safe-area-inset-top));z-index:3;background:var(--ink);color:var(--z2);border-radius:50%}
 
 /* wagi */
 .wts{color:var(--ink);background:var(--z)!important;overflow-y:auto!important}
@@ -176,9 +178,9 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 @media(min-aspect-ratio:11/10){
  #app{flex-direction:row}
  .pan{flex:0 0 clamp(340px,42vw,620px);display:flex;flex-direction:column;justify-content:center;padding:10px clamp(16px,3.4vw,56px)}
- .wel .pan{justify-content:flex-end;padding-bottom:5vh}.wel .pan>.ico{right:calc(clamp(16px,3.4vw,56px) - 10px);top:16px}
+ .wel .pan{justify-content:center;padding:10px clamp(24px,4.4vw,72px)}.wel .pan>.ico{right:clamp(16px,3.4vw,32px)}
  .pan{width:auto;min-width:0}
- .wel h1{font-size:min(10.2vw,34vh);margin:0}
+ .wel h1{font-size:min(9.4vw,30vh,150px);margin:0}
  .wts .side{display:block;position:sticky;top:0;height:100vh}
  .wts{flex-wrap:nowrap}
  .wts .pan{flex:0 0 clamp(340px,42vw,620px);width:auto;margin:0;max-width:none;justify-content:flex-start;padding-top:18px;padding-bottom:96px}
@@ -197,9 +199,9 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
  .top{height:64px}.top h1{font-size:42px}.lz{gap:11px}.lz b{width:11px;height:11px}.ask{min-height:236px;padding:24px 0}.ask h2{font-size:46px}.ask p{font-size:22px;margin-top:12px}
  .pad{height:clamp(200px,28vh,300px);font-size:40px}.pads{gap:8px}.un{margin-top:8px;font-size:21px}
  .hd h1{font-size:60px}.say{font-size:21px}.r button{height:50px}.r .nm{font-size:24px}.hdr,.r{grid-template-columns:1fr repeat(4,64px)}.sets button{font-size:19px}.sets i{width:68px;height:68px}
- .wel p{font-size:28px}.cs{column-gap:48px}.cs li{font-size:21px;padding:8px 0 10px}.cs b{font-size:23px}
+ .wel p{font-size:28px;margin:22px 0 36px}.wel .un{margin-top:20px}.cs{column-gap:48px}.cs li{font-size:21px;padding:8px 0 10px}.cs b{font-size:23px}
 }
-@media(min-aspect-ratio:11/10) and (max-height:480px){.top{height:38px}.top .ico{height:38px}.top h1{font-size:25px}.ask{min-height:0;padding:8px 0}.ask h2{font-size:22px}.ask p{font-size:15.5px;margin-top:3px}.pad{height:122px;font-size:25px;gap:7px}.un{min-height:40px}.rate .un .nx{height:40px;font-size:19px;border-width:2px}.end .pan{justify-content:flex-start}.wel p{margin:16px 0 12px;font-size:20px}}
+@media(min-aspect-ratio:11/10) and (max-height:480px){.top{height:38px}.top .ico{height:38px}.top h1{font-size:25px}.ask{min-height:0;padding:8px 0}.ask h2{font-size:22px}.ask p{font-size:15.5px;margin-top:3px}.pad{height:122px;font-size:25px;gap:7px}.un{min-height:40px}.rate .un .nx{height:40px;font-size:19px;border-width:2px}.end .pan{justify-content:flex-start}.wel p{margin:8px 0 18px;font-size:20px}.wel .un{margin-top:8px}}
 @media(hover:hover){.bt:hover,.pad:hover{filter:brightness(1.07)}.lnk a:hover,.nw:hover,.sets button:hover:not([aria-pressed=true]){background:#100e0d22}.un button:not(.nx):hover,.un .ale:hover{text-decoration:underline;text-underline-offset:4px}.d:hover :is(i,svg){transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition-duration:.01s!important;animation:none!important}}
 @media(min-aspect-ratio:11/10) and (max-height:480px){.wts .side{display:none}.wts .pan{flex:1 1 100%;padding:12px clamp(16px,3.4vw,56px) 76px}.wts .hd h1{font-size:32px}.sets{grid-template-columns:repeat(8,1fr)}.sets button{font-size:15px}.wts .ft{left:0;width:auto;padding-block:8px}.wts .ft .bt{max-width:320px;margin-left:auto}}
