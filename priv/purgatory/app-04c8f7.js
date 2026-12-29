@@ -69,14 +69,13 @@ const MAIL='lunaenumen@gmail.com';
 const ALE='https://buy.stripe.com/7sY6ozaCf53sfK4b9N5AQ00',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">${T.ale}</a>`:'';
 const MATES='https://oscars-mates.kalinka.cat/';
 // About. Treść z notatek projektu (Overview): po co oceniać części, jak używać, czemu bez tytułu. Rycina zawsze o tym, co mówi tekst obok.
-const cut=(id,x,y,w,ar)=>{const[W,H]=SZ[id];return`<img src="img/${id}.webp" alt="" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y*H/(w*W/ar)}%">`},strip=(id,z,x,y,w,ar)=>`<div class="str" style="--z:var(--z${z});--ar:${ar}">${cut(id,x,y,w,ar)}<div class="gr"></div></div>`,
-pair=(a,b)=>`<div class="str duo" style="--z:var(--z2);--ar:1.6" aria-hidden="true">${[a,b].map(i=>`<div>${cut(i,0,0,1,.8)}<b>7</b></div>`).join('')}<div class="gr"></div></div>`;
+// Każda rycina w About ma te same proporcje, a pod nią zawsze: pytanie, przysłowie, odpowiedź.
+const RY=1.1,cut=(id,x,y,w,ar)=>{const[W,H]=SZ[id];return`<img src="img/${id}.webp" alt="" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y*H/(w*W/ar)}%">`},strip=(id,z,x,y,w,ar)=>`<div class="str" style="--z:var(--z${z});--ar:${ar}">${cut(id,x,y,w,ar)}<div class="gr"></div></div>`,
+pair=(a,b)=>`<div class="str duo" style="--z:var(--z2);--ar:${RY}" aria-hidden="true">${[a,b].map(i=>`<div>${cut(i,i=='gruba'?.2:.24,0,.72,RY/2)}<b>7</b></div>`).join('')}<div class="gr"></div></div>`;
 const INFO=()=>{const t=T.info(PWA),h=x=>`<h2>${x[0]}</h2>${x.slice(1).map(p=>`<p>${p}</p>`).join('')}`,dl=a=>`<dl>${a.map(([k,d])=>`<div><dt>${k}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 return`<section class="gi top1"><h1 tabindex="-1">${t.is[0]}</h1><p class="led">${t.is[1]}</p></section>
 <section class="gi"><h2>${t.how}</h2><ol class="stp">${t.steps.map(([k,d],i)=>`<li><b>${k}</b><p>${d}</p>${i==1?'<div class="ans" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i></div>':''}</li>`).join('')}</ol></section>
-${t.seven[1].map(([k,...d],i)=>`${[pair('gruba','chuda'),strip('stary',0,0,.255,1,1),strip('osiol',1,0,0,1,1.085)][i]}<section class="gi he">${i?'':`<h2>${t.seven[0]}</h2>`}<h3>${k}</h3>${d.map(p=>`<p>${p}</p>`).join('')}${i==1?`<ul class="osm">${t.seven[2].map((x,j)=>`<li><i aria-hidden="true">8</i><b>A.D. ${j?1420:1410}</b>${x}</li>`).join('')}</ul>`:''}</section>`).join('\n')}
-${strip('slepa',2,0,.07,1,1.03)}<section class="gi he">${h(t.title)}</section>
-${strip('lustro',0,.15,.32,.85,1.25)}<section class="gi he">${h(t.obj)}</section>
+${t.why.map(([q,z,...d],i)=>`${[pair('gruba','chuda'),strip('stary',0,0,.265,1,RY),strip('osiol',1,0,0,1,RY),strip('slepa',2,0,.075,1,RY),strip('lustro',0,.15,.27,.85,RY)][i]}<section class="gi he"><h2>${q}</h2><p class="prz">${z}</p>${d.map(p=>`<p>${p}</p>`).join('')}${i==1?`<ul class="osm">${t.eights.map((x,j)=>`<li><i aria-hidden="true">8</i><b>A.D. ${j?1420:1410}</b>${x}</li>`).join('')}</ul>`:''}</section>`).join('\n')}
 <section class="gi">${h(t.count)}<ul class="sc">${t.bands.map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
 <section class="gi sv">${h(t.saved)}${PWA?dl(t.keep):''}</section>
 <section class="ad"><h2>${t.ad[0]}</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p><b>${t.ad[1]}</b>${t.ad[2]}</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">${t.ad[3]}</a>`:''}</section>
