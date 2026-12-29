@@ -6,10 +6,10 @@
 <title>Motif Constellation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Philosopher:wght@400;700&family=Grenze+Gotisch:wght@400&display=swap" rel="stylesheet">
 <style>
   /* ⛧ Lunar · styl jak w Sny */
-  :root{ --bg:#18171b; --panel:rgba(28,27,31,.95); --line:rgba(199,165,135,.24); --line2:rgba(199,165,135,.4); --txt:#ead9c4; --dim:rgba(234,217,196,.52); --tan:#c7a587; --acc:#c9372b; --red-hi:#e04a3b;
+  :root{ --bg:#141414; --panel:rgba(27,27,27,.95); --line:rgba(189,184,172,.24); --line2:rgba(189,184,172,.4); --txt:#e9e0cd; --dim:rgba(233,224,205,.52); --tan:#bdb8ac; --acc:#c9372b; --red-hi:#e04a3b;
     --serif:"Cormorant Garamond",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace; }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden}
@@ -18,55 +18,64 @@
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.4))}
   #sky{position:absolute;inset:64px 0 0 0;display:block;cursor:grab}
   #sky.grabbing{cursor:grabbing}
-/* ⛧ Lunar bar: wspólny nagłówek (wzór: Lunar Mandala) */
-.lbar{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;box-sizing:border-box;display:flex;align-items:center;gap:28px;padding:0 32px;background:#18171b;border-bottom:1px solid rgba(199,165,135,.24);box-shadow:0 4px 0 -3px rgba(199,165,135,.24)}
-.lbar .brand{display:inline-flex;align-items:center;gap:12px;margin-right:auto;font:400 17px/1 "Pirata One",Georgia,serif;letter-spacing:.06em;text-transform:none;color:#ead9c4;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
-.lbar .brand svg{width:26px;height:26px;fill:#c7a587;flex:none}
-.lbar .views{display:flex;gap:6px}
-.lbar .view-tab{position:relative;display:inline-flex;align-items:center;gap:9px;padding:8px 14px 10px;border:0;background:transparent;cursor:pointer;font:400 14px/1 "Pirata One",Georgia,serif;letter-spacing:.1em;text-transform:lowercase;color:rgba(234,217,196,.52);text-decoration:none;white-space:nowrap;transition:color .25s}
-.lbar .view-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.lbar .view-tab:hover{color:#ead9c4}
-.lbar .view-tab.on,.lbar .view-tab[aria-selected="true"]{color:#ead9c4}
-.lbar .view-tab.on::after,.lbar .view-tab[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:9px;background:linear-gradient(#c7a587,#c7a587) center/100% 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5 5 10 0 5Z' fill='%23c9372b'/%3E%3C/svg%3E") center/9px no-repeat}
-.lbar .acts{display:flex;align-items:center;gap:4px}
-.lbar .text-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;padding:6px 8px;cursor:pointer;font:400 14px/1 "Pirata One",Georgia,serif;letter-spacing:.1em;text-transform:lowercase;color:rgba(234,217,196,.52);text-decoration:none;white-space:nowrap;transition:color .25s}
-.lbar .text-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.lbar .text-btn:hover{color:#c7a587}
-.lbar .text-btn.act{color:#e04a3b}
-.lbar .text-btn.act:hover{color:#ff6b5a}
-.lbar .sep{width:1px;height:22px;background:rgba(199,165,135,.24);margin:0 6px}
-.lbar :focus{outline:none}
-.lbar :focus-visible{outline:1px solid #e04a3b;outline-offset:3px}
+/* ⛧ Lunar bar: wspólny pasek osobistych aplikacji (29.12.2026), te same miary co w Dreams, Moon mandali i na home:
+   marka | widoki na środku | reszta; pola na pełną wysokość, cienkie linie, kreska pod aktywnym widokiem */
+.lbar{--l-ink:#e9e0cd;--l-ink2:#bdb8ac;--l-line:rgba(233,224,205,.17);--l-hov:rgba(233,224,205,.05);--l-got:"BN Wispy","Grenze Gotisch",Georgia,serif;--l-txt:"Alegreya",Georgia,serif;
+  position:fixed;top:0;left:0;right:0;z-index:60;height:64px;box-sizing:border-box;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:stretch;background:#1b1b1b;border-bottom:1px solid var(--l-line)}
+.lbar a,.lbar button,.lbar .brand,.lbar .text-btn{display:flex;align-items:center;height:100%;margin:0;border:0;background:none;text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
+.lbar a,.lbar button{cursor:pointer}
+.lbar .brand{justify-self:start;gap:12px;padding:0 26px 0 22px;border-right:1px solid var(--l-line);font:400 27px/1 var(--l-got);letter-spacing:0;color:#e9e0cd}
+.lbar .brand svg{width:28px;height:28px;fill:#bdb8ac;flex:none}
+.lbar .views{grid-column:2;display:flex;gap:0;height:100%}
+.lbar .acts{grid-column:3;justify-self:end;display:flex;height:100%}
+.lbar .view-tab,.lbar .text-btn{font:500 17px/1 var(--l-txt);letter-spacing:0;text-transform:none;color:var(--l-ink2)}
+.lbar .view-tab{position:relative;gap:10px;padding:0 16px}
+.lbar .view-tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.lbar [hidden]{display:none!important}
+.lbar .text-btn{padding:0 24px;border-left:1px solid var(--l-line)}
+.lbar a:hover,.lbar button:hover{background:var(--l-hov)}
+.lbar .view-tab:hover,.lbar a.text-btn:hover,.lbar .view-tab.on{color:var(--l-ink)}
+.lbar .view-tab::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--l-ink);transform:scaleX(0);transition:transform .25s cubic-bezier(.3,0,.1,1)}
+.lbar .view-tab.on::after{transform:none}
+.lbar :focus-visible{outline:2px solid var(--l-ink);outline-offset:-4px}
+@media (max-width:900px){
+  .lbar{grid-template-columns:auto minmax(0,1fr) auto}
+  .lbar .brand,.lbar .text-btn{padding:0 14px}
+  .lbar .views{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .lbar .view-tab{flex:none;padding:0 12px}.lbar .view-tab::after{bottom:0}
+  .lbar .data{display:none}
+}
+@media (max-width:520px){.lbar:has(.views) .brand{gap:0;font-size:0}.lbar .view-tab svg{display:none}}
 
   #constLabel{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:3;font:400 26px "Pirata One",Georgia,serif;letter-spacing:.03em;display:none;pointer-events:auto;cursor:pointer;white-space:nowrap}
   #constLabel:hover::after{content:"  ✕";font:400 13px var(--mono);opacity:.6}
 
   #controls{position:absolute;top:84px;left:20px;width:260px;display:flex;flex-direction:column;gap:12px;z-index:2}
   .card{position:relative;background:var(--panel);border:1px solid var(--line);padding:16px 16px 14px}
-  .card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(199,165,135,.1);pointer-events:none}
+  .card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(189,184,172,.1);pointer-events:none}
   .card h3{font:700 11px var(--serif);text-transform:uppercase;letter-spacing:.26em;color:var(--tan);margin-bottom:10px}
   #search{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);color:var(--txt);padding:6px 0;font:italic 500 18px var(--serif);outline:none}
   #search::placeholder{color:var(--dim)}
   #search:focus{border-color:var(--tan)}
   #hits{margin-top:8px;display:flex;flex-direction:column;gap:1px;max-height:200px;overflow:auto}
   #hits .hit{padding:4px 6px;cursor:pointer;font-size:16px;display:flex;justify-content:space-between;gap:8px}
-  #hits .hit:hover{background:rgba(234,217,196,.05)}
+  #hits .hit:hover{background:rgba(233,224,205,.05)}
   #hits .hit .r{color:var(--dim);font:400 11px var(--mono)}
   #hits .hit.motifHit{color:var(--tan);font-style:italic}
   .ratings{display:flex;gap:6px}
   .ratings label{flex:1;text-align:center;padding:4px 0;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;color:var(--dim);transition:color .2s,border-color .2s}
   .ratings label:hover{color:var(--txt)}
   .ratings label.on{border-color:var(--txt);color:var(--txt);background:none}
-  *{scrollbar-width:thin;scrollbar-color:rgba(199,165,135,.3) transparent}
+  *{scrollbar-width:thin;scrollbar-color:rgba(189,184,172,.3) transparent}
   ::-webkit-scrollbar{width:8px;height:8px}
   ::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:rgba(199,165,135,.3);border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb{background:rgba(189,184,172,.3);border:2px solid transparent;background-clip:padding-box}
   #legend{display:flex;flex-direction:column;gap:1px;max-height:44vh;overflow:auto}
   .leg{display:flex;align-items:center;gap:10px;padding:3px 6px;cursor:pointer;font-size:16px;transition:opacity .2s,background .15s}
-  .leg:hover{background:rgba(234,217,196,.05)}
+  .leg:hover{background:rgba(233,224,205,.05)}
   .leg .dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:none;transition:transform .15s}
   .leg .cnt{margin-left:auto;color:var(--dim);font:400 11px var(--mono)}
-  .leg.on{background:rgba(234,217,196,.07)}
+  .leg.on{background:rgba(233,224,205,.07)}
   .leg.on .dot{transform:scale(1.4)}
   .leg.off{opacity:.3}
   #resetLeg{margin-top:10px;font:700 11px var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);cursor:pointer;text-align:center;border:1px solid var(--line);padding:6px}
@@ -75,9 +84,9 @@
   .matchrow{display:flex;margin-bottom:10px;border:1px solid var(--line);padding:3px}
   .matchrow span{flex:1;text-align:center;font-size:15px;padding:3px 0;color:var(--dim);cursor:pointer;transition:color .2s}
   .matchrow span:hover{color:var(--txt)}
-  .matchrow span.on{color:var(--txt);background:rgba(234,217,196,.08)}
+  .matchrow span.on{color:var(--txt);background:rgba(233,224,205,.08)}
 
-  #panel{position:absolute;top:84px;right:20px;width:360px;max-height:calc(100vh - 104px);overflow:auto;background:var(--panel);border:1px solid var(--line);padding:24px 24px 20px;display:none;z-index:2;outline:1px solid rgba(199,165,135,.1);outline-offset:-7px}
+  #panel{position:absolute;top:84px;right:20px;width:360px;max-height:calc(100vh - 104px);overflow:auto;background:var(--panel);border:1px solid var(--line);padding:24px 24px 20px;display:none;z-index:2;outline:1px solid rgba(189,184,172,.1);outline-offset:-7px}
   #panel.show{display:block}
   #panel .close{position:absolute;top:12px;right:16px;color:var(--dim);cursor:pointer;font-size:16px}
   #panel .close:hover{color:var(--txt)}
@@ -87,7 +96,7 @@
   #panel .navbtn:hover{color:var(--txt);border-color:var(--red-hi)}
   #panel .kicker{font:700 11px var(--serif);letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px;color:var(--tan)}
   #panel h2{font:400 32px/1.08 "Pirata One",Georgia,serif;color:var(--txt);padding-right:22px;letter-spacing:.01em}
-  #panel .def{font-size:16.5px;color:rgba(234,217,196,.78);margin:12px 0 4px;padding:2px 0 2px 12px;line-height:1.55;border-left:1px solid}
+  #panel .def{font-size:16.5px;color:rgba(233,224,205,.78);margin:12px 0 4px;padding:2px 0 2px 12px;line-height:1.55;border-left:1px solid}
   #panel .src{color:var(--dim);font-size:15px;margin-top:6px;font-style:italic}
   #panel .meta{color:var(--dim);font-size:15px;margin:6px 0 12px}
   #panel .meta b{color:var(--txt);font-weight:600}
@@ -95,24 +104,61 @@
   #panel .motifline{margin-bottom:10px}
   #panel .motifline .chip{display:inline-block;margin-bottom:3px}
   #panel .chip{font-size:14.5px;padding:2px 12px;border-radius:999px;border:1px solid;cursor:pointer;background:none}
-  #panel .syn{font-size:16.5px;color:rgba(234,217,196,.78);margin:12px 0 14px;line-height:1.55;padding:10px 12px;background:rgba(234,217,196,.04);border-left:1px solid var(--line2)}
+  #panel .syn{font-size:16.5px;color:rgba(233,224,205,.78);margin:12px 0 14px;line-height:1.55;padding:10px 12px;background:rgba(233,224,205,.04);border-left:1px solid var(--line2)}
   #panel h4{font:700 11px var(--serif);text-transform:uppercase;letter-spacing:.26em;color:var(--tan);margin:16px 0 8px}
   #panel .conn,#panel .filmrow{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;cursor:pointer;font-size:16px}
-  #panel .conn:hover,#panel .filmrow:hover{background:rgba(234,217,196,.05);color:#fff1e0}
+  #panel .conn:hover,#panel .filmrow:hover{background:rgba(233,224,205,.05);color:#ffffff}
   #panel .conn .why{color:var(--dim);font-size:13.5px;text-align:right}
   #panel .filmrow .stars{color:var(--tan);font-size:12px;letter-spacing:2px}
   #panel .filmitem{margin-bottom:6px}
   #panel .why2{font-size:14.5px;color:var(--dim);padding:0 10px 2px;line-height:1.5;border-left:1px solid var(--line);margin-left:8px}
-  #tip{position:absolute;pointer-events:none;background:var(--txt);color:#18171b;padding:7px 11px;font-size:15px;display:none;z-index:5;max-width:260px;line-height:1.35}
+  #tip{position:absolute;pointer-events:none;background:var(--txt);color:#141414;padding:7px 11px;font-size:15px;display:none;z-index:5;max-width:260px;line-height:1.35}
   #tip .t{font-weight:600}
-  #tip .m{color:#4a4238;font-size:13.5px;margin-top:2px}
+  #tip .m{color:#908e88;font-size:13.5px;margin-top:2px}
   @media (max-width:760px){#controls{width:calc(100% - 40px)}#panel{left:20px;width:auto}}
+
+/* =====================================================================
+   HOUSE STYLE (29.12.2026): ten sam czarny grunt, papier, jasne linie i pismo
+   co w Dreams, Moon mandali i na home. Układ zostaje. BN Wispy nie ma polskich
+   liter, dlatego polskie nagłówki są w Grenze Gotisch.
+   ===================================================================== */
+@font-face{font-family:"BN Wispy";src:local("BN Wispy"),url("../../../../homepage/fonts/BNWispy.otf") format("opentype");font-display:swap}
+:root{--bg:#141414;--panel:#1b1b1b;--line:rgba(233,224,205,.17);--line2:rgba(233,224,205,.28);--txt:#e9e0cd;--dim:#908e88;
+  --serif:"Alegreya",Georgia,serif; --mono:"Alegreya",Georgia,serif; --wer:"Philosopher","Trebuchet MS",sans-serif;
+  --marka:"BN Wispy","Grenze Gotisch",Georgia,serif; --got:"Grenze Gotisch",Georgia,serif; --tan-dim:rgba(189,184,172,.4);
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-9L1.6-1.6 9 0 1.6 1.6 0 9-1.6 1.6-9 0-1.6-1.6Z' fill='%23bdb8ac'/%3E%3C/svg%3E");
+  --rogi:var(--star) 12px 12px/13px no-repeat,var(--star) calc(100% - 12px) 12px/13px no-repeat,var(--star) 12px calc(100% - 12px)/13px no-repeat,var(--star) calc(100% - 12px) calc(100% - 12px)/13px no-repeat; color-scheme:dark}
+body{font-weight:400}
+body::after{display:none}
+::selection{background:rgba(233,224,205,.22)}
+:focus-visible{outline:2px solid #e9e0cd;outline-offset:3px}
+body::before{display:none}
+.card,#panel{background:#1b1b1b;border:1px solid var(--tan-dim);outline:1px solid rgba(233,224,205,.13);outline-offset:-7px}
+.card{padding:24px 22px 20px}.card::before{display:none}#panel{padding:30px 28px 26px}
+.card h3,#panel h4,#panel .kicker{font:700 12px/1.4 var(--wer);letter-spacing:.14em;text-transform:uppercase;color:var(--tan)}
+.card h3{margin-bottom:10px}
+#search{font:400 17px var(--serif)}
+#hits .hit.motifHit,#panel .src{font-style:normal}
+#hits .hit .r,.leg .cnt{font:400 14px var(--serif)}
+.leg{padding:3px 0}.leg:hover,#hits .hit:hover{color:#ffffff}
+#legend{max-height:calc(100vh - 510px);min-height:120px}
+#resetLeg{font:500 15.5px var(--serif);letter-spacing:0;text-transform:none}
+.matchrow span.on{background:rgba(233,224,205,.09)}
+#constLabel{font:400 34px/1 var(--marka);letter-spacing:0;color:#e9e0cd}
+#panel h2{font:400 42px/1.05 var(--marka);letter-spacing:0;color:#e9e0cd}
+#panel .close{top:22px;right:26px}#panel .navbtn:hover{border-color:var(--line2)}
+#panel .syn{background:rgba(233,224,205,.04)}#panel .def,#panel .syn{color:#e9e0cd}
+@media (max-width:760px){body:has(#panel.show) #constLabel{display:none!important}}
+#tip{background:#e9e0cd;color:#141414}
+/* pop-up tej samej szerokości i w tym samym miejscu co w Snach */
+@media (min-width:761px){#panel{top:80px;right:16px;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 96px)}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
 
-<header class="lbar"><span class="brand"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M3 -10A10 10 0 1 0 3 10A7.5 10 0 0 1 3 -10Z"/><path d="M8 -4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Motif Constellation</span><span class="text-btn" style="cursor:default">movies · notion</span></header>
+<header class="lbar"><span class="brand"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M3 -10A10 10 0 1 0 3 10A7.5 10 0 0 1 3 -10Z"/><path d="M8 -4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Motif Constellation</span><div class="acts"><a class="text-btn" id="do-home" href="../../../../homepage/index.html" hidden>Lunae</a></div></header>
+<script>if(location.protocol==="file:")document.getElementById("do-home").hidden=false</script>
 <div id="constLabel"></div>
 
 <div id="controls">
@@ -136,7 +182,7 @@
 <div id="panel"></div>
 <div id="tip"></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -274,7 +320,7 @@ function draw(t){
   ctx.clearRect(0,0,W,H);
   bgStars.forEach(function(s){
     var tw = 0.25 + 0.55*(0.5+0.5*Math.sin(t*0.001*s.sp+s.ph));
-    ctx.fillStyle = "rgba(234,217,196,"+tw*0.35+")";
+    ctx.fillStyle = "rgba(233,224,205,"+tw*0.35+")";
     ctx.fillRect(s.x*W, s.y*H, s.sz, s.sz);
   });
 
@@ -289,10 +335,10 @@ function draw(t){
     var sharedAct = null;
     if (act){ for (var k=0;k<A.m.m.length;k++) if (motifFilter[A.m.m[k]] && B.m.m.indexOf(A.m.m[k])>=0){ sharedAct=A.m.m[k]; break; } }
     var hl = selected && selSet[e.a] && selSet[e.b] && (e.a===selected.i||e.b===selected.i);
-    if (hl){ ctx.strokeStyle="rgba(199,165,135,0.7)"; ctx.lineWidth=1.1; }
+    if (hl){ ctx.strokeStyle="rgba(233,224,205,0.6)"; ctx.lineWidth=1.1; }
     else if (sharedAct){ ctx.strokeStyle=hexA(MOTIFS[sharedAct].c, 0.28); ctx.lineWidth=1; }
-    else if (act || selected){ ctx.strokeStyle="rgba(199,165,135,0.04)"; ctx.lineWidth=1; }
-    else { ctx.strokeStyle="rgba(199,165,135,"+Math.min(0.2, 0.05+e.w*0.04)+")"; ctx.lineWidth=0.8; }
+    else if (act || selected){ ctx.strokeStyle="rgba(233,224,205,0.04)"; ctx.lineWidth=1; }
+    else { ctx.strokeStyle="rgba(233,224,205,"+Math.min(0.2, 0.05+e.w*0.04)+")"; ctx.lineWidth=0.8; }
     ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
   });
 
@@ -302,7 +348,7 @@ function draw(t){
     if (p.x<-30||p.x>W+30||p.y<-30||p.y>H+30) return;
     var inAct = act && n.m.m.some(function(id){ return motifFilter[id]; });
     var col = act ? (inAct ? MOTIFS[n.m.m.filter(function(id){return motifFilter[id];})[0]].c : null) : MOTIFS[n.m.m[0]].c;
-    if (!col){ ctx.fillStyle="rgba(234,217,196,0.1)"; ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,7); ctx.fill(); return; }
+    if (!col){ ctx.fillStyle="rgba(233,224,205,0.1)"; ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,7); ctx.fill(); return; }
     var dim = selected ? (selSet[n.i]?1:0.22) : (hoverMotif ? (n.m.m.indexOf(hoverMotif)>=0?1:0.22) : 1);
     var tw = 0.75 + 0.25*Math.sin(t*0.001*n.sp+n.ph);
     ctx.globalAlpha = dim*tw;
@@ -312,14 +358,14 @@ function draw(t){
     ctx.strokeStyle = hexA(col, 0.9); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 7); ctx.stroke();
     if (n.m.r>=10){ // diffraction spikes
-      ctx.strokeStyle = hexA(col.startsWith("#")?col:"#ead9c4", 0.4); ctx.lineWidth=0.7;
+      ctx.strokeStyle = hexA(col.startsWith("#")?col:"#e9e0cd", 0.4); ctx.lineWidth=0.7;
       var L=R*3.2;
       ctx.beginPath(); ctx.moveTo(p.x-L,p.y); ctx.lineTo(p.x+L,p.y); ctx.moveTo(p.x,p.y-L); ctx.lineTo(p.x,p.y+L); ctx.stroke();
     }
     if (n===selected){ ctx.strokeStyle="#e04a3b"; ctx.lineWidth=1.3;
       ctx.beginPath(); ctx.arc(p.x,p.y,R+4,0,7); ctx.stroke(); }
     if (n.m.r>=10 || (view.s>1.7 && n.m.r>=8)){
-      ctx.font = "500 14px 'Cormorant Garamond',Georgia,serif"; ctx.fillStyle = "rgba(234,217,196,0.88)";
+      ctx.font = "500 14px Alegreya,Georgia,serif"; ctx.fillStyle = "rgba(233,224,205,0.88)";
       ctx.fillText(n.m.n, p.x+R+4, p.y+3.5);
     }
     ctx.globalAlpha = 1;
@@ -420,8 +466,8 @@ function renderConstLabel(){
   var act = activeMotifs();
   if (!act){ constLabel.style.display="none"; return; }
   if (act.length===1){ var M=MOTIFS[act[0]]; constLabel.textContent = M.en+" — "+counts[act[0]]+" stars"; constLabel.style.color=M.c; }
-  else if (act.length<=3){ constLabel.textContent = act.map(function(a){ return MOTIFS[a].en; }).join(matchAll?" + ":" · "); constLabel.style.color="#ead9c4"; }
-  else { constLabel.textContent = act.length+" constellations"+(matchAll?" · all motifs":" · any motif"); constLabel.style.color="#ead9c4"; }
+  else if (act.length<=3){ constLabel.textContent = act.map(function(a){ return MOTIFS[a].en; }).join(matchAll?" + ":" · "); constLabel.style.color="#e9e0cd"; }
+  else { constLabel.textContent = act.length+" constellations"+(matchAll?" · all motifs":" · any motif"); constLabel.style.color="#e9e0cd"; }
   constLabel.style.display="block";
 }
 
