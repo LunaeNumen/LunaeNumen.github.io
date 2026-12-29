@@ -4,7 +4,7 @@ const app=$('#app'),dlg=$('#help'),KEY='filmappka1',still=matchMedia('(prefers-r
 
 /* ---------- ryciny ---------- */
 // Kadry: środek x, y i szerokość wycinka jako część ryciny; jeden na każde pytanie.
-const SZ={acting:[1900,1388],plot:[1500,1939],soundtrack:[1600,2335],mood:[1600,2124],scenography:[1331,1745],composition:[1600,2438],pictures:[1700,1477],essence:[1600,2040],personal:[1600,1779],judge:[1700,2414],fame:[1062,1035],fall:[1600,1609],angel:[1300,1819],demons:[1700,2280],limbo:[1500,1039]};
+const SZ={acting:[1900,1388],plot:[1500,1939],soundtrack:[1600,2335],mood:[1600,2124],scenography:[1331,1745],composition:[1600,2438],pictures:[1700,1477],essence:[1600,2040],personal:[1600,1779],judge:[1700,2414],fame:[1062,1035],fall:[1600,1609],angel:[1300,1819],demons:[1700,2280],limbo:[1500,1039],waga:[1100,1509],slepa:[1100,1482],stary:[1100,1543],lustro:[1100,1526],osiol:[1500,940],gruba:[900,1117],chuda:[900,1132]};
 const CAM={acting:[[.76,.36,.62],[.85,.22,.46],[.28,.36,.62],[.28,.18,.46]],
 plot:[[.62,.32,.86],[.5,.42,.5],[.72,.2,.52],[.36,.87,.7],[.28,.14,.62]],
 soundtrack:[[.34,.42,.56],[.5,.4,1],[.72,.47,.56]],
@@ -65,13 +65,14 @@ const LINKS=()=>`<nav class="lnk" aria-label="${T.rateOn}">${[['Filmweb','https:
 const ALE='https://buy.stripe.com/7sY6ozaCf53sfK4b9N5AQ00',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">${T.ale}</a>`:'';
 const MATES='https://oscars-mates.kalinka.cat/';
 // About. Treść z notatek projektu (Overview): po co oceniać części, jak używać, czemu bez tytułu. Rycina zawsze o tym, co mówi tekst obok.
-const strip=(id,z,x,y,w)=>{const[W,H]=SZ[id];return`<div class="str" style="--z:var(--z${z})"><img src="img/${id}.webp" alt="" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y*H/(w*W/1.6)}%"><div class="gr"></div></div>`};
+const cut=(id,x,y,w,ar)=>{const[W,H]=SZ[id];return`<img src="img/${id}.webp" alt="" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y*H/(w*W/ar)}%">`},strip=(id,z,x,y,w,ar)=>`<div class="str" style="--z:var(--z${z});--ar:${ar}">${cut(id,x,y,w,ar)}<div class="gr"></div></div>`,
+pair=(a,b)=>`<div class="str duo" style="--z:var(--z2);--ar:1.6" aria-hidden="true">${[a,b].map(i=>`<div>${cut(i,0,0,1,.8)}<b>7</b></div>`).join('')}<div class="gr"></div></div>`;
 const INFO=()=>{const t=T.info(PWA),h=x=>`<h2>${x[0]}</h2>${x.slice(1).map(p=>`<p>${p}</p>`).join('')}`,dl=a=>`<dl>${a.map(([k,d])=>`<div><dt>${k}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 return`<section class="gi top1"><h1 tabindex="-1">${t.is[0]}</h1><p class="led">${t.is[1]}</p></section>
 <section class="gi"><h2>${t.how}</h2><ol class="stp">${t.steps.map(([k,d],i)=>`<li><b>${k}</b><p>${d}</p>${i==1?'<div class="ans" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i></div>':''}</li>`).join('')}</ol></section>
-${strip('mood',0,.33,.25,.67)}<section class="gi he"><h2>${t.seven[0]}</h2>${t.seven[1].map(([k,d],i)=>`<h3>${k}</h3><p>${d}</p>${i==1?`<ul class="osm">${t.seven[2].map((x,j)=>`<li><i aria-hidden="true">8</i><b>${j?2020:2010}</b>${x}</li>`).join('')}</ul>`:''}`).join('')}</section>
-${strip('judge',1,0,0,1)}<section class="gi he">${h(t.title)}</section>
-${strip('personal',2,.06,.03,.84)}<section class="gi he">${h(t.obj)}</section>
+${t.seven[1].map(([k,d],i)=>`${[pair('gruba','chuda'),strip('stary',0,0,.255,1,1),strip('osiol',1,0,0,1,1.6)][i]}<section class="gi he">${i?'':`<h2>${t.seven[0]}</h2>`}<h3>${k}</h3><p>${d}</p>${i==1?`<ul class="osm">${t.seven[2].map((x,j)=>`<li><i aria-hidden="true">8</i><b>${j?2020:2010}</b>${x}</li>`).join('')}</ul>`:''}</section>`).join('\n')}
+${strip('slepa',2,0,.07,1,1.03)}<section class="gi he">${h(t.title)}</section>
+${strip('lustro',0,.15,.32,.85,1.25)}<section class="gi he">${h(t.obj)}</section>
 <section class="gi">${h(t.count)}<ul class="sc">${t.bands.map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
 <section class="gi sv">${h(t.saved)}${PWA?dl(t.keep):''}</section>
 <section class="ad"><h2>${t.ad[0]}</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p><b>${t.ad[1]}</b>${t.ad[2]}</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">${t.ad[3]}</a>`:''}</section>
@@ -79,8 +80,8 @@ ${strip('personal',2,.06,.03,.84)}<section class="gi he">${h(t.obj)}</section>
 // Odważnik z uchem: trzy rozmiary to trzy wagi, pełny = wybrany.
 const WT='<svg viewBox="0 0 28 30" aria-hidden="true"><circle cx="14" cy="5.500" r="4"/><path d="M10 9.500h8l1 4c3 .8 4.600 2.600 5.100 5.200l1.700 8.600a1.200 1.200 0 0 1-1.200 1.400H3.400a1.200 1.200 0 0 1-1.200-1.400l1.700-8.600c.5-2.600 2.100-4.400 5.100-5.200z"/></svg>';
 const V={
-info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('pictures','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="${T.close}">${SHUT}</button><main class="pan"><div class="lo">${INFO()}</div></main>`;
-  fit($('.film'),[.7,.42,.62])},
+info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('waga','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="${T.close}">${SHUT}</button><main class="pan"><div class="lo">${INFO()}</div></main>`;
+  fit($('.film'),[.47,.47,1])},
 welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="view">${film('judge')}<div class="gr"></div></div><main class="pan"><h1 tabindex="-1"><span>Film</span> Purgatory</h1>${menu()}<p>${T.start}</p>${bt(done()?T.see:p?T.cont:T.open,S.set.ready?'data-act="resume"':'data-go="weights"')}<div class="un"><button data-go="weights">${T.weights}</button>${canAdd()?`<button data-act="install">${T.install}</button>`:''}${p?`<button data-act="reset">${T.fresh}</button>`:''}</div></main>`;
   const f=$('.film');fit(f,[.5,.3,1])},
 weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('judge')}<div class="gr"></div></div><main class="pan"><div class="hd"><h1 tabindex="-1">${T.what}</h1><button data-act="even">${T.reset}</button></div><p class="say" aria-live="polite"></p><div class="sets" role="group" aria-label="${T.sets}">${VIBES.map((v,i)=>`<button data-set="${i}"><i style="--p:url(img/${KEYS[i]}.png)"></i>${v[0]}</button>`).join('')}</div><div class="mx"><div class="hdr" aria-hidden="true"><span></span>${T.imp.map(t=>`<span>${t}</span>`).join('')}</div>${CATS.map((c,i)=>`<div class="r" data-w="${i}" role="radiogroup" aria-label="${c.n}"><button class="nm" data-guide="${i}">${nm(c)}</button>${T.imp.map((t,k)=>`<button role="radio" class="d d${k}" data-k="${k}" aria-label="${t}">${k?WT:'<i></i>'}</button>`).join('')}</div>`).join('')}</div></main><footer class="ft">${bt(done()?T.see:started()?T.back2:T.open,'data-act="resume"')}</footer>`;
@@ -163,6 +164,6 @@ function render(){cancelAnimationFrame(rt);lock=0;let[h,a]=route().split('-');if
   if(h=='rate'&&$('.pads')){qi=a-1;return show()}
   app.removeAttribute('style');V[h](a-1);edges(app);scrollTo(0,0);app.scrollTop=0;$('h1[tabindex]')?.focus({preventScroll:true})}
 addEventListener('hashchange',()=>{back=1;if(quiet&&route()===quiet){quiet='';return}quiet='';if(dlg.open)dlg.close();render()});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=route().split('-')[0];if(h=='rate'&&$('.wit')){$$('.film').forEach(f=>fit(f,CAM[Q[qi].c.id][Q[qi].i]))}else if($('.film',app))fit($('.film',app),h=='weights'?[.86,.56,.5]:h=='info'?[.52,.2,1]:[.5,.3,1])},80)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=route().split('-')[0];if(h=='rate'&&$('.wit')){$$('.film').forEach(f=>fit(f,CAM[Q[qi].c.id][Q[qi].i]))}else if($('.film',app))fit($('.film',app),h=='weights'?[.86,.56,.5]:h=='info'?[.47,.47,1]:[.5,.3,1])},80)});
 render();
 }
