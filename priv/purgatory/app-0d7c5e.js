@@ -4,16 +4,18 @@ const app=$('#app'),dlg=$('#help'),KEY='filmappka1',still=matchMedia('(prefers-r
 
 /* ---------- ryciny ---------- */
 // Kadry: środek x, y i szerokość wycinka jako część ryciny; jeden na każde pytanie.
-const SZ={acting:[1900,1388],plot:[1500,1939],soundtrack:[1600,2335],mood:[1600,2124],scenography:[1331,1745],composition:[1600,2438],pictures:[1700,1477],essence:[1600,2040],personal:[1600,1779],judge:[1700,2414],fame:[1062,1035],fall:[1600,1609],angel:[1300,1819],demons:[1700,2280],limbo:[1500,1039],waga:[1100,1509],slepa:[1100,1482],stary:[1100,1543],lustro:[1100,1526],osiol:[1500,940],gruba:[900,1117],chuda:[900,1132]};
+const SZ={acting:[1900,1388],plot:[1500,1939],soundtrack:[1600,2335],mood:[1600,2124],scenography:[1331,1745],buduje:[1100,1536],wenus:[1100,1510],jazda:[1100,1464],gada:[1100,1508],pictures:[1700,1477],essence:[1600,2040],personal:[1600,1779],judge:[1700,2414],fame:[1062,1035],fall:[1600,1609],angel:[1300,1819],demons:[1700,2280],limbo:[1500,1039],waga:[1100,1509],slepa:[1100,1482],stary:[1100,1543],lustro:[1100,1526],osiol:[1500,940],gruba:[900,1117],chuda:[900,1132]};
 const CAM={acting:[[.76,.36,.62],[.85,.22,.46],[.28,.36,.62],[.28,.18,.46]],
 plot:[[.62,.32,.86],[.5,.42,.5],[.72,.2,.52],[.36,.87,.7],[.28,.14,.62]],
 soundtrack:[[.34,.42,.56],[.5,.4,1],[.72,.47,.56]],
 mood:[[.6,.42,.92],[.74,.36,.52],[.22,.68,.56]],
 scenography:[[.5,.5,1],[.68,.48,.46],[.5,.82,.82]],
-composition:[[.55,.32,.95],[.34,.64,.7],[.7,.3,.52],[.84,.78,.46]],
+composition:[[.5,.42,1],[.5,.32,1],[.6,.5,.9],[.62,.5,.84]],
 pictures:[[.5,.45,1],[.56,.42,.46],[.2,.6,.5],[.34,.2,.62],[.56,.42,.72],[.76,.36,.54]],
 essence:[[.52,.34,.86],[.52,.76,.6]],
 personal:[[.5,.42,.92],[.44,.35,.5],[.5,.72,.56]]};
+// Kompozycja: każde pytanie ma własną rycinę.
+const PIC={composition:['buduje','wenus','jazda','gada']},pic=(id,i=0)=>PIC[id]?.[i]??id;
 const film=(id,cls='')=>`<img class="film ${cls}" src="img/${id}.webp" width="${SZ[id][0]}" height="${SZ[id][1]}" alt="" data-id="${id}">`;
 const fit=(el,[x,y,w])=>{const v=el.parentElement,vw=v.clientWidth,vh=v.clientHeight,[iw,ih]=SZ[el.dataset.id],s=Math.max(vw/(w*iw),(vw+16)/iw,(vh+16)/ih),c=(p,n,m)=>Math.min(-8,Math.max(m-n+8,p));
   el.style.transform=`translate(${c(vw/2-x*iw*s,iw*s,vw)}px,${c(vh*.48-y*ih*s,ih*s,vh)}px) scale(${s})`};
@@ -70,7 +72,7 @@ pair=(a,b)=>`<div class="str duo" style="--z:var(--z2);--ar:1.6" aria-hidden="tr
 const INFO=()=>{const t=T.info(PWA),h=x=>`<h2>${x[0]}</h2>${x.slice(1).map(p=>`<p>${p}</p>`).join('')}`,dl=a=>`<dl>${a.map(([k,d])=>`<div><dt>${k}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 return`<section class="gi top1"><h1 tabindex="-1">${t.is[0]}</h1><p class="led">${t.is[1]}</p></section>
 <section class="gi"><h2>${t.how}</h2><ol class="stp">${t.steps.map(([k,d],i)=>`<li><b>${k}</b><p>${d}</p>${i==1?'<div class="ans" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i></div>':''}</li>`).join('')}</ol></section>
-${t.seven[1].map(([k,d],i)=>`${[pair('gruba','chuda'),strip('stary',0,0,.255,1,1),strip('osiol',1,0,0,1,1.6)][i]}<section class="gi he">${i?'':`<h2>${t.seven[0]}</h2>`}<h3>${k}</h3><p>${d}</p>${i==1?`<ul class="osm">${t.seven[2].map((x,j)=>`<li><i aria-hidden="true">8</i><b>${j?2020:2010}</b>${x}</li>`).join('')}</ul>`:''}</section>`).join('\n')}
+${t.seven[1].map(([k,d],i)=>`${[pair('gruba','chuda'),strip('stary',0,0,.255,1,1),strip('osiol',1,0,0,1,1.6)][i]}<section class="gi he">${i?'':`<h2>${t.seven[0]}</h2>`}<h3>${k}</h3><p>${d}</p>${i==1?`<ul class="osm">${t.seven[2].map((x,j)=>`<li><i aria-hidden="true">8</i><b>A.D. ${j?1420:1410}</b>${x}</li>`).join('')}</ul>`:''}</section>`).join('\n')}
 ${strip('slepa',2,0,.07,1,1.03)}<section class="gi he">${h(t.title)}</section>
 ${strip('lustro',0,.15,.32,.85,1.25)}<section class="gi he">${h(t.obj)}</section>
 <section class="gi">${h(t.count)}<ul class="sc">${t.bands.map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
@@ -106,10 +108,11 @@ let Q=[],qi=0,lastC=null,lock=0;
 const at=i=>{qi=i;quiet='rate-'+(i+1);location.hash=quiet;if(route()!=quiet)quiet=''};
 const tint=b=>app.style.setProperty('--z',`var(--z${b??1})`); // 0-2, bez odpowiedzi złoto
 function show(){const x=Q[qi],c=x.c,v=$('.view'),was=ansOf(x);
-  if(lastC!==c){const old=$('.film',v)?.parentElement;const d=document.createElement('div');d.className='wit';d.innerHTML=film(c.id,'now')+'<div class="gr"></div>';v.append(d);fit(d.firstChild,CAM[c.id][x.i]);
-    if(old&&!still)d.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>old.remove();else old?.remove();
-    d.firstChild.getBoundingClientRect();d.firstChild.classList.remove('now');lastC=c;const n=active()[x.ci+1];if(n)new Image().src=`img/${n.id}.webp`}
+  const p=pic(c.id,x.i);if(lastC!==p){const same=lastC&&PIC[c.id]?.includes(lastC);const old=$('.film',v)?.parentElement;const d=document.createElement('div');d.className='wit';d.innerHTML=film(p,'now')+'<div class="gr"></div>';v.append(d);fit(d.firstChild,CAM[c.id][x.i]);
+    if(old&&!still)d.animate(same?[{opacity:0},{opacity:1}]:[{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>old.remove();else old?.remove();
+    d.firstChild.getBoundingClientRect();d.firstChild.classList.remove('now');lastC=p}
   else fit($('.wit:last-child .film',v),CAM[c.id][x.i]);
+  const n=Q[qi+1];if(n)new Image().src=`img/${pic(n.c.id,n.i)}.webp`;
   tint(was);$('.top h1').textContent=nm(c);const L=$('.lz'),R=$('.rule');L.innerHTML=steps4(x);L.setAttribute('aria-label',T.qOf(x.i+1,c.c.length));R.firstChild.style.width=(qi+1)/Q.length*100+'%';R.setAttribute('aria-label',T.allOf(qi+1,Q.length));
   $('.ask').innerHTML=`<div class="in"><h2>${x.t}</h2><p>${x.h}</p></div>`;sel($('.pads'),was);
   $('[data-act=prev]').style.visibility=qi?'':'hidden';$('[data-act=next]').style.visibility=was==null?'hidden':''}
@@ -136,7 +139,7 @@ function ride(st,n){const w=$('.world'),el=$('.num'),tone=v=>{for(const k of[0,1
 
 /* ---------- okna i zdarzenia ---------- */
 const sheet=(h,k='')=>{dlg.className=k;dlg.innerHTML=`<button class="ico" data-close="1" aria-label="${T.close}">${SHUT}</button>${h}`;edges(dlg);dlg.showModal();dlg.scrollTop=0};
-const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(c.id,'now')}<div class="gr"></div></div><div class="gt"><h2 id="help-title">${c.n}</h2><p>${c.lead}</p>${c.c.map(k=>`<h3>${k[0]}</h3><p>${k[3]}</p>`).join('')}<h3>${T.not}</h3><p>${c.not.join('. ')}.</p></div>`,'gd');fit($('.film',dlg),CAM[c.id][0])};
+const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(pic(c.id),'now')}<div class="gr"></div></div><div class="gt"><h2 id="help-title">${c.n}</h2><p>${c.lead}</p>${c.c.map(k=>`<h3>${k[0]}</h3><p>${k[3]}</p>`).join('')}<h3>${T.not}</h3><p>${c.not.join('. ')}.</p></div>`,'gd');fit($('.film',dlg),CAM[c.id][0])};
 // Cofnięcie skasowanych odpowiedzi: pasek na górze przez 7 sekund, nie zasłania pól.
 let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML=`<div class="cut"><span>${T.cleared}</span><button>${T.undo}</button></div>`;U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
 const ACT={
