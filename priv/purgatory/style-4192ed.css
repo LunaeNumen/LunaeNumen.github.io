@@ -37,6 +37,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 .wel h1 span{display:block;font-size:.56em;line-height:.8;margin-bottom:.06em}
 .wel p{font-size:23px;line-height:1.15;font-weight:600;margin:24px 0 16px;text-wrap:balance}
 
+.wel .pan>.ico{position:absolute;right:6px;top:4px;z-index:3}
+
 /* wagi */
 .wts{color:var(--ink);background:var(--z)!important;overflow-y:auto!important}
 .wts .side{display:none}
@@ -172,7 +174,7 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 @media(min-aspect-ratio:11/10){
  #app{flex-direction:row}
  .pan{flex:0 0 clamp(340px,42vw,620px);display:flex;flex-direction:column;justify-content:center;padding:10px clamp(16px,3.4vw,56px)}
- .wel .pan{justify-content:flex-end;padding-bottom:5vh}
+ .wel .pan{justify-content:flex-end;padding-bottom:5vh}.wel .pan>.ico{right:calc(clamp(16px,3.4vw,56px) - 10px);top:16px}
  .pan{width:auto;min-width:0}
  .wel h1{font-size:min(10.2vw,34vh);margin:0}
  .wts .side{display:block;position:sticky;top:0;height:100vh}

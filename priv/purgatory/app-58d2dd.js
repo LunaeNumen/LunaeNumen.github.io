@@ -81,7 +81,7 @@ const WT='<svg viewBox="0 0 28 30" aria-hidden="true"><circle cx="14" cy="5.500"
 const V={
 info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('pictures','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="${T.close}">${SHUT}</button><main class="pan"><div class="lo">${INFO()}</div></main>`;
   fit($('.film'),[.7,.42,.62])},
-welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="view">${film('judge')}<div class="gr"></div></div><main class="pan"><h1 tabindex="-1"><span>Film</span> Purgatory</h1><p>${T.start}</p>${bt(done()?T.see:p?T.cont:T.open,S.set.ready?'data-act="resume"':'data-go="weights"')}<div class="un"><button data-go="weights">${T.weights}</button>${canAdd()?`<button data-act="install">${T.install}</button>`:''}${p?`<button data-act="reset">${T.fresh}</button>`:''}</div></main>`;
+welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="view">${film('judge')}<div class="gr"></div></div><main class="pan"><h1 tabindex="-1"><span>Film</span> Purgatory</h1>${menu()}<p>${T.start}</p>${bt(done()?T.see:p?T.cont:T.open,S.set.ready?'data-act="resume"':'data-go="weights"')}<div class="un"><button data-go="weights">${T.weights}</button>${canAdd()?`<button data-act="install">${T.install}</button>`:''}${p?`<button data-act="reset">${T.fresh}</button>`:''}</div></main>`;
   const f=$('.film');fit(f,[.5,.3,1])},
 weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('judge')}<div class="gr"></div></div><main class="pan"><div class="hd"><h1 tabindex="-1">${T.what}</h1><button data-act="even">${T.reset}</button></div><p class="say" aria-live="polite"></p><div class="sets" role="group" aria-label="${T.sets}">${VIBES.map((v,i)=>`<button data-set="${i}"><i style="--p:url(img/${KEYS[i]}.png)"></i>${v[0]}</button>`).join('')}</div><div class="mx"><div class="hdr" aria-hidden="true"><span></span>${T.imp.map(t=>`<span>${t}</span>`).join('')}</div>${CATS.map((c,i)=>`<div class="r" data-w="${i}" role="radiogroup" aria-label="${c.n}"><button class="nm" data-guide="${i}">${nm(c)}</button>${T.imp.map((t,k)=>`<button role="radio" class="d d${k}" data-k="${k}" aria-label="${t}">${k?WT:'<i></i>'}</button>`).join('')}</div>`).join('')}</div></main><footer class="ft">${bt(done()?T.see:started()?T.back2:T.open,'data-act="resume"')}</footer>`;
   const f=$('.film');fit(f,[.86,.56,.5]);paint()},
@@ -139,7 +139,7 @@ const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(c.id,'now')}<div c
 // Cofnięcie skasowanych odpowiedzi: pasek na górze przez 7 sekund, nie zasłania pól.
 let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML=`<div class="cut"><span>${T.cleared}</span><button>${T.undo}</button></div>`;U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
 const ACT={
-menu(){sheet(`<h2 id="help-title" class="sr">${T.menu}</h2>${bt(T.weights,'data-menu="weights"')}${bt(T.over,'data-menu="new"')}<div class="ap">${canAdd()?bt(T.install,'data-menu="install"'):''}${bt(T.about,'data-menu="info"')}${ale('bt cut ink')}</div><button class="lg" lang="en" data-menu="swap">${T.swap}</button>`,'mn')},
+menu(){sheet(`<h2 id="help-title" class="sr">${T.menu}</h2>${bt(T.weights,'data-menu="weights"')}${started()?bt(T.over,'data-menu="new"'):''}<div class="ap">${canAdd()?bt(T.install,'data-menu="install"'):''}${bt(T.about,'data-menu="info"')}${ale('bt cut ink')}</div><button class="lg" lang="en" data-menu="swap">${T.swap}</button>`,'mn')},
 // Zmiana języka: ten sam ekran, wagi i odpowiedzi zostają.
 swap(){S.lang=S.lang=='pl'?'en':'pl';local();speak(S.lang);app.innerHTML='';render()},
 async install(){if(ip){const e=ip;ip=null;e.prompt();return}sheet(`<div class="gt add"><h2 id="help-title">${T.install}</h2><ol>${steps().map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>`)},
@@ -162,7 +162,7 @@ function render(){cancelAnimationFrame(rt);lock=0;let[h,a]=route().split('-');if
   if(h=='rate'&&(!S.set.ready||!Q[a-1])||h=='score'&&!done())h='welcome';
   if(h=='rate'&&$('.pads')){qi=a-1;return show()}
   app.removeAttribute('style');V[h](a-1);edges(app);scrollTo(0,0);app.scrollTop=0;$('h1[tabindex]')?.focus({preventScroll:true})}
-addEventListener('hashchange',()=>{back=1;if(route()===quiet){quiet='';return}quiet='';if(dlg.open)dlg.close();render()});
+addEventListener('hashchange',()=>{back=1;if(quiet&&route()===quiet){quiet='';return}quiet='';if(dlg.open)dlg.close();render()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const h=route().split('-')[0];if(h=='rate'&&$('.wit')){$$('.film').forEach(f=>fit(f,CAM[Q[qi].c.id][Q[qi].i]))}else if($('.film',app))fit($('.film',app),h=='weights'?[.86,.56,.5]:h=='info'?[.52,.2,1]:[.5,.3,1])},80)});
 render();
 }
