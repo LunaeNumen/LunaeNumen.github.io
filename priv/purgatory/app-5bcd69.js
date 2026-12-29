@@ -1,9 +1,6 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$('#app'),dlg=$('#help'),KEY='filmappka1',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const IMP=['Skip','Less','Normal','More'];
-// Wyrok na ocenę 1-10
-const LINE=[,'Burn the reels','Cast into hell','Damned','On probation','In limbo','Let off','Forgiven','Saved','Damned good','Canonised'];
 
 /* ---------- ryciny ---------- */
 // Kadry: środek x, y i szerokość wycinka jako część ryciny; jeden na każde pytanie.
@@ -25,6 +22,7 @@ const fit=(el,[x,y,w])=>{const v=el.parentElement,vw=v.clientWidth,vh=v.clientHe
 const blank={set:{w:Array(9).fill(2),up:0,ready:false},draft:null};
 let S;try{S={...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{S=blank}
 if(!Array.isArray(S.set?.w)||S.set.w.length!=9)S.set=blank.set;
+speak(S.lang);
 const W=()=>S.set.w,A=()=>(S.draft??={a:{}}).a,buzz=n=>{try{navigator.vibrate?.(n||9)}catch{}};
 const got=c=>{const v=A()[c.id];return Array.isArray(v)?v:[]};
 const part=c=>{const x=got(c).filter(n=>n>=0);return x.length?x.reduce((a,b)=>a+b,0)/(x.length*2):null};
@@ -48,11 +46,9 @@ const standalone=()=>navigator.standalone===true||matchMedia('(display-mode:stan
 const canAdd=()=>PWA&&!standalone()&&!S.added;
 if(PWA){addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(S.added){delete S.added;local();if($('.wel'))render()}});
   addEventListener('appinstalled',()=>{ip=null;S.added=1;local();if(dlg.open)dlg.close();if($('.wel'))render()})}
-const SHARE='<svg viewBox="0 0 24 24" role="img" aria-label="Share"><path d="M12 15V3M7.500 7L12 2.500 16.500 7M8 10.500H5.500V21h13V10.500H16"/></svg>',DOTS=v=>`<svg viewBox="0 0 24 24" role="img" aria-label="menu"><path stroke-width="4" d="${v?'M12 5v.01M12 12v.01M12 19v.01':'M5 12h.01M12 12h.01M19 12h.01'}"/></svg>`;
+const SHARE=()=>`<svg viewBox="0 0 24 24" role="img" aria-label="${T.share}"><path d="M12 15V3M7.500 7L12 2.500 16.500 7M8 10.500H5.500V21h13V10.500H16"/></svg>`,DOTS=v=>`<svg viewBox="0 0 24 24" role="img" aria-label="menu"><path stroke-width="4" d="${v?'M12 5v.01M12 12v.01M12 19v.01':'M5 12h.01M12 12h.01M19 12h.01'}"/></svg>`;
 const steps=()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1;
-  return ios?[`Tap ${SHARE} in Safari. If it’s hidden, tap ${DOTS()} first.`,'Choose <b>Add to Home Screen</b>.','Tap <b>Add</b>.']
-  :/Android/.test(u)?[`Tap ${DOTS(1)} in Chrome.`,'Choose <b>Install</b> or <b>Add to Home screen</b>.','Confirm.']
-  :['In Chrome or Edge, click the install icon in the address bar.','In Safari on a Mac, choose <b>File</b>, then <b>Add to Dock</b>.']};
+  return ios?T.ios(SHARE(),DOTS()):/Android/.test(u)?T.android(DOTS(1)):T.desk};
 
 /* ---------- ekrany ---------- */
 const route=()=>location.hash.slice(1);let quiet='',back=0;
@@ -60,57 +56,49 @@ const go=h=>{if(route()==h)render();else location.hash=h};
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const MENU=ic('<path d="M3 7h18M3 12h18M3 17h18"/>'),SHUT=ic('<path d="M6 6l12 12M18 6L6 18"/>');
 const bt=(t,d,k='')=>`<button class="bt cut ${k}" ${d}>${t}</button>`;
-const menu=`<button class="ico" data-act="menu" aria-label="Menu">${MENU}</button>`;
+const menu=()=>`<button class="ico" data-act="menu" aria-label="${T.menu}">${MENU}</button>`;
 // Nagłówek pytania: romby = pytania w kategorii, linia = cały film.
 const steps4=x=>x.c.c.map((_,i)=>`<b class="${i==x.i?'cu':got(x.c)[i]>=0?'on':''}"></b>`).join('');
-const LINKS=`<nav class="lnk" aria-label="Rate it on">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
+const LINKS=()=>`<nav class="lnk" aria-label="${T.rateOn}">${[['Filmweb','https://www.filmweb.pl'],['IMDb','https://www.imdb.com'],['Rotten Tomatoes','https://www.rottentomatoes.com']].map(([n,u])=>`<a class="cut" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}</nav>`;
 // Adres Oscars Mates: pusty = reklama bez przycisku. Logo: oryginalny plik z ich repozytorium.
 // Napiwek: pusty adres = nigdzie się nie pokazuje.
-const ALE='https://buy.stripe.com/7sY6ozaCf53sfK4b9N5AQ00',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">Buy me an ale</a>`:'';
+const ALE='https://buy.stripe.com/7sY6ozaCf53sfK4b9N5AQ00',ale=c=>ALE?`<a class="${c}" target="_blank" rel="noopener" href="${ALE}">${T.ale}</a>`:'';
 const MATES='https://oscars-mates.kalinka.cat/';
 // About. Treść z notatek projektu (Overview): po co oceniać części, jak używać, czemu bez tytułu. Rycina zawsze o tym, co mówi tekst obok.
 const strip=(id,z,x,y,w)=>{const[W,H]=SZ[id];return`<div class="str" style="--z:var(--z${z})"><img src="img/${id}.webp" alt="" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y*H/(w*W/1.6)}%"><div class="gr"></div></div>`};
-const STEPS=()=>[
-['Choose what counts most','Take one of the eight ready-made sets, or decide about each category yourself. You only do this once, and you can change it later.'],
-['Watch a film and answer',`One question at a time: Yes, Meh or No. It’s easiest right after the film, while you still remember it.${PWA?' It works without internet, so the cinema is fine too.':''}`],
-['Read the verdict','You get a score from 1 to 10, and below it a score for each category.'],
-['Use the score where you keep your films','On Filmweb, IMDb, Rotten Tomatoes or in your own notebook.']];
-const INFO=()=>`<section class="gi top1"><h1 tabindex="-1">What is Film Purgatory?</h1><p class="led">A calculator for film lovers. You answer short questions about a film you’ve seen, and it works out one fair score from 1&nbsp;to&nbsp;10.</p></section>
-<section class="gi"><h2>How do I use it?</h2><ol class="stp">${STEPS().map(([t,d],i)=>`<li><b>${t}</b><p>${d}</p>${i==1?'<div class="ans" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i></div>':''}</li>`).join('')}</ol></section>
-${strip('mood',0,.33,.25,.67)}<section class="gi he"><h2>Why not just give it a 7?</h2><p>Because almost everything ends up as a 6, a 7 or an 8, mostly depending on how you feel right after. One film gets its 7 for the music, another for the ending. After a while two films have the same number, though you liked one of them more.</p><p>Here you judge the parts: acting, plot, soundtrack and six more. Every film gets the same questions, so you can compare the scores. The questions also show you what to look out for in the next film.</p></section>
-${strip('judge',1,0,0,1)}<section class="gi he"><h2>Why doesn’t it ask for the title?</h2><p>Because it doesn’t need to know. The questions are the same for every film, whichever one you have in mind.</p><p>There’s no list of films here, no ranking and no scores from other people, which could easily sway yours. You probably keep your list somewhere already. This app only helps you with the number.</p></section>
-${strip('personal',2,.06,.03,.84)}<section class="gi he"><h2>Is the score objective?</h2><p>No, it’s yours. You give the answers and you decide what counts more. What the film meant to you personally has its own category too, as one of nine, so it counts but doesn’t decide everything.</p></section>
-<section class="gi"><h2>How is the score counted?</h2><p>Yes counts in full, Meh counts half and No counts nothing. Each category gets the average of its answers.</p><p>A category set to More weighs three times as much as one set to Less. Skip leaves it out.</p>
-<ul class="sc">${[['Damned','1 to 3'],['In limbo','4 to 6'],['Saved','7 to 10']].map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
-<section class="gi sv"><h2>What gets saved?</h2><p>Your weights and the film you’re rating save by themselves. ${PWA?'There’s no account to set up, and nobody else sees them.':'Nobody else sees them.'}</p>${PWA?`<dl>${[['Kept','When you close the app, restart the phone or have no internet.'],['Lost','When you clear the browser’s data or close a private window. Another phone or browser starts from scratch.'],['On iPhone','Safari may erase them after about a week without a visit. To keep them, add the app to your Home Screen. It saves separately from Safari, so set your weights there again.']].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`:''}</section>
-<section class="ad"><h2>Outwatch thy neighbour</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p><b>Behold my <span>good-sister’s</span> app.</b>A contest for you and your friends: who watches the most <span>Oscar-nominated</span> films.</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">Open Oscars Mates</a>`:''}</section>
-<section class="gi cr"><h2>Credits</h2><dl><div><dt>Pictures</dt><dd>Old prints from The Metropolitan Museum of Art, New York. Public domain.</dd></div><div><dt>Typefaces</dt><dd>Grenze by Omnibus-Type. Pirata One by Rodrigo Fuenzalida and Nicolas Massi. SIL Open Font License.</dd></div></dl><p>Film Purgatory: The Last Judgement is not affiliated with Filmweb, IMDb, Rotten Tomatoes or the Academy.</p></section>`;
+const INFO=()=>{const t=T.info(PWA),h=x=>`<h2>${x[0]}</h2>${x.slice(1).map(p=>`<p>${p}</p>`).join('')}`,dl=a=>`<dl>${a.map(([k,d])=>`<div><dt>${k}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
+return`<section class="gi top1"><h1 tabindex="-1">${t.is[0]}</h1><p class="led">${t.is[1]}</p></section>
+<section class="gi"><h2>${t.how}</h2><ol class="stp">${t.steps.map(([k,d],i)=>`<li><b>${k}</b><p>${d}</p>${i==1?'<div class="ans" aria-hidden="true"><i class="p0"></i><i class="p1"></i><i class="p2"></i></div>':''}</li>`).join('')}</ol></section>
+${strip('mood',0,.33,.25,.67)}<section class="gi he">${h(t.seven)}</section>
+${strip('judge',1,0,0,1)}<section class="gi he">${h(t.title)}</section>
+${strip('personal',2,.06,.03,.84)}<section class="gi he">${h(t.obj)}</section>
+<section class="gi">${h(t.count)}<ul class="sc">${t.bands.map(([n,r],i)=>`<li class="s${i}"><b>${n}</b>${r}</li>`).join('')}</ul></section>
+<section class="gi sv">${h(t.saved)}${PWA?dl(t.keep):''}</section>
+<section class="ad"><h2>${t.ad[0]}</h2><div><img src="img/oscarsmates.svg" width="179" height="267" alt="Oscars Mates"><p><b>${t.ad[1]}</b>${t.ad[2]}</p></div>${MATES?`<a class="bt cut" target="_blank" rel="noopener" href="${MATES}">${t.ad[3]}</a>`:''}</section>
+<section class="gi cr"><h2>${t.cred[0]}</h2>${dl(t.cred[1])}<p>${t.cred[2]}</p></section>`};
 // Odważnik z uchem: trzy rozmiary to trzy wagi, pełny = wybrany.
 const WT='<svg viewBox="0 0 28 30" aria-hidden="true"><circle cx="14" cy="5.500" r="4"/><path d="M10 9.500h8l1 4c3 .8 4.600 2.600 5.100 5.200l1.700 8.600a1.200 1.200 0 0 1-1.200 1.400H3.400a1.200 1.200 0 0 1-1.200-1.400l1.700-8.600c.5-2.600 2.100-4.400 5.100-5.200z"/></svg>';
 const V={
-info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('pictures','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="Close">${SHUT}</button><main class="pan"><div class="lo">${INFO()}</div></main>`;
+info(){app.className='inf z1';app.innerHTML=`<div class="view">${film('pictures','now')}<div class="gr"></div></div><button class="ico x" data-act="leave" aria-label="${T.close}">${SHUT}</button><main class="pan"><div class="lo">${INFO()}</div></main>`;
   fit($('.film'),[.7,.42,.62])},
-welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="view">${film('judge')}<div class="gr"></div></div><main class="pan"><h1 tabindex="-1"><span>Film</span> Purgatory</h1><p>Saved or damned? You be the judge.</p>${bt(done()?'See the verdict':p?'Continue the trial':'Open the trial',S.set.ready?'data-act="resume"':'data-go="weights"')}<div class="un"><button data-go="weights">Weights</button>${canAdd()?'<button data-act="install">Install app</button>':''}${p?'<button data-act="reset">New film</button>':''}</div></main>`;
+welcome(){const p=started();app.className='wel z0';app.innerHTML=`<div class="view">${film('judge')}<div class="gr"></div></div><main class="pan"><h1 tabindex="-1"><span>Film</span> Purgatory</h1><p>${T.start}</p>${bt(done()?T.see:p?T.cont:T.open,S.set.ready?'data-act="resume"':'data-go="weights"')}<div class="un"><button data-go="weights">${T.weights}</button>${canAdd()?`<button data-act="install">${T.install}</button>`:''}${p?`<button data-act="reset">${T.fresh}</button>`:''}</div></main>`;
   const f=$('.film');fit(f,[.5,.3,1])},
-weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('judge')}<div class="gr"></div></div><main class="pan"><div class="hd"><h1 tabindex="-1">What counts most?</h1><button data-act="even">Reset</button></div><p class="say" aria-live="polite"></p><div class="sets" role="group" aria-label="Ready-made sets">${VIBES.map((v,i)=>`<button data-set="${i}"><i style="--p:url(img/${v[0].toLowerCase()}.png)"></i>${v[0]}</button>`).join('')}</div><div class="mx"><div class="hdr" aria-hidden="true"><span></span>${IMP.map(t=>`<span>${t}</span>`).join('')}</div>${CATS.map((c,i)=>`<div class="r" data-w="${i}" role="radiogroup" aria-label="${c.n}"><button class="nm" data-guide="${i}">${nm(c)}</button>${IMP.map((t,k)=>`<button role="radio" class="d d${k}" data-k="${k}" aria-label="${t}">${k?WT:'<i></i>'}</button>`).join('')}</div>`).join('')}</div></main><footer class="ft">${bt(done()?'See the verdict':started()?'Back to the trial':'Open the trial','data-act="resume"')}</footer>`;
+weights(){app.className='wts z1';app.innerHTML=`<div class="view side">${film('judge')}<div class="gr"></div></div><main class="pan"><div class="hd"><h1 tabindex="-1">${T.what}</h1><button data-act="even">${T.reset}</button></div><p class="say" aria-live="polite"></p><div class="sets" role="group" aria-label="${T.sets}">${VIBES.map((v,i)=>`<button data-set="${i}"><i style="--p:url(img/${KEYS[i]}.png)"></i>${v[0]}</button>`).join('')}</div><div class="mx"><div class="hdr" aria-hidden="true"><span></span>${T.imp.map(t=>`<span>${t}</span>`).join('')}</div>${CATS.map((c,i)=>`<div class="r" data-w="${i}" role="radiogroup" aria-label="${c.n}"><button class="nm" data-guide="${i}">${nm(c)}</button>${T.imp.map((t,k)=>`<button role="radio" class="d d${k}" data-k="${k}" aria-label="${t}">${k?WT:'<i></i>'}</button>`).join('')}</div>`).join('')}</div></main><footer class="ft">${bt(done()?T.see:started()?T.back2:T.open,'data-act="resume"')}</footer>`;
   const f=$('.film');fit(f,[.86,.56,.5]);paint()},
-rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><header class="top"><h1 tabindex="-1"></h1><span class="lz" role="img"></span>${menu}</header><div class="rule" role="img"><i></i></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="Your answer">${[[0,'No'],[1,'Meh'],[2,'Yes']].map(([v,t])=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><i></i><span>${t}</span></button>`).join('')}</div><div class="un"><button data-act="prev">Back</button><button class="nx cut" data-act="next">Next</button></div></main>`;
+rate(i){const x=Q[i];app.className='rate';app.innerHTML=`<div class="view"></div><main class="pan"><header class="top"><h1 tabindex="-1"></h1><span class="lz" role="img"></span>${menu()}</header><div class="rule" role="img"><i></i></div><div class="ask" aria-live="polite"></div><div class="pads" role="radiogroup" aria-label="${T.answer}">${T.ans.map((t,v)=>`<button class="pad cut p${v}" role="radio" data-v="${v}"><i></i><span>${t}</span></button>`).join('')}</div><div class="un"><button data-act="prev">${T.back}</button><button class="nx cut" data-act="next">${T.next}</button></div></main>`;
   qi=i;lastC=null;pads($('.pads'));show()},
 score(){const s=total(),n=Math.round(s),b=band(n),P=active();
   const st=n==10?0:n>=7?1:n>=4?2:n>=2?3:4,ART=[['fame','top'],['angel',''],['limbo',''],['fall',''],['demons','']];
-  app.className='end z'+b;app.innerHTML=`<div class="view"><div class="world">${ART.map(([id],k)=>`<div class="st s${k}"><img src="img/${id}.webp" alt=""></div>`).join('')}<div class="gr"></div></div><b class="num${n>9?' two':''}">${n}</b></div><main class="pan"><h1 tabindex="-1">${LINE[n]}</h1><p class="dec">${s.toFixed(2)} out of 10</p><ul class="cs" style="--n:${Math.ceil(P.length/2)}">${[...P].sort((x,y)=>mark10(part(y))-mark10(part(x))).map(c=>`<li>${nm(c)}<b>${mark10(part(c))}</b></li>`).join('')}</ul>${LINKS}${bt('Judge another film','data-act="reset"')}<div class="un"><button data-act="last">Back</button>${ale('ale')}<button data-go="weights">Weights</button></div></main>`;
+  app.className='end z'+b;app.innerHTML=`<div class="view"><div class="world">${ART.map(([id],k)=>`<div class="st s${k}"><img src="img/${id}.webp" alt=""></div>`).join('')}<div class="gr"></div></div><b class="num${n>9?' two':''}">${n}</b></div><main class="pan"><h1 tabindex="-1">${T.line[n]}</h1><p class="dec">${T.dec(s)}</p><ul class="cs" style="--n:${Math.ceil(P.length/2)}">${[...P].sort((x,y)=>mark10(part(y))-mark10(part(x))).map(c=>`<li>${nm(c)}<b>${mark10(part(c))}</b></li>`).join('')}</ul>${LINKS()}${bt(T.another,'data-act="reset"')}<div class="un"><button data-act="last">${T.back}</button>${ale('ale')}<button data-go="weights">${T.weights}</button></div></main>`;
   ride(st,n)}};
 
 /* ---------- wagi ---------- */
 let vi=-1;
-const say=()=>{const w=W(),a=CATS.filter((c,i)=>w[i]),m=Math.max(...w),t=CATS.filter((c,i)=>w[i]==m).map(nm);
-  if(a.length==1)return`Only ${nm(a[0])} counts.`;
-  if(t.length==a.length)return`${a.length==9?'All nine':'These '+a.length} count the same.`;
-  const j=t.length>1?t.slice(0,-1).join(', ')+' and '+t.at(-1):t[0];if(j.length>38)return`${t.length} categories count most.`;return`${j} ${t.length>1?'count':'counts'} most.`};
+const say=()=>{const w=W(),m=Math.max(...w),f=x=>CATS.filter((c,i)=>x(w[i])).map(nm);return T.say(f(v=>v),f(v=>v==m))};
 function paint(){const w=W();vi=VIBES.findIndex(v=>v[2].join()==w.join());
   $$('[data-set]').forEach((b,i)=>b.setAttribute('aria-pressed',i==vi));$('.say').textContent=vi<0?say():VIBES[vi][1]+'.';$('[data-act=even]').style.visibility=w.every(v=>v==2)?'hidden':'';
   $$('.r').forEach((r,i)=>{r.classList.toggle('off',!w[i]);$$('.d',r).forEach((b,k)=>{b.setAttribute('aria-checked',k==w[i]);b.tabIndex=k==w[i]?0:-1})})}
-const setW=(i,k)=>{if(W()[i]==k)return;if(!k&&active().length==1){$('.say').textContent='At least one has to count.';return}W()[i]=k;saveSet();paint();buzz()};
+const setW=(i,k)=>{if(W()[i]==k)return;if(!k&&active().length==1){$('.say').textContent=T.one;return}W()[i]=k;saveSet();paint();buzz()};
 
 /* ---------- ocenianie ---------- */
 let Q=[],qi=0,lastC=null,lock=0;
@@ -121,7 +109,7 @@ function show(){const x=Q[qi],c=x.c,v=$('.view'),was=ansOf(x);
     if(old&&!still)d.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>old.remove();else old?.remove();
     d.firstChild.getBoundingClientRect();d.firstChild.classList.remove('now');lastC=c;const n=active()[x.ci+1];if(n)new Image().src=`img/${n.id}.webp`}
   else fit($('.wit:last-child .film',v),CAM[c.id][x.i]);
-  tint(was);$('.top h1').textContent=nm(c);const L=$('.lz'),R=$('.rule');L.innerHTML=steps4(x);L.setAttribute('aria-label',`Question ${x.i+1} of ${c.c.length}`);R.firstChild.style.width=(qi+1)/Q.length*100+'%';R.setAttribute('aria-label',`${qi+1} of ${Q.length} in all`);
+  tint(was);$('.top h1').textContent=nm(c);const L=$('.lz'),R=$('.rule');L.innerHTML=steps4(x);L.setAttribute('aria-label',T.qOf(x.i+1,c.c.length));R.firstChild.style.width=(qi+1)/Q.length*100+'%';R.setAttribute('aria-label',T.allOf(qi+1,Q.length));
   $('.ask').innerHTML=`<div class="in"><h2>${x.t}</h2><p>${x.h}</p></div>`;sel($('.pads'),was);
   $('[data-act=prev]').style.visibility=qi?'':'hidden';$('[data-act=next]').style.visibility=was==null?'hidden':''}
 const sel=(p,w)=>$$('.pad',p).forEach((b,k)=>{const v=+b.dataset.v;b.classList.remove('dn','hit','not');b.setAttribute('aria-checked',v===w);b.tabIndex=v===w||w==null&&!k?0:-1});
@@ -146,13 +134,15 @@ function ride(st,n){const w=$('.world'),el=$('.num'),tone=v=>{for(const k of[0,1
   rt=requestAnimationFrame(f);$('.view').addEventListener('click',end,{once:true})}
 
 /* ---------- okna i zdarzenia ---------- */
-const sheet=(h,k='')=>{dlg.className=k;dlg.innerHTML=`<button class="ico" data-close="1" aria-label="Close">${SHUT}</button>${h}`;edges(dlg);dlg.showModal();dlg.scrollTop=0};
-const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(c.id,'now')}<div class="gr"></div></div><div class="gt"><h2 id="help-title">${c.n}</h2><p>${c.lead}</p>${c.c.map(k=>`<h3>${k[0]}</h3><p>${k[3]}</p>`).join('')}<h3>Don’t rate here</h3><p>${c.not.join('. ')}.</p></div>`,'gd');fit($('.film',dlg),CAM[c.id][0])};
+const sheet=(h,k='')=>{dlg.className=k;dlg.innerHTML=`<button class="ico" data-close="1" aria-label="${T.close}">${SHUT}</button>${h}`;edges(dlg);dlg.showModal();dlg.scrollTop=0};
+const guide=i=>{const c=CATS[i];sheet(`<div class="gp">${film(c.id,'now')}<div class="gr"></div></div><div class="gt"><h2 id="help-title">${c.n}</h2><p>${c.lead}</p>${c.c.map(k=>`<h3>${k[0]}</h3><p>${k[3]}</p>`).join('')}<h3>${T.not}</h3><p>${c.not.join('. ')}.</p></div>`,'gd');fit($('.film',dlg),CAM[c.id][0])};
 // Cofnięcie skasowanych odpowiedzi: pasek na górze przez 7 sekund, nie zasłania pól.
-let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML='<div class="cut"><span>Answers cleared</span><button>Undo</button></div>';U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
+let ut=0;const U=$('#undo'),undo=f=>{clearTimeout(ut);const off=()=>{clearTimeout(ut);U.hidden=true};U.innerHTML=`<div class="cut"><span>${T.cleared}</span><button>${T.undo}</button></div>`;U.hidden=false;edges(U);$('button',U).onclick=()=>{off();f();buzz()};ut=setTimeout(off,7000)};
 const ACT={
-menu(){sheet(`<h2 id="help-title" class="sr">Menu</h2>${bt('Weights','data-menu="weights"')}${bt('Start over','data-menu="new"')}<div class="ap">${canAdd()?bt('Install app','data-menu="install"'):''}${bt('About','data-menu="info"')}${ale('bt cut ink')}</div>`,'mn')},
-async install(){if(ip){const e=ip;ip=null;e.prompt();return}sheet(`<div class="gt add"><h2 id="help-title">Install app</h2><ol>${steps().map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>`)},
+menu(){sheet(`<h2 id="help-title" class="sr">${T.menu}</h2>${bt(T.weights,'data-menu="weights"')}${bt(T.over,'data-menu="new"')}<div class="ap">${canAdd()?bt(T.install,'data-menu="install"'):''}${bt(T.about,'data-menu="info"')}${ale('bt cut ink')}</div><button class="lg" lang="en" data-menu="swap">${T.swap}</button>`,'mn')},
+// Zmiana języka: ten sam ekran, wagi i odpowiedzi zostają.
+swap(){S.lang=S.lang=='pl'?'en':'pl';local();speak(S.lang);app.innerHTML='';render()},
+async install(){if(ip){const e=ip;ip=null;e.prompt();return}sheet(`<div class="gt add"><h2 id="help-title">${T.install}</h2><ol>${steps().map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>`)},
 leave(){back?history.back():go('welcome')},
 even(){S.set.w=Array(9).fill(2);saveSet();paint();buzz()},
 resume(){S.set.ready=true;saveSet();const t=todo();if(t<0)return go('score');go('rate-'+(t+1))},

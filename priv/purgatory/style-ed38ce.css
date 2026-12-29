@@ -1,3 +1,5 @@
+@font-face{font-family:Grenze;src:url(fonts/grenze-ext.woff2) format("woff2");font-weight:500 700;font-display:block;unicode-range:U+0100-02BA,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Pirata One";src:url(fonts/pirata-one-ext.woff2) format("woff2");font-weight:400;font-display:block;unicode-range:U+0100-02BA,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Grenze;src:url(fonts/grenze.woff2) format("woff2");font-weight:500 700;font-display:block}
 @font-face{font-family:"Pirata One";src:url(fonts/pirata-one.woff2) format("woff2");font-weight:400;font-display:block}
 /* SĄD. Niebo #f4e6cb, otchłań #92754a, piekło #cf5438, tusz #100e0d. Kolor zawsze znaczy wyrok. */
@@ -158,6 +160,7 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 .gt h3{font-size:21px;font-weight:700;margin-top:14px}
 .mn{padding:58px 16px max(16px,env(safe-area-inset-bottom))}
 .mn .bt{margin-top:8px;--z:var(--z2)}.ap{margin-top:24px}
+.lg{display:block;min-height:48px;margin:14px auto 0;padding:0 12px;font-size:19px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.lg:active{opacity:.6}
 .add{padding-bottom:max(28px,env(safe-area-inset-bottom))}.add ol{list-style:none;padding:0;counter-reset:n}
 .add li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;align-items:baseline;border-top:2px solid;padding:10px 0 12px;font-size:21px}
 .add li::before{content:counter(n);font:400 32px/1 var(--pir)}.add h2{margin-bottom:14px}.add svg{width:26px;height:26px;vertical-align:-6px;margin:0 2px}
@@ -210,3 +213,6 @@ dialog .ico{position:absolute;right:6px;top:6px;z-index:3;background:var(--z2);b
 .ans{display:flex;gap:8px;margin-top:12px}.ans i{width:52px;height:52px;border-radius:9px;display:grid;place-items:center}.ans i::before{content:"";width:32px;height:32px;background:var(--ink);-webkit-mask:var(--s) 50%/contain no-repeat;mask:var(--s) 50%/contain no-repeat}.ans .p2{box-shadow:inset 0 0 0 2px var(--ink)}
 @media(min-aspect-ratio:11/10){.top1{padding-top:36px}.top1 h1{font-size:min(6.4vw,92px);margin-right:40px}.top1::before{display:none!important}.lo::before{background:var(--z2)}}
 .inf .x{background:var(--ink);color:var(--z2)}
+/* polski: ogonki i kreski potrzebują więcej miejsca między wierszami, wyrazy są dłuższe */
+:lang(pl) .top1 h1,:lang(pl) .ad h2,:lang(pl) .gt h2{line-height:1.02}:lang(pl) .sc b{font-size:clamp(22px,6.6vw,25px)}
+@media(min-aspect-ratio:11/10) and (max-width:900px){:lang(pl) .sc b{font-size:21px}}
