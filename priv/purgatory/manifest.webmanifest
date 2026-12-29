@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Film Purgatory: The Last Judgement",
  "short_name": "Purgatory",
- "description": "Rate a film in 33 questions.",
+ "description": "Saved or damned? You be the judge.",
  "lang": "en",
  "start_url": "./",
  "scope": "./",
