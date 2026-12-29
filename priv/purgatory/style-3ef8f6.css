@@ -129,7 +129,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 
 /* info & friends */
 .inf{color:var(--ink);background:var(--z2)!important;overflow-y:auto!important}
-.inf .view{flex:0 0 min(96vw,48vh,430px)}
+.inf .view{flex:0 0 min(104vw,64vh)}
 .inf .pan{padding:0;flex:1 0 auto}
 .x{position:fixed;right:10px;top:max(10px,env(safe-area-inset-top));z-index:3;background:var(--z2);border-radius:50%}
 .ad{background:var(--ink);color:var(--z2);padding:26px 16px 84px;margin-top:52px}
